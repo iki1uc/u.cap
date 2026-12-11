@@ -1,295 +1,150 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>iki1uc · XI · INDEX · α β γ · Türen + Kern</title>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>NC‑LAGE‑SYSTEM · XI · Multi‑Form Navigation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-:root{--bg:#04060c;--sf:#0a0f1e;--sf2:#0d1426;--ln:#1a2a50;--tx:#e8edf5;--mu:#8fa0c0;--gold:#ffd700;--ok:#7cfc00;--bad:#ff6b6b;--ca:#5cf0ff;--cb:#f0d080;--cg:#b388ff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.5 ui-monospace,Consolas,Menlo,monospace;padding:12px;max-width:1040px;margin-inline:auto}
-h1{font-size:16px;letter-spacing:2px;font-weight:400;color:var(--gold);margin:0 0 4px}
-h2{font-size:12px;letter-spacing:2px;font-weight:400;color:var(--gold);margin:0 0 8px}
-.mu{color:var(--mu);font-size:12px}
-.box{border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:12px;margin:10px 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.chip{border:1px solid var(--ln);background:var(--sf2);border-radius:999px;padding:4px 12px;font-size:12px}
-.chip.ok{border-color:var(--ok);color:var(--ok)}.chip.bad{border-color:var(--bad);color:var(--bad)}
-button{font:inherit;font-size:12px;color:var(--gold);background:var(--sf2);border:1px solid var(--gold);border-radius:6px;padding:8px 12px;min-height:38px;cursor:pointer;margin:3px 3px 0 0}
-button:hover{background:var(--gold);color:#000}
-button.big{font-size:14px;padding:10px 18px}
-input[type=text]{width:100%;background:#000;color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:8px;font:inherit}
-input[type=range]{width:100%;min-height:24px;accent-color:var(--ca)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.w{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:12px}
-td,th{border:1px solid var(--ln);padding:4px 6px;text-align:left;vertical-align:middle}
-th{color:var(--mu);font-weight:400}
-td.n,th.n{text-align:right;white-space:nowrap}
-.a{color:var(--ca)}.b{color:var(--cb)}.g{color:var(--cg)}
-.y{color:var(--ok)}.x{color:var(--bad)}
-td.c,th.c{text-align:center}
-td.c{font-size:15px}
-tr.sel td{background:#0f1f3f}
-#log{height:170px;overflow:auto;background:#000;border:1px solid var(--ln);border-radius:8px;padding:8px;font-size:11px}
-#log div{padding:1px 0;color:var(--mu)}
-svg{width:min(100%,380px);height:auto;display:block;margin:0 auto}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:720px){.row2{grid-template-columns:1fr}}
-ol{margin:4px 0 0;padding-left:20px}li{margin:3px 0}
-label.ja{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:13px}
-input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok);flex:0 0 22px}
-/* Türen + Formen (aus alter XI/index.html) */
-.tueren{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
-.tuer{border:1px solid var(--ln);background:var(--sf2);border-radius:8px;padding:8px;text-align:center}
-.tuer h3{margin:0 0 2px;font-size:12px;color:var(--ok);font-weight:400;letter-spacing:1px}
-.tuer .lage{font-size:11px;color:var(--mu);margin:0 0 6px}
-.tuer a{display:inline-block;margin:2px 2px 0;padding:4px 8px;background:#00eaff;color:#000;border-radius:5px;text-decoration:none;font-size:11px;font-weight:700}
-.tuer a:hover{background:#00bcd4}
-.formen{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.formen a{padding:6px 10px;background:#ffdd00;color:#000;border-radius:6px;text-decoration:none;font-size:11px;font-weight:700}
-.formen a:hover{background:#c9b300}
-</style></head><body>
+  body{background:#000;color:#e6e6e6;font-family:Arial,sans-serif;margin:0;padding:0}
+  h1{text-align:center;padding:20px;color:#00eaff}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:20px}
+  .module{background:#111;border:1px solid #333;padding:15px;border-radius:10px;text-align:center}
+  .module h2{margin:0;color:#00ff9d}
+  .module p{margin:6px 0;font-size:14px}
+  .btn{display:inline-block;margin-top:10px;padding:8px 14px;background:#00eaff;color:#000;border-radius:6px;text-decoration:none;font-weight:bold}
+  .btn:hover{background:#00bcd4}
+  .shape-panel{margin:20px;padding:20px;background:#111;border-radius:10px;border:1px solid #333}
+  .shape-panel h3{color:#ffdd00}
+  .shape-btn{display:inline-block;margin:8px;padding:10px 16px;background:#ffdd00;color:#000;border-radius:6px;text-decoration:none;font-weight:bold}
+  .shape-btn:hover{background:#c9b300}
+  /* Kern-Sektion */
+  #nc-kern{margin:20px;padding:20px;background:#0a0f1e;border:1px solid #1a2a50;border-radius:10px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#e8edf5}
+  #nc-kern h2{color:#ffd700;font-size:13px;letter-spacing:2px;font-weight:400}
+  #nc-kern .mu{color:#8fa0c0;font-size:12px}
+  #nc-kern .chip{display:inline-block;border:1px solid #1a2a50;border-radius:999px;padding:4px 12px;font-size:12px;margin:2px}
+  #nc-kern .chip.ok{border-color:#7cfc00;color:#7cfc00}
+  #nc-kern .chip.bad{border-color:#ff6b6b;color:#ff6b6b}
+  #nc-kern button{font:inherit;font-size:12px;color:#ffd700;background:#0d1426;border:1px solid #ffd700;border-radius:6px;padding:8px 12px;cursor:pointer;margin:3px 3px 0 0}
+  #nc-kern button:hover{background:#ffd700;color:#000}
+  #nc-kern table{border-collapse:collapse;width:100%;font-size:12px}
+  #nc-kern td,#nc-kern th{border:1px solid #1a2a50;padding:4px 6px;text-align:left}
+  #nc-kern .y{color:#7cfc00}#nc-kern .x{color:#ff6b6b}
+  #nc-kern .c{text-align:center;font-size:15px}
+  #nc-log{height:120px;overflow:auto;background:#000;border:1px solid #1a2a50;border-radius:8px;padding:8px;font-size:11px;color:#8fa0c0}
+  /* 4u Response-Anzeige */
+  #nc-4u{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  #nc-4u .r{border:1px solid #1a2a50;border-radius:6px;padding:4px 10px;font-size:12px;color:#8fa0c0}
+  #nc-4u .r.on{border-color:#ffd700;color:#ffd700;font-weight:700}
+</style>
+</head>
+<body>
 
-<h1>iki1uc · XI · INDEX · α β γ</h1>
-<div class="mu">Türen (7 Module · 7 Formen) + Kern (α tmp-rär · β Realität · γ Standard × A B C × 1 2 3 = 27 Prüfungen). Wurzel bleibt, Neues wächst dazu.</div>
-<div class="chips" id="chips"></div>
+<h1>NC‑LAGE‑SYSTEM – Multi‑Form Navigation</h1>
 
-<!-- ===== TÜREN: 7 MODULE + 7 FORMEN (aus alter XI/index.html, nichts gelöscht) ===== -->
-<div class="box">
- <h2>TÜREN · 7 MODULE · 7 RAUMFORMEN <span class="mu">(bleiben, nichts gelöscht)</span></h2>
- <div class="tueren">
-  <div class="tuer"><h3>ΔA · DA</h3><p class="lage">Norden / Öffnung</p><a href="DA/X.room.IN">IN</a><a href="DA/X.room.OUT">OUT</a><a href="DA/X.room.CORE">CORE</a></div>
-  <div class="tuer"><h3>NΞ · NE</h3><p class="lage">Osten / Träger</p><a href="NE/X.room.IN">IN</a><a href="NE/X.room.OUT">OUT</a><a href="NE/X.room.CORE">CORE</a></div>
-  <div class="tuer"><h3>βN · BEN</h3><p class="lage">Süden / Vollender</p><a href="BEN/X.room.IN">IN</a><a href="BEN/X.room.OUT">OUT</a><a href="BEN/X.room.CORE">CORE</a></div>
-  <div class="tuer"><h3>IX° · IX</h3><p class="lage">Westen / Schieber</p><a href="IX/X.room.IN">IN</a><a href="IX/X.room.OUT">OUT</a><a href="IX/X.room.CORE">CORE</a></div>
-  <div class="tuer"><h3>XΙ · XI</h3><p class="lage">NW / Schließer</p><a href="XI/X.room.IN">IN</a><a href="XI/X.room.OUT">OUT</a><a href="XI/X.room.CORE">CORE</a></div>
-  <div class="tuer"><h3>RΩ · ROOM</h3><p class="lage">Zentrum / Matrix</p><a href="ROOM/X.room.IN">IN</a><a href="ROOM/X.room.OUT">OUT</a><a href="ROOM/X.room.CORE">CORE</a></div>
-  <div class="tuer"><h3>∪ · U</h3><p class="lage">Ober-Orbit / Ultra-Navi</p><a href="U/X.room.IN">IN</a><a href="U/X.room.OUT">OUT</a><a href="U/X.room.CORE">CORE</a></div>
- </div>
- <div class="formen">
-  <a href="matrix.html">Matrix</a><a href="pyramide.html">Pyramide</a><a href="cube.html">Würfel</a>
-  <a href="cylinder.html">Cylinder</a><a href="reorg.html">REORG-Ableitung</a><a href="zoom.html">CACHE/ZOOM</a><a href="gpu.html">GPU/CPU-Sim</a>
- </div>
- <div class="mu">Türen greifen, sobald die Räume da sind. Kein Raum = Tür bleibt Name, nichts gelöscht.</div>
+<!-- Raumformen -->
+<div class="shape-panel">
+  <h3>Raumformen</h3>
+  <a class="shape-btn" href="matrix.html">Matrix</a>
+  <a class="shape-btn" href="pyramide.html">Pyramide</a>
+  <a class="shape-btn" href="cube.html">Würfel</a>
+  <a class="shape-btn" href="cylinder.html">Cylinder</a>
+  <a class="shape-btn" href="reorg.html">REORG‑Ableitung</a>
+  <a class="shape-btn" href="zoom.html">CACHE/ZOOM</a>
+  <a class="shape-btn" href="gpu.html">GPU/CPU‑Sim</a>
 </div>
 
-<!-- ===== KERN (aus neuer iki1uc · INDEX · α β γ, nichts gelöscht) ===== -->
-<div class="box">
- <h2>FRAGE · EINWILLIGUNG · VERFAHREN</h2>
- <input id="frage" type="text" value="Wo ist HOME?" aria-label="Frage">
- <label class="ja"><input id="ja" type="checkbox"> JA — Darf ICH in dein HOME? (Einwilligung, nötig für jede Übernahme)</label>
- <div>
-  <button class="big" id="bVer" type="button">◈ OMNIÖSES VERFAHREN</button>
-  <button id="bLoes" type="button">1 · Lösen (nur α)</button>
-  <button id="bPruef" type="button">2 · Prüfen</button>
-  <button id="bUeber" type="button">3 · α → β übernehmen</button>
-  <button id="bStd" type="button">β → γ Standard setzen</button>
-  <button id="bVerw" type="button">α verwerfen (← β)</button>
-  <button id="bAStd" type="button">α ← γ</button>
-  <button id="bExp" type="button">Export JSON</button>
-  <button id="bReset" type="button">Alles zurücksetzen</button>
- </div>
- <div class="mu" style="margin-top:6px">Verfahren = Nullen ersetzen → Gleichgewicht lösen → prüfen → nur bei erfüllten Axiomen und JA nach β übernehmen. Ohne JA bleibt alles tmp-rär.</div>
+<!-- Module -->
+<div class="grid">
+  <div class="module"><h2>ΔA – DA</h2><p>LAGE: Norden / Öffnung</p><p>NC‑Zeichen: ΔA</p>
+    <a class="btn" href="../DA/X.room.IN">IN</a><a class="btn" href="../DA/X.room.OUT">OUT</a><a class="btn" href="../DA/X.room.CORE">CORE</a></div>
+  <div class="module"><h2>NΞ – NE</h2><p>LAGE: Osten / Träger</p><p>NC‑Zeichen: NΞ</p>
+    <a class="btn" href="../NE/X.room.IN">IN</a><a class="btn" href="../NE/X.room.OUT">OUT</a><a class="btn" href="../NE/X.room.CORE">CORE</a></div>
+  <div class="module"><h2>βN – BEN</h2><p>LAGE: Süden / Vollender</p><p>NC‑Zeichen: βN</p>
+    <a class="btn" href="../BEN/X.room.IN">IN</a><a class="btn" href="../BEN/X.room.OUT">OUT</a><a class="btn" href="../BEN/X.room.CORE">CORE</a></div>
+  <div class="module"><h2>IX° – IX</h2><p>LAGE: Westen / Schieber</p><p>NC‑Zeichen: IX°</p>
+    <a class="btn" href="../IX/X.room.IN">IN</a><a class="btn" href="../IX/X.room.OUT">OUT</a><a class="btn" href="../IX/X.room.CORE">CORE</a></div>
+  <div class="module"><h2>XΙ – XI</h2><p>LAGE: NW / Schließer</p><p>NC‑Zeichen: XΙ</p>
+    <a class="btn" href="X.room.IN">IN</a><a class="btn" href="X.room.OUT">OUT</a><a class="btn" href="X.room.CORE">CORE</a></div>
+  <div class="module"><h2>RΩ – ROOM</h2><p>LAGE: Zentrum / Matrix</p><p>NC‑Zeichen: RΩ</p>
+    <a class="btn" href="../ROOM/X.room.IN">IN</a><a class="btn" href="../ROOM/X.room.OUT">OUT</a><a class="btn" href="../ROOM/X.room.CORE">CORE</a></div>
+  <div class="module"><h2>∪ – U</h2><p>LAGE: Ober‑Orbit / Ultra‑Navi</p><p>NC‑Zeichen: ∪</p>
+    <a class="btn" href="../U/X.room.IN">IN</a><a class="btn" href="../U/X.room.OUT">OUT</a><a class="btn" href="../U/X.room.CORE">CORE</a></div>
 </div>
 
-<div class="box"><h2>PARAMETER · α bearbeiten, β und γ nur lesen</h2>
- <div class="w"><table id="par"><thead><tr><th>Achse</th><th>Name</th><th style="min-width:160px">α tmp-rär</th><th class="n b">β</th><th class="n g">γ</th></tr></thead><tbody></tbody></table></div>
+<!-- ===== KERN · lädt NC.js aus dem Hauptordner ===== -->
+<div id="nc-kern">
+  <h2>KERN · α β γ · 27 PRÜFUNGEN <span class="mu">(NC.js · ein Kern für alle Türen)</span></h2>
+  <div id="nc-chips"></div>
+  <div id="nc-4u"></div>
+  <label style="display:flex;gap:10px;align-items:center;margin:8px 0">
+    <input id="nc-ja" type="checkbox" style="width:22px;height:22px"> JA — Darf ICH in dein HOME?
+  </label>
+  <div>
+    <button id="nc-ver" type="button">◈ OMNIÖSES VERFAHREN</button>
+    <button id="nc-loes" type="button">1 · Lösen</button>
+    <button id="nc-pruef" type="button">2 · Prüfen</button>
+    <button id="nc-ueber" type="button">3 · α → β</button>
+    <button id="nc-std" type="button">β → γ</button>
+  </div>
+  <div style="overflow-x:auto;margin-top:8px"><table id="nc-cells"></table></div>
+  <div id="nc-log" style="margin-top:8px"></div>
+  <div class="mu" style="margin-top:6px">Kern aus <code>../NC.js</code> · 27 Prüfungen · 4u-Response · HALT löscht nichts.</div>
 </div>
 
-<div class="box"><h2>AUSWERTUNG</h2><div class="w"><table id="ev"></table></div>
- <div class="mu" style="margin-top:6px">Assim = PQ1·Licht·CO2/(400+CO2)·(1+Pfad/81·0,3) · Desim = PQ2·Temp·O2/(15+O2)·(0,8+Pfad/81·0,2) · RQ = Desim/Assim · H = Harmonie·81 · B = Achsen ≠ 0 · T = Nähe zum Gleichgewicht · Wert nach El Burro.</div></div>
-
-<div class="box"><h2>27 PRÜFUNGEN · A B C × 1 2 3 × α β γ</h2><div class="w"><table id="cells"></table></div>
- <div class="mu" style="margin-top:6px">A = 81 bleibt 81 · B = Gravitation zieht, nicht drückt (die Mitte ordnet) · C = HALT löscht nichts, Index ist Diener (nur mit JA). Schicht 1 = Atem (Aufbau/Abbau) · 2 = Umwelt (PC PQ PX) · 3 = Wurzel/Messung. Mit der Maus über ✓/✗ steht der Grund.</div></div>
-
-<div class="row2">
- <div class="box"><h2>WURZEL · 9 = 3 (α)</h2>
-  <svg viewBox="-200 -200 400 400" role="img" aria-label="Dreieck verdrahtet mit Neuneck"><polygon id="nona" fill="none" stroke="#1a2a50" stroke-width="2"/><g id="wires"></g><g id="tri"></g><g id="pts"></g></svg>
-  <div class="mu" id="wtxt" style="text-align:center"></div></div>
- <div class="box"><h2>TOWER · 3 → 9 → 81 → 9^81 → 3^(9^81)</h2><div id="tower"></div></div>
-</div>
-
-<div class="box"><h2>UMWELT · 9 ZONEN · TAKT <span id="takt">0</span>/729</h2>
- <div class="w"><table id="zon"></table></div><p class="mu" id="ztx"></p>
- <div class="mu">Takt 729 = 9 Zonen × 81. Das ▸ läuft mit. 0 gibt es nicht (0 = Unleben): ehemalige 0 sind hier 1.</div></div>
-
-<div class="box"><h2>CHRONIK</h2><div id="log"></div></div>
-
+<!-- NC.js liegt im Hauptordner u.cap/ — eine Ebene über XI/ -->
+<script src="../NC.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='NC.js';document.head.appendChild(s);"></script>
 <script>
-(()=>{
+(function(){
 "use strict";
-const $=id=>document.getElementById(id);
-const PFAD=[81,9,3,9,81];
-const P=[
- {k:"pq1",ax:"d",lab:"PQ1 Aufbau",min:0,max:2,step:.01,u:"",f:2},
- {k:"co2",ax:"e",lab:"CO2 · OPEN",min:0,max:1200,step:10,u:" ppm",f:0},
- {k:"licht",ax:"i",lab:"Licht PAR · EYE",min:0,max:2000,step:1,u:"",f:0},
- {k:"pq2",ax:"n",lab:"PQ2 Abbau",min:0,max:2,step:.01,u:"",f:2},
- {k:"o2",ax:"o",lab:"O2",min:0,max:30,step:1,u:" %",f:0},
- {k:"temp",ax:"r",lab:"Temp",min:0,max:45,step:1,u:" °C",f:0},
- {k:"pc",ax:"s",lab:"PC Wind · Wasser",min:0,max:100,step:1,u:" %",f:0},
- {k:"pq",ax:"u",lab:"PQ Böden · Pflanzen",min:0,max:100,step:1,u:" %",f:0},
- {k:"px",ax:"w",lab:"PX Person · Haus · Licht",min:0,max:100,step:1,u:" %",f:0}];
-const WZ={k:"wurzel",ax:"∛",lab:"Wurzel 9 = 3",min:0,max:100,step:1,u:" %",f:0};
-const PX=P.concat([WZ]);
-const ATEM=["pq1","co2","licht","pq2","o2","temp"],UMW=["pc","pq","px"];
-const GROUPS=[[...ATEM,"i"],UMW,["wurzel"]];
+const $ = id=>document.getElementById(id);
+const log = m=>{const d=document.createElement("div");d.textContent="["+new Date().toLocaleTimeString("de-DE")+"] "+m;$("nc-log").prepend(d);while($("nc-log").children.length>80)$("nc-log").lastChild.remove();};
+if(!window.NC){log("KERN FEHLT · NC.js nicht geladen. Tür bleibt, Kern kommt, wenn NC.js da ist.");$("nc-chips").innerHTML='<span class="chip bad">NC.js fehlt</span>';return;}
+const {B0,clone,makeG,checks,solveLicht,GROUPS,same} = NC;
+let R={b:clone(B0),g:makeG()};R.a=clone(R.b);let olive=0;
 
-/* ---------- KERNEL (rein, ohne DOM) ---------- */
-function derive(s){
- const f=PFAD[s.i]/81;
- const assim=s.pq1*(s.licht/1000)*(s.co2/(400+s.co2))*(1+f*.3);
- const desim=s.pq2*(s.temp/25)*(s.o2/(15+s.o2))*(.8+f*.2);
- const net=assim-desim,harm=(s.pc+s.pq+s.px)/3;
- const H=Math.round(harm/100*81),Bw=[...ATEM,...UMW].filter(k=>s[k]>0).length;
- const T=Math.max(0,Math.min(100,Math.round(100*(1-Math.abs(net)/Math.max(assim,desim,.001)))));
- const wert=Math.round(((H/81*.45+Bw/9*.25+T/100*.30)*70+(H*Bw*T/72900*100)*.30)*100)/100;
- return{assim,desim,net,rq:desim/Math.max(assim,.001),netpq:(s.pq1+s.pq2)/2*(1+net*.1),harm,lba:.4*s.pc+.4*s.pq+.2*s.px,
-  good:s.pc>68&&s.pq>68&&s.px>68,H,Bw,T,vol:H*Bw*T,wert,
-  werter:wert>=68?"grün":wert>=30?"gelb":"rot",
-  bew:wert<30?"ABGESOFFEN":wert<48?"SAM OK":wert<68?"NOAH OK":wert<85?"ROOT JA":"ROOT JA SAM+NOAH"};
+/* 4u · Response Layer 7 — OK/NOK/FLOW/BREAK/ECHO/VOID/ROOT */
+function respo(c){
+  const ok=c.every(x=>x.r[0].ok);
+  const anyBad=c.some(x=>x.r[0].ok===false);
+  if(ok) return "FLOW";
+  if(anyBad&&!$("nc-ja").checked) return "NOK";
+  if(anyBad) return "BREAK";
+  return "VOID";
 }
-function solveLicht(s){
- const f=PFAD[s.i]/81,d=derive(s).desim,k=s.pq1/1000*(s.co2/(400+s.co2))*(1+f*.3);
- if(!(k>0))return{ok:false,licht:s.licht};
- const L=Math.round(d/k);return{ok:L>=1&&L<=2000,licht:Math.max(1,Math.min(2000,L))};
-}
-const same=(a,b,keys)=>keys.every(k=>a[k]===b[k]);
-function checks(R,ja){
- const rows=[
-  ["A1","81 bleibt 81 · kein 0 in den 6 Atem-Achsen",(s,d)=>[ATEM.every(k=>s[k]>0),"Achse = 0: "+ATEM.filter(k=>!(s[k]>0)).join(",")]],
-  ["A2","81 bleibt 81 · kein 0 in PC, PQ, PX",(s,d)=>[UMW.every(k=>s[k]>0),"Achse = 0: "+UMW.filter(k=>!(s[k]>0)).join(",")]],
-  ["A3","81 bleibt 81 · 1 ≤ H ≤ 81 und B = 9 Achsen",(s,d)=>[d.H>=1&&d.H<=81&&d.Bw===9,`H=${d.H}, B=${d.Bw}`]],
-  ["B1","Gravitation · Aufbau = Abbau (|Netto| ≤ 0,01)",(s,d)=>[Math.abs(d.net)<=.01,"Netto "+d.net.toFixed(3)]],
-  ["B2","Gravitation · Umwelt gut (PC, PQ, PX > 68)",(s,d)=>[d.good,`PC ${s.pc} · PQ ${s.pq} · PX ${s.px}`]],
-  ["B3","Gravitation · Wurzel geschlossen (9 = 3)",(s,d)=>[s.wurzel>=100,"Wurzel "+s.wurzel+" %"]]];
- const res=rows.map(([id,txt,fn])=>({id,txt,r:["a","b","g"].map(r=>{const s=R[r],d=derive(s),[ok,why]=fn(s,d);return{ok,why:ok?"erfüllt":why};})}));
- const ct=["Atem-Änderung nur mit JA","Umwelt-Änderung nur mit JA","Wurzel-Änderung nur mit JA"];
- GROUPS.forEach((g,n)=>{
-  const ch=!same(R.a,R.b,g);
-  res.push({id:"C"+(n+1),txt:"HALT löscht nichts · "+ct[n],
-   r:[{ok:!ch||ja,why:!ch?"unverändert":ja?"geändert, JA gegeben":"geändert, JA fehlt"},{ok:true,why:"nur über das Verfahren veränderbar"},{ok:true,why:"nur über das Verfahren veränderbar"}]});
- });
- return res;
-}
+const RESP=["OK","NOK","FLOW","BREAK","ECHO","VOID","ROOT"];
 
-/* ---------- ZUSTAND ---------- */
-const clone=o=>JSON.parse(JSON.stringify(o));
-const B0={pq1:1,pq2:1,co2:420,licht:650,o2:21,temp:24,pc:62,pq:58,px:44,wurzel:0,i:2};
-function makeG(){const g={...B0,pc:88,pq:84,px:91,wurzel:100};g.licht=solveLicht(g).licht;return g;}
-let R={b:clone(B0),g:makeG()};R.a=clone(R.b);let olive=0,takt=0,zsel=3;
-try{const s=JSON.parse(localStorage.getItem("iki1uc.real")||"null");if(s&&s.b&&s.g){R.b=s.b;R.g=s.g;R.a=clone(s.b);olive=s.olive||0;if(s.frage)$("frage").value=s.frage;}}catch{}
-function save(){try{localStorage.setItem("iki1uc.real",JSON.stringify({b:R.b,g:R.g,olive,frage:$("frage").value}));}catch{}}
-function log(m){const d=document.createElement("div");d.textContent="["+new Date().toLocaleTimeString("de-DE")+"] "+m;$("log").prepend(d);while($("log").children.length>120)$("log").lastChild.remove();}
-const hash=s=>{let n=2166136261;for(let i=0;i<s.length;i++){n^=s.charCodeAt(i);n=Math.imul(n,16777619);}return(n>>>0).toString(16).padStart(8,"0");};
-const ja=()=>$("ja").checked;
-const frage=()=>($("frage").value||"").trim()||"Wo ist HOME?";
-const fmt=(v,f)=>Number(v).toFixed(f);
-
-/* ---------- AKTIONEN ---------- */
-function loesen(){
- const a=R.a;
- P.forEach(p=>{if(!(a[p.k]>0)){a[p.k]=R.g[p.k];log(`A · kein 0: ${p.ax} (${p.lab}) → ${R.g[p.k]}`);}});
- const sl=solveLicht(a);a.licht=sl.licht;
- log(sl.ok?`B · Gleichgewicht: Licht = ${a.licht} (Assim = Desim)`:`B · Gleichgewicht mit diesen Werten nicht erreichbar (Licht ${a.licht})`);
- UMW.forEach(k=>{if(a[k]<=68){a[k]=70;log(`B · Umwelt ${k.toUpperCase()} → 70 (kleinster Eingriff)`);}});
- if(a.wurzel<100){a.wurzel=100;log("B · Wurzel 9 = 3 geschlossen");}
- render();
-}
-function pruefen(){
- const c=checks(R,ja());let ok=0;c.forEach(x=>x.r.forEach(y=>{if(y.ok)ok++;}));
- log(`PRÜFEN · ${ok}/27 erfüllt · α ${c.filter(x=>x.r[0].ok).length}/9 · Tor ${c.every(x=>x.r[0].ok)?"OFFEN":"ZU"}`);
- c.filter(x=>!x.r[0].ok).forEach(x=>log(`  ✗ ${x.id} α: ${x.r[0].why}`));
- render();
-}
-function uebernehmen(){
- const c=checks(R,ja());
- if(!c.every(x=>x.r[0].ok)){log("TOR ZU · α erfüllt nicht alle neun Prüfungen, nichts übernommen.");c.filter(x=>!x.r[0].ok).forEach(x=>log(`  ✗ ${x.id}: ${x.r[0].why}`));render();return;}
- if(same(R.a,R.b,GROUPS.flat())){log("Nichts zu übernehmen · α = β.");render();return;}
- R.b=clone(R.a);olive++;
- log(`🫒 ÜBERNOMMEN α → β · Tropfen ${olive} · Zeuge ${hash(JSON.stringify(R.b))} · Frage „${frage()}“`);
- save();render();
-}
-function verfahren(){
- log(`◈ VERFAHREN · Frage „${frage()}“`);
- loesen();
- if(!ja()){log("TOR ZU · Einwilligung fehlt (Darf ICH in dein HOME?). α bleibt tmp-rär.");render();return;}
- uebernehmen();
-}
-function standard(){
- if(!ja()){log("TOR ZU · Standard setzen braucht JA.");return;}
- const c=checks(R,true).slice(0,6);
- if(!c.every(x=>x.r[1].ok)){log("β erfüllt A und B nicht · kann nicht Standard werden.");c.filter(x=>!x.r[1].ok).forEach(x=>log(`  ✗ ${x.id} β: ${x.r[1].why}`));return;}
- R.g=clone(R.b);log(`γ ← β · neuer Standard · Zeuge ${hash(JSON.stringify(R.g))}`);save();render();
-}
-$("bVer").onclick=verfahren;$("bLoes").onclick=()=>{log("1 · LÖSEN (α)");loesen();};$("bPruef").onclick=pruefen;$("bUeber").onclick=uebernehmen;$("bStd").onclick=standard;
-$("bVerw").onclick=()=>{R.a=clone(R.b);log("α verworfen · α = β");render();};
-$("bAStd").onclick=()=>{R.a=clone(R.g);log("α ← γ (Standard)");render();};
-$("bReset").onclick=()=>{if(!ja()){log("TOR ZU · Zurücksetzen braucht JA (HALT löscht nichts ohne JA).");return;}R.b=clone(B0);R.g=makeG();R.a=clone(R.b);olive=0;log("Alles zurückgesetzt auf die Ausgangswerte");save();render();};
-$("bExp").onclick=()=>{const o={frage:frage(),olive,alpha:R.a,beta:R.b,gamma:R.g,pruefungen:checks(R,ja()).map(c=>({id:c.id,a:c.r[0].ok,b:c.r[1].ok,g:c.r[2].ok})),zeuge:hash(JSON.stringify(R.b))};
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:"application/json"}));a.download="iki1uc_index.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);log("EXPORT JSON lokal");};
-$("ja").onchange=render;$("frage").onchange=save;
-
-/* ---------- PARAMETER-TABELLE (einmal bauen) ---------- */
-const tb=$("par").tBodies[0];
-PX.forEach(p=>{
- const tr=document.createElement("tr");
- tr.innerHTML=`<td class="a">${p.ax}</td><td>${p.lab}</td><td><input type="range" id="r_${p.k}" min="${p.min}" max="${p.max}" step="${p.step}" aria-label="${p.lab}"><span class="a" id="a_${p.k}"></span></td><td class="n b" id="b_${p.k}"></td><td class="n g" id="g_${p.k}"></td>`;
- tb.append(tr);$("r_"+p.k).oninput=e=>{R.a[p.k]=+e.target.value;render();};
-});
-{const tr=document.createElement("tr");tr.innerHTML=`<td class="a">▸</td><td>Pfad 81 → 9 → 3 → 9 → 81</td><td><button id="bPfad" type="button">⟲ SYNC</button> <span class="a" id="a_i"></span></td><td class="n b" id="b_i"></td><td class="n g" id="g_i"></td>`;tb.append(tr);
- $("bPfad").onclick=()=>{R.a.i=(R.a.i+1)%PFAD.length;render();};}
-
-/* ---------- WURZEL-SCHALTUNG 9 = 3 ---------- */
-const NS="http://www.w3.org/2000/svg",CC=["#e98a5c","#6fc0e0","#a5cf5c"],rad=d=>d*Math.PI/180;
-const tri=[0,1,2].map(k=>({x:70*Math.cos(rad(-90+120*k)),y:70*Math.sin(rad(-90+120*k))}));
-const non=[...Array(9)].map((_,j)=>({x:165*Math.cos(rad(-90+40*j)),y:165*Math.sin(rad(-90+40*j)),g:j%3}));
-const el=(n,at,p)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);p.appendChild(e);return e;};
-const wires=non.map(p=>el("line",{stroke:CC[p.g],"stroke-width":1.4,opacity:.75},$("wires")));
-const pts=non.map(p=>el("circle",{r:7,fill:CC[p.g]},$("pts")));
-tri.forEach((p,k)=>{el("circle",{cx:p.x,cy:p.y,r:13,fill:"#04060c",stroke:CC[k],"stroke-width":3},$("tri"));const t=el("text",{x:p.x,y:p.y+4,"text-anchor":"middle","font-size":11,fill:"#e8edf5"},$("tri"));t.textContent=")all(";});
-function wurzel(v){
- const pos=non.map((p,j)=>{const c=tri[p.g],x=p.x+(c.x-p.x)*v,y=p.y+(c.y-p.y)*v;pts[j].setAttribute("cx",x);pts[j].setAttribute("cy",y);
-  wires[j].setAttribute("x1",c.x);wires[j].setAttribute("y1",c.y);wires[j].setAttribute("x2",x);wires[j].setAttribute("y2",y);return x+","+y;});
- $("nona").setAttribute("points",pos.join(" "));
- $("wtxt").textContent=v>=1?"√9 = 3 · neun Ecken, drei Wurzeln":v<=0?"√9 = 3 · 3 × 3 = 9":"9 → 3 · "+Math.round(9-6*v)+" Ecken sichtbar";
-}
-
-/* ---------- ZONEN · TOWER ---------- */
-const ZON=[[1,"01","ORBIT","WELTRAUM / DRACHE",1,1,1,"Orbit-Träger, Beginn bei 3."],[2,"03","STRATOS","MAGNET / KANAL",5,1,1,"Magnetfeld, 3er-Schutz."],[3,"09","ATMOS","WIND / PC",35,5,1,"PC-Träger: Wind und Bewegung."],[4,"27","HYDRO","WASSER / PC",45,15,5,"PC-Träger: Wasser, Strömung und Wege."],[5,"81","LITHOS","BODEN / PQ KNOTEN",10,40,10,"PQ-Träger: Böden und 12 Knoten."],[6,"81²","BIOS","PFLANZE / TIER / PQ",15,50,15,"PQ-Träger: Leben und Mikroben."],[7,"243","ANTHRO","HAUS / PX",10,20,40,"PX-Träger: Haus und Licht."],[8,"729","DOMUS","LICHT / ROM",5,10,55,"PX-Träger: Haus und Licht."],[9,"9. ZONE","PERSON","MENSCH / PX",1,1,80,"9. Zone: Mensch, Ort unbekannt."]];
-function renderZon(){
- const tz=Math.floor(takt/81)+1;
- $("zon").innerHTML="<tr><th></th><th>K</th><th>NAME</th><th>SUB</th><th class='n'>PC</th><th class='n'>PQ</th><th class='n'>PX</th></tr>"+
-  ZON.map(z=>`<tr class="${z[0]===zsel?"sel":""}" data-z="${z[0]}" style="cursor:pointer"><td class="y">${z[0]===tz?"▸":""}</td><td>${z[1]}</td><td>${z[2]}</td><td>${z[3]}</td><td class="n">${z[4]}</td><td class="n">${z[5]}</td><td class="n">${z[6]}</td></tr>`).join("");
- $("zon").querySelectorAll("[data-z]").forEach(r=>r.onclick=()=>{zsel=+r.dataset.z;renderZon();});
- const z=ZON[zsel-1];$("ztx").textContent=`${z[2]} — ${z[3]} — ${z[7]}`;
-}
-{const n=9n**81n,d3=String(n).length,d4=(Number(n)*Math.log10(3)).toExponential(2);
- $("tower").innerHTML=`<div>L0 · 3 · 3^1 = 3 · 1 Stelle</div><div>L1 · 9 · 3^2 = 9 · 1 Stelle</div><div>L2 · 81 · 9^2 = 3^4 = 81 · 2 Stellen</div><div>L3 · 9^81 · <b class="y">${d3}</b> Stellen · Shard-Basis</div><div>L4 · 3^(9^81) · ≈ <b class="y">${d4}</b> Stellen · INDUSTRY</div><div class="mu" style="margin-top:6px">berechnet, nicht behauptet · HALT = ZIEL</div>`;}
-
-/* ---------- ANZEIGE ---------- */
+const ja=()=>$("nc-ja").checked;
 function render(){
- const A=R.a,c=checks(R,ja());
- PX.forEach(p=>{const r=$("r_"+p.k);if(+r.value!==A[p.k])r.value=A[p.k];
-  $("a_"+p.k).textContent=" "+fmt(A[p.k],p.f)+p.u;$("b_"+p.k).textContent=fmt(R.b[p.k],p.f)+p.u;$("g_"+p.k).textContent=fmt(R.g[p.k],p.f)+p.u;});
- $("a_i").textContent=" "+PFAD[A.i]+" · i="+A.i;$("b_i").textContent=PFAD[R.b.i]+" · i="+R.b.i;$("g_i").textContent=PFAD[R.g.i]+" · i="+R.g.i;
- const D=["a","b","g"].map(r=>derive(R[r]));
- const rows=[["Assim",d=>d.assim.toFixed(3)],["Desim",d=>d.desim.toFixed(3)],["Netto",d=>d.net.toFixed(3)],["RQ",d=>d.rq.toFixed(2)],["Netto-PQ",d=>d.netpq.toFixed(3)],["Harmonie %",d=>d.harm.toFixed(1)],["LBA",d=>d.lba.toFixed(1)],["Mensch",d=>d.good?"GUT":"SCHLECHT"],["H (0–81)",d=>d.H],["B (0–9)",d=>d.Bw],["T %",d=>d.T],["Volumen",d=>d.vol],["Wert",d=>d.wert.toFixed(2)],["Werter",d=>d.werter],["Bewerternter",d=>d.bew]];
- $("ev").innerHTML="<tr><th></th><th class='n a'>α</th><th class='n b'>β</th><th class='n g'>γ</th></tr>"+rows.map(([n,f])=>`<tr><th>${n}</th>${D.map(d=>`<td class="n">${f(d)}</td>`).join("")}</tr>`).join("");
- const tot=[0,0,0];c.forEach(x=>x.r.forEach((y,i)=>{if(y.ok)tot[i]++;}));
- $("cells").innerHTML=`<tr><th></th><th>Satz</th><th class="c a">α ${tot[0]}/9</th><th class="c b">β ${tot[1]}/9</th><th class="c g">γ ${tot[2]}/9</th></tr>`+
-  c.map(x=>`<tr><th>${x.id}</th><td>${x.txt}</td>${x.r.map(y=>`<td class="c ${y.ok?"y":"x"}" title="${y.why}">${y.ok?"✓":"✗"}</td>`).join("")}</tr>`).join("");
- const all=tot[0]+tot[1]+tot[2],open=c.every(x=>x.r[0].ok);
- $("chips").innerHTML=`<span class="chip ${all===27?"ok":"bad"}">ERFÜLLUNG ${all}/27</span><span class="chip ${open?"ok":"bad"}">TOR 99 · ${open?"OPEN":"CLOSED"}</span><span class="chip">🫒 OLIVE ${olive}</span><span class="chip">α ${tot[0]}/9 · β ${tot[1]}/9 · γ ${tot[2]}/9</span><span class="chip ${ja()?"ok":"bad"}">${ja()?"JA gegeben":"JA fehlt"}</span>`;
- wurzel(A.wurzel/100);
+  const c=checks(R,ja()),tot=[0,0,0];
+  c.forEach(x=>x.r.forEach((y,i)=>{if(y.ok)tot[i]++;}));
+  $("nc-cells").innerHTML=`<tr><th></th><th>Satz</th><th class="c">α ${tot[0]}/9</th><th class="c">β ${tot[1]}/9</th><th class="c">γ ${tot[2]}/9</th></tr>`+
+    c.map(x=>`<tr><th>${x.id}</th><td>${x.txt}</td>${x.r.map(y=>`<td class="c ${y.ok?"y":"x"}" title="${y.why}">${y.ok?"✓":"✗"}</td>`).join("")}</tr>`).join("");
+  const all=tot[0]+tot[1]+tot[2],open=c.every(x=>x.r[0].ok),r=respo(c);
+  $("nc-chips").innerHTML=`<span class="chip ${all===27?"ok":"bad"}">ERFÜLLUNG ${all}/27</span><span class="chip ${open?"ok":"bad"}">TOR · ${open?"OPEN":"CLOSED"}</span><span class="chip">🫒 OLIVE ${olive}</span><span class="chip ${ja()?"ok":"bad"}">${ja()?"JA gegeben":"JA fehlt"}</span>`;
+  $("nc-4u").innerHTML=RESP.map(k=>`<span class="r ${k===r?"on":""}">${k}</span>`).join("");
 }
-/* Takt abschaltbar (Regel: kein Loop) — Klick auf Takt-Zahl schaltet um */
-let taktAn=true;
-setInterval(()=>{if(!taktAn)return;takt=(takt+1)%729;$("takt").textContent=takt;if(takt%81===0)renderZon();},121.5);
-$("takt").style.cursor="pointer";$("takt").title="Klick = Takt an/aus (kein Loop)";
-$("takt").onclick=()=>{taktAn=!taktAn;log("TAKT "+(taktAn?"AN":"AUS")+" (kein Loop, wenn AUS)");};
-
-renderZon();render();
-log("[SYSTEM] XI/index geladen · Türen 7+7 · Kern α β γ · 27 Prüfungen");
-log("Tipp: JA setzen, dann „OMNIÖSES VERFAHREN“.");
+function loesen(){const a=R.a;
+  ["pq1","co2","licht","pq2","o2","temp","pc","pq","px","wurzel"].forEach(k=>{if(!(a[k]>0)){a[k]=R.g[k]>0?R.g[k]:1;log("A · kein 0: "+k+" → "+a[k]);}});
+  const sl=solveLicht(a);a.licht=sl.licht;log("B · Licht = "+a.licht);
+  ["pc","pq","px"].forEach(k=>{if(a[k]<=68){a[k]=70;log("B · "+k.toUpperCase()+" → 70");}});
+  if(a.wurzel<100){a.wurzel=100;log("B · Wurzel 9 = 3 geschlossen");}
+  render();}
+function pruefen(){const c=checks(R,ja());let ok=0;c.forEach(x=>x.r.forEach(y=>{if(y.ok)ok++;}));
+  log(`PRÜFEN · ${ok}/27 · RESPONSE ${respo(c)}`);render();}
+function uebernehmen(){const c=checks(R,ja());
+  if(!c.every(x=>x.r[0].ok)){log("TOR ZU · BREAK · α erfüllt nicht alle neun.");render();return;}
+  if(same(R.a,R.b,GROUPS.flat())){log("ECHO · nichts zu übernehmen · α = β.");render();return;}
+  R.b=clone(R.a);olive++;log("🫒 ÜBERNOMMEN α → β · FLOW · Tropfen "+olive);render();}
+function verfahren(){log("◈ VERFAHREN");loesen();if(!ja()){log("TOR ZU · NOK · Einwilligung fehlt.");render();return;}uebernehmen();}
+function standard(){if(!ja()){log("TOR ZU · NOK · Standard braucht JA.");return;}
+  const c=checks(R,true).slice(0,6);
+  if(!c.every(x=>x.r[1].ok)){log("BREAK · β erfüllt A und B nicht.");return;}
+  R.g=clone(R.b);log("γ ← β · ROOT · neuer Standard");render();}
+$("nc-ver").onclick=verfahren;$("nc-loes").onclick=loesen;$("nc-pruef").onclick=pruefen;$("nc-ueber").onclick=uebernehmen;$("nc-std").onclick=standard;
+$("nc-ja").onchange=render;
+render();
+log("XI/index geladen · Türen 7+7 · Kern aus ../NC.js · 27 Prüfungen · 4u aktiv");
 })();
-</script></body></html>
+</script>
+</body>
+</html>
