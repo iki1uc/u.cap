@@ -1,39 +1,371 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>4u – EDITport</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4u · EDITport · editieren · 9 Weltwunder × 9 · gegeben → geschenkt</title>
 <style>
-body{background:#000;color:#0f0;font-family:monospace;padding:20px;}
-pre{background:#111;padding:12px;border:1px solid #333;}
-textarea{background:#111;color:#0f0;border:1px solid #333;padding:10px;width:300px;height:120px;}
-button{background:#111;color:#0f0;border:1px solid #333;padding:8px 16px;}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#0f0;font:14px ui-monospace,Consolas,monospace;padding:16px}
+h1{font-size:18px;border-bottom:1px solid #0f0;padding-bottom:8px;margin:0 0 8px}
+h2{color:#ffcc44;font-size:13px;margin:0 0 8px}
+h3{color:#38d9e8;font-size:12px;margin:10px 0 4px}
+.box{border:1px solid #0f0;padding:12px;margin:10px 0;border-radius:4px}
+.box.edit{border-color:#35e6a0}
+.box.wunder{border-color:#ffcc44}
+.box.gabe{border-color:#6cf}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+button{background:#111;color:#0f0;border:1px solid #0f0;padding:9px 14px;cursor:pointer;margin:3px 3px 3px 0;font-family:inherit}
+button:hover{background:#0f0;color:#000}
+button:disabled{opacity:.3;cursor:not-allowed}
+pre{white-space:pre-wrap;background:#050505;border:1px solid #1a3a1a;padding:10px;margin:6px 0;max-height:320px;overflow:auto}
+.da{color:#00ff66}.gold{color:#ffcc44}.cyan{color:#38d9e8}.respo{color:#6cf}.drift{color:#ff5d73}.void{color:#ff3b30}
+.badge{display:inline-block;border:1px solid #0f0;padding:2px 8px;border-radius:99px;font-size:11px;margin:2px}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #1a3a1a;padding:6px;font-size:12px;text-align:left}
+th{color:#ffcc44}
+textarea,input[type=text]{background:#000;color:#0f0;border:1px solid #0f0;padding:8px;font-family:inherit;width:100%}
+textarea{height:160px;resize:vertical}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
+.nav button{background:#0a1a22;color:#38d9e8;border-color:#38d9e8}
+.nav button:hover{background:#38d9e8;color:#000}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:520px}
+.w{border:1px solid #1a3a1a;border-radius:6px;padding:8px;background:#050505;cursor:pointer;text-align:center;font-size:12px}
+.w:hover{border-color:#ffcc44;color:#ffcc44}
+.w.sel{border-color:#35e6a0;color:#35e6a0;background:#04120a}
+.w .n{font-size:15px;color:#ffcc44}
+.w .t{font-size:10px;color:#a2abc0}
 </style>
 </head>
-
 <body>
+<h1>4u · EDITport · editieren · 9 Weltwunder × 9 · gegeben → geschenkt</h1>
+<p>
+<span class="badge">4.u = Edit-Layer</span>
+<span class="badge">9 Weltwunder</span>
+<span class="badge">9× = 81</span>
+<span class="badge">gegeben → geschenkt</span>
+<span class="badge">fair zurückgegeben</span>
+<span class="badge">2.u = ERN 198</span>
+<span class="badge">Dreieck = DA</span>
+<span class="badge">kein HALT · kein Loop</span>
+<span class="badge">HOME 40 · MITTE 41</span>
+</p>
 
-<h1>4u – EDITport</h1>
+<!-- NAV -->
+<div class="nav">
+  <button onclick="gotoPos(0)">1-1-1</button>
+  <button onclick="gotoPos(40)">HOME 40</button>
+  <button onclick="gotoPos(41)">MITTE 41</button>
+  <button onclick="gotoPos(81)">81</button>
+  <button onclick="gotoPos(364)">KUBUS 364</button>
+  <button onclick="gotoPos(728)">ENDE 728</button>
+  <span class="badge" id="posBadge">POS: 0 = 1-1-1</span>
+  <span class="badge" id="editBadge">EDITS: 0</span>
+  <span class="badge" id="gabeBadge">GEGEBEN: 0</span>
+</div>
 
-<textarea id="edit">Hier bearbeiten…</textarea>
-<button onclick="run()">EDIT</button>
+<!-- 0 · PRÜFUNG -->
+<div class="box"><h2>0 · PRÜFUNG — da oder nicht da</h2>
+  <label><input type="checkbox" id="da_a" checked> a / X da</label>
+  <label><input type="checkbox" id="da_b" checked> b / Y da</label>
+  <label><input type="checkbox" id="da_c" checked> c / Z da</label><br>
+  <button onclick="dreieckRufen()">DREIECK RUFEN</button>
+  <p>4.u: <span id="mode4u">FLOW</span> · Dreieck: <span id="dreieckState">DA</span></p>
+  <pre id="outDreieck">Bereit...</pre>
+</div>
 
-<pre id="out">Bereit...</pre>
+<!-- 1 · 9 WELTWUNDER -->
+<div class="box wunder"><h2>1 · 9 WELTWUNDER — gegeben · einmal · dann 9× genommen</h2>
+  <p class="lbl">9 feste Punkte. Einmal gegeben. Neunmal genommen. Als Funktion geschenkt. Fair zurückgegeben.</p>
+  <div class="wgrid" id="wgrid"></div>
+  <p>Gewählt: <span id="wSel" class="gold">—</span> · 9× genommen: <span id="wNeun" class="cyan">0</span> · gegebene Summe: <span id="wSumme" class="da">0</span></p>
+  <div class="nav">
+    <button onclick="wunderNehmen()">9× NEHMEN (gegeben)</button>
+    <button onclick="wunderGeben()">FAIR ZURÜCKGEBEN</button>
+    <button onclick="wunderFunktion()">ALS FUNKTION SCHENKEN</button>
+    <button onclick="wunderReset()">NEU</button>
+  </div>
+  <pre id="outWunder">9 Weltwunder liegen bereit. Einmal gegeben, neunmal nehmbar.</pre>
+</div>
+
+<!-- 2 · EDITOR -->
+<div class="box edit"><h2>2 · EDITOR — hier wird editiert</h2>
+  <p class="lbl">EDIT heißt editieren. Der Text ist die Quelle. Leer bleibt VOID.</p>
+  <textarea id="edit" placeholder="Hier bearbeiten…">Hier bearbeiten…</textarea>
+  <div class="nav">
+    <button onclick="editUebernehmen()">EDIT ÜBERNEHMEN</button>
+    <button onclick="editAusWunder()">AUS WELTWUNDER FÜLLEN</button>
+    <button onclick="editAusImport()">AUS IMport ZIEHEN</button>
+    <button onclick="editLeeren()">LEEREN</button>
+    <button onclick="editRueckgaengig()">↶ RÜCKGÄNGIG</button>
+  </div>
+  <p>Zeichen: <span id="editLen" class="cyan">0</span> · Wörter: <span id="editWort" class="cyan">0</span> · Status: <span id="editStatus">neu</span></p>
+</div>
+
+<!-- 3 · AUSGABE -->
+<div class="box edit"><h2>3 · AUSGABE — was rauskommt</h2>
+  <div class="nav">
+    <button onclick="run('json')">JSON</button>
+    <button onclick="run('txt')">TXT</button>
+    <button onclick="run('xml')">XML</button>
+    <button onclick="run('md')">MD</button>
+  </div>
+  <p>Format: <span id="fmt" class="cyan">—</span> · Status: <span id="outStatus">—</span></p>
+  <pre id="out">Bereit... 4.u editiert, was da ist.</pre>
+  <div class="nav">
+    <button onclick="download()">▼ DOWNLOAD</button>
+    <button onclick="kopieren()">⧉ KOPIEREN</button>
+  </div>
+</div>
+
+<!-- 4 · 4.all -->
+<div class="box"><h2>4 · 4.all = 4.u + 2.u + Dreieck</h2>
+  <table>
+    <tr><th>Teil</th><th>Bedeutung</th><th>Wert</th><th>Status</th></tr>
+    <tr><td>4.u</td><td>Edit-Layer</td><td id="t4u">—</td><td id="s4u">wartet</td></tr>
+    <tr><td>2.u</td><td>ERN</td><td id="t2u">198</td><td id="s2u">33+66+99</td></tr>
+    <tr><td>Dreieck</td><td>a·b·c</td><td id="tDreieck">DA</td><td id="sDreieck">3·9·81</td></tr>
+    <tr><td colspan="2"><b>4.all</b></td><td id="tAll">—</td><td id="sAll">Summe</td></tr>
+  </table>
+  <button onclick="allRechnen()">4.all RECHNEN</button>
+  <pre id="outAll">4.all = 4.u + 2.u + Dreieck. Noch nicht gerechnet.</pre>
+</div>
+
+<!-- 5 · ZEUGE -->
+<div class="box"><h2>5 · ZEUGE — angehängt, nichts gelöscht</h2>
+  <pre id="zeuge">ZEUGE:
+- EDITport editiert, was da ist
+- 9 Weltwunder gegeben, 9× genommen, fair zurückgegeben
+- kein HALT, kein Loop, kein Polling
+- HOME 40 bleibt Referenz · MITTE 41 bleibt fest
+- 729 Kette behalten</pre>
+  <div class="nav">
+    <button onclick="zeugeExport()">EXPORT (JSON)</button>
+    <button onclick="zeugeKette()">KETTE PRÜFEN</button>
+  </div>
+  <pre id="zeugeJson"></pre>
+</div>
 
 <script>
-function run(){
-  const x = edit.value;
-  const data = {
-    layer: "4u",
-    type: "edit",
-    content: x,
-    status: "ok"
-  };
-  out.textContent = JSON.stringify(data, null, 2);
-}
-</script>
+"use strict";
+// 4u · EDITport · editieren · 9 Weltwunder × 9 · gegeben → geschenkt · fair zurückgegeben
+// 1 Datei · offline · kein Build · kein Server · nichts gelöscht
+// HOME 40 · MITTE 41 · 4.all = 4.u + 2.u + Dreieck
 
+var $ = function (i) { return document.getElementById(i); };
+
+// ---- RAUM ----
+var HOME = 40, CENTER = 41, KUBUS = 364, ENDE = 728;
+function raumText(p) { var k = Math.floor(p / 81) + 1, rest = p % 81; return k + "-" + (Math.floor(rest / 9) + 1) + "-" + ((rest % 9) + 1); }
+function posName(p) {
+  if (p === HOME) { return "HOME 40 = 5-5-1"; }
+  if (p === CENTER) { return "MITTE 41 = 5-5-2"; }
+  if (p === 81) { return "81 = 9×9"; }
+  if (p === KUBUS) { return "KUBUS 364 = 5-5-5"; }
+  if (p === ENDE) { return "ENDE 728 = 9-9-9"; }
+  return raumText(p);
+}
+function home(n) { return Math.min(n, HOME); }
+
+// ---- Zustand ----
+var UNI = { a: { da: true }, b: { da: true }, c: { da: true } };
+var position = 0, fmtAktuell = null, editZaehler = 0, gegeben = 0;
+var letzterStand = null;
+var FLUSS = { puls: 0, drift: 0, exporte: 0 };
+
+// ---- 9 WELTWUNDER ----
+var WUNDER = [
+  { n: 1, t: "Pyramide" }, { n: 2, t: "Hängende Gärten" }, { n: 3, t: "Artemis" },
+  { n: 4, t: "Zeus" }, { n: 5, t: "Mausoleum" }, { n: 6, t: "Koloss" },
+  { n: 7, t: "Leuchtturm" }, { n: 8, t: "Mauer" }, { n: 9, t: "Tempel" }
+];
+var wunderSel = -1, wunderNeun = 0, wunderSumme = 0, wunderFunktionAn = false;
+
+function renderWunder() {
+  var g = $("wgrid"); g.innerHTML = "";
+  WUNDER.forEach(function (w, i) {
+    var d = document.createElement("div");
+    d.className = "w" + (i === wunderSel ? " sel" : "");
+    d.innerHTML = '<div class="n">' + w.n + '</div><div>' + w.t + '</div><div class="t">gegeben</div>';
+    d.onclick = function () { wunderSel = i; renderWunder(); $("wSel").textContent = w.n + " · " + w.t; zeugeHinzu("Weltwunder gewählt: " + w.n + " " + w.t); };
+    g.appendChild(d);
+  });
+  $("wNeun").textContent = wunderNeun;
+  $("wSumme").textContent = wunderSumme;
+}
+function wunderNehmen() {
+  if (wunderSel < 0) { $("outWunder").textContent = "Erst ein Weltwunder wählen."; return; }
+  wunderNeun += 1; wunderSumme += (wunderSel + 1);
+  $("wNeun").textContent = wunderNeun; $("wSumme").textContent = wunderSumme;
+  $("outWunder").textContent = "9× NEHMEN (gegeben)\nGewählt: " + WUNDER[wunderSel].n + " " + WUNDER[wunderSel].t +
+    "\nNeunmal genommen: " + wunderNeun + "/9\nSumme: " + wunderSumme + "\n" +
+    (wunderNeun >= 9 ? "VOLL — neunmal genommen. Als Funktion schenkbar." : "Noch " + (9 - wunderNeun) + " offen.");
+  zeugeHinzu("9× nehmen: " + wunderNeun);
+}
+function wunderGeben() {
+  if (wunderNeun === 0) { $("outWunder").textContent = "Nichts genommen — nichts zurückzugeben."; return; }
+  var zurueck = wunderSumme; wunderNeun = 0; wunderSumme = 0;
+  $("wNeun").textContent = 0; $("wSumme").textContent = 0;
+  $("gabeBadge").textContent = "GEGEBEN: " + (gegeben += zurueck);
+  $("outWunder").textContent = "FAIR ZURÜCKGEBEN\n" + zurueck + " zurückgegeben. Nichts behalten.\nFair gegeben.";
+  zeugeHinzu("fair zurückgegeben: " + zurueck);
+}
+function wunderFunktion() {
+  if (wunderNeun < 9) { $("outWunder").textContent = "Erst neunmal nehmen. Dann als Funktion schenken."; return; }
+  wunderFunktionAn = true;
+  var f = "f(x) = 9 × x   // gegeben → geschenkt\n9 Weltwunder, einmal gegeben, neunmal genommen,\nals Funktion geschenkt. fair.";
+  $("outWunder").textContent = "ALS FUNKTION GESCHENKT\n" + f;
+  $("edit").value = f; editZaehler++;
+  $("outWunder").textContent += "\n\nIn den Editor geschrieben.";
+  zeugeHinzu("Funktion geschenkt");
+}
+function wunderReset() { wunderSel = -1; wunderNeun = 0; wunderSumme = 0; wunderFunktionAn = false; renderWunder(); $("wSel").textContent = "—"; $("outWunder").textContent = "Neu. 9 Weltwunder liegen bereit."; zeugeHinzu("Weltwunder neu"); }
+
+// ---- Dreieck ----
+function syncDa() { UNI.a.da = $("da_a").checked; UNI.b.da = $("da_b").checked; UNI.c.da = $("da_c").checked; }
+function dreieckDa() { return UNI.a.da && UNI.b.da && UNI.c.da; }
+function dreieckRufen() {
+  syncDa(); var st = $("dreieckState");
+  if (!dreieckDa()) { st.textContent = "NICHT DA"; st.className = "drift"; $("outDreieck").textContent = "Ein Punkt fehlt.\nKein Edit ohne Dreieck."; return; }
+  st.textContent = "DA"; st.className = "da";
+  $("outDreieck").textContent = "DREIECK = DA\na / X = 3 · b / Y = 9 · c / Z = 81\nDreieck ruft X -> Y -> Z. Kein Z vor X.";
+  zeugeHinzu("Dreieck gerufen: DA");
+}
+
+// ---- EDITOR ----
+function editStand() {
+  var t = $("edit").value;
+  $("editLen").textContent = t.length;
+  $("editWort").textContent = t.trim() ? t.trim().split(/\s+/).length : 0;
+  return t;
+}
+function editUebernehmen() {
+  var t = editStand();
+  if (!t.trim()) { $("editStatus").textContent = "VOID"; $("editStatus").className = "void"; $("out").textContent = "VOID — leer. EDITport erfindet nichts."; return; }
+  letzterStand = t; editZaehler++;
+  $("editBadge").textContent = "EDITS: " + editZaehler;
+  $("editStatus").textContent = "übernommen"; $("editStatus").className = "da";
+  $("out").textContent = "EDIT ÜBERNEHMEN\n" + t.length + " Zeichen übernommen.\nPosition: " + position + " = " + posName(position);
+  zeugeHinzu("Edit übernommen · " + t.length + " Zeichen");
+}
+function editAusWunder() {
+  if (wunderSel < 0) { $("out").textContent = "Erst ein Weltwunder wählen."; return; }
+  var w = WUNDER[wunderSel];
+  $("edit").value = "Weltwunder " + w.n + ": " + w.t + "\ngegeben · einmal · 9× genommen · fair zurückgegeben";
+  editStand(); $("out").textContent = "Aus Weltwunder " + w.n + " gefüllt.";
+  zeugeHinzu("Editor aus Weltwunder " + w.n);
+}
+function editAusImport() {
+  var nav = safeLoad("4U_IMPORT_NAV", null);
+  if (!nav) { $("out").textContent = "VOID — IMport hat nichts hinterlassen."; return; }
+  if (typeof nav.position === "number") { position = nav.position; gotoPos(position); }
+  $("edit").value = JSON.stringify(nav, null, 2); editStand();
+  $("out").textContent = "Aus IMport gezogen. Position = " + position + " = " + posName(position);
+  zeugeHinzu("Editor aus IMport");
+}
+function editLeeren() { $("edit").value = ""; editStand(); $("editStatus").textContent = "leer"; $("editStatus").className = "void"; $("out").textContent = "Leer. VOID."; }
+function editRueckgaengig() {
+  if (letzterStand === null) { $("out").textContent = "Nichts rückgängig zu machen."; return; }
+  $("edit").value = letzterStand; editStand(); $("out").textContent = "Rückgängig. Letzter Stand wieder da."; zeugeHinzu("Rückgängig");
+}
+
+// ---- AUSGABE ----
+function run(format) {
+  if (!dreieckDa()) { syncDa(); if (!dreieckDa()) { $("out").textContent = "Kein Edit ohne Dreieck."; return; } }
+  var t = $("edit").value;
+  if (!t.trim()) { $("out").textContent = "VOID — nichts zu editieren."; $("outStatus").textContent = "VOID"; $("outStatus").className = "void"; return; }
+  fmtAktuell = format; $("fmt").textContent = format.toUpperCase();
+
+  var daten = {
+    layer: "4.u", type: "edit", format: format,
+    position: position, raum: posName(position),
+    dreieck: dreieckDa() ? "DA" : "NICHT DA",
+    weltwunder: wunderSel >= 0 ? WUNDER[wunderSel].n + " " + WUNDER[wunderSel].t : null,
+    neunmal: wunderNeun, gegeben: gegeben,
+    content: t, status: "ok", t: new Date().toISOString()
+  };
+
+  var aus = "";
+  if (format === "json") { aus = JSON.stringify(daten, null, 2); }
+  else if (format === "txt") { aus = "4.u EDITPORT\nPosition: " + position + " = " + posName(position) + "\nWeltwunder: " + (daten.weltwunder || "—") + "\n9× genommen: " + wunderNeun + "\nGegeben: " + gegeben + "\n\nCONTENT:\n" + t; }
+  else if (format === "xml") { aus = '<edit layer="4.u" type="edit" position="' + position + '" raum="' + posName(position) + '">\n  <dreieck>' + (dreieckDa() ? "DA" : "NICHT DA") + '</dreieck>\n  <weltwunder>' + (daten.weltwunder || "—") + '</weltwunder>\n  <content><![CDATA[' + t + ']]></content>\n</edit>'; }
+  else if (format === "md") { aus = "# 4.u EDITPORT\n\n- **Position:** " + position + " = " + posName(position) + "\n- **Weltwunder:** " + (daten.weltwunder || "—") + "\n- **9× genommen:** " + wunderNeun + "\n- **Gegeben:** " + gegeben + "\n\n## Content\n\n```\n" + t + "\n```"; }
+
+  $("out").textContent = aus;
+  $("outStatus").textContent = "OK"; $("outStatus").className = "da";
+  FLUSS.exporte++;
+  zeugeHinzu("EDIT Ausgabe " + format.toUpperCase() + " · " + aus.length + " Zeichen");
+}
+
+// ---- DOWNLOAD / KOPIEREN ----
+function download() {
+  if (!fmtAktuell) { $("out").textContent = "Erst Format wählen."; return; }
+  var aus = $("out").textContent;
+  var ext = { json: "json", txt: "txt", xml: "xml", md: "md" }[fmtAktuell];
+  try {
+    var blob = new Blob([aus], { type: "text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "4u-edit-" + position + "." + ext;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    $("out").textContent = aus + "\n\n▼ Download: 4u-edit-" + position + "." + ext;
+    zeugeHinzu("Download " + a.download);
+  } catch (e) { $("out").textContent = "Download-Fehler: " + e.message; }
+}
+function kopieren() {
+  var aus = $("out").textContent;
+  if (!aus || aus.indexOf("Bereit") === 0) { $("out").textContent = "Nichts zu kopieren."; return; }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(aus); $("out").textContent = aus + "\n\n⧉ Kopiert."; }
+    else { $("edit").value = aus; $("out").textContent = aus + "\n\n⧉ In Editor kopiert."; }
+    zeugeHinzu("Kopiert");
+  } catch (e) { $("out").textContent = "Kopier-Fehler."; }
+}
+
+// ---- 4.all ----
+function allRechnen() {
+  var u4 = editZaehler, u2 = 198, dreieck = dreieckDa() ? (3 * 9 * 81) : 0;
+  var all = u4 + u2 + dreieck;
+  $("t4u").textContent = u4; $("s4u").textContent = u4 > 0 ? "aktiv" : "wartet";
+  $("t2u").textContent = u2; $("s2u").textContent = "33+66+99";
+  $("tDreieck").textContent = dreieckDa() ? "DA" : "NICHT DA"; $("sDreieck").textContent = "3·9·81 = " + dreieck;
+  $("tAll").textContent = all; $("sAll").textContent = "4.u(" + u4 + ") + 2.u(" + u2 + ") + Dreieck(" + dreieck + ")";
+  $("outAll").textContent = "4.all = 4.u + 2.u + Dreieck\n= " + u4 + " + " + u2 + " + " + dreieck + "\n= " + all;
+  zeugeHinzu("4.all = " + all);
+}
+
+// ---- ZEUGE ----
+var chain = [], NULL_HASH = "0000000000000000";
+function fnv(s, x) { x >>>= 0; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x.toString(16).padStart(8, "0"); }
+function H(s) { return fnv(s, 2166136261) + fnv(s, 0x9747b28c); }
+function chainOk() { var p = NULL_HASH; return chain.every(function (e, i) { var ok = e.i === i && e.vorher === p && e.hash === H(e.vorher + "|" + e.i + "|" + e.text); p = e.hash; return ok; }); }
+function zeugeHinzu(z) { var i = chain.length, v = i ? chain[i - 1].hash : NULL_HASH, t = new Date().toISOString() + " · " + z; chain.push({ i: i, vorher: v, hash: H(v + "|" + i + "|" + t), text: t }); $("zeuge").textContent += "\n- " + t + "  [" + chain[i].hash.slice(0, 8) + "]"; }
+function zeugeExport() {
+  $("zeugeJson").textContent = JSON.stringify({
+    entity: "AVATAR", datei: "EDITport.html", layer: "4.u", modus: "editieren · ohne HALT",
+    dreieck: dreieckDa() ? "DA" : "NICHT DA", position: position, raum: posName(position),
+    edits: editZaehler, weltwunder: { gewaehlt: wunderSel, neunmal: wunderNeun, gegeben: gegeben, funktion: wunderFunktionAn },
+    kette: chainOk() ? "unversehrt" : "BESCHÄDIGT", eintraege: chain.length, zeuge: $("zeuge").textContent
+  }, null, 2);
+  zeugeHinzu("EXPORT ZEUGE");
+}
+function zeugeKette() { $("zeugeJson").textContent = "KETTE " + (chainOk() ? "unversehrt" : "BESCHÄDIGT") + "\nEinträge: " + chain.length; zeugeHinzu("KETTE geprüft"); }
+
+// ---- NAV ----
+function gotoPos(p) {
+  if (p < 0 || p > 728) { $("posBadge").textContent = "POS: ungültig"; return; }
+  position = p; $("posBadge").textContent = "POS: " + p + " = " + posName(p);
+  safeSave("4U_EDIT_NAV", { position: position, t: Date.now() });
+  zeugeHinzu("gotoPos " + position + " = " + posName(position));
+}
+
+// ---- safeLoad / safeSave ----
+function safeLoad(key, fb) { try { var r = (typeof localStorage !== "undefined") ? localStorage.getItem(key) : null; return (r === null || r === undefined) ? fb : JSON.parse(r); } catch (e) { return fb; } }
+function safeSave(key, v) { try { if (typeof localStorage !== "undefined") { localStorage.setItem(key, JSON.stringify(v)); return true; } return false; } catch (e) { return false; } }
+
+// ---- START ----
+renderWunder(); editStand(); gotoPos(0);
+zeugeHinzu("START · EDITport.html · 4.u · 9 Weltwunder × 9");
+</script>
 </body>
 </html>
