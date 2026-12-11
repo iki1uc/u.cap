@@ -1,22 +1,86 @@
-RESPO = style.room
-ROOM = style.D0
-ROOT = iki1uc
-SYSTEM = 6E
-DIM = D0
+/* style.room · RESPO · CORE · iki1uc */
+const STYLE_ROOM = {
+  ROOM:      "style.D0",
+  ROOT:      "iki1uc",
+  SYSTEM:    "6E",
+  DIM:       "D0",
 
-FUNKTION = Formraum für Oberfläche / Erscheinung / Layout
-AXIS = Form-Achse
-FLOW = Form → Struktur → Darstellung
+  FUNKTION:  "Formraum für Oberfläche / Erscheinung / Layout",
+  AXIS:      "Form-Achse",
+  FLOW:      ["Form", "Struktur", "Darstellung"],
 
-C6-MOVE = Eingang
-QI = Eingang
-IQQ = Eingang
-GES = Eingang
-DES = Eingang
-MAX-MOVE = Eingang
+  EINGANG:   ["C6-MOVE", "QI", "IQQ", "GES", "DES", "MAX-MOVE"],
 
-TMP-LAEUFER = SYQ
-PARITY = D4 ↔ D5
+  TMP_LAEUFER: "SYQ",
+  PARITY:      "D4 ↔ D5",
 
-STATUS = STABIL
-READY = 100%
+  STATUS:    "STABIL",
+  READY:     "100%",
+
+  CORE:      ["index.html", "style.raw", "style.room"],
+  SUPPORT:   ["style.help", "ID.html", "README.md"]
+};
+/* ============================================================
+   style.room · RESPO · CORE
+   ------------------------------------------------------------
+   ROOM     = style.D0
+   ROOT     = iki1uc
+   SYSTEM   = 6E
+   DIM      = D0
+   FUNKTION = Formraum für Oberfläche / Erscheinung / Layout
+   AXIS     = Form-Achse
+   FLOW     = Form → Struktur → Darstellung
+   STATUS   = STABIL
+   READY    = 100%
+   ============================================================ */
+
+:root {
+  /* ---- ROOM · D0 ---- */
+  --room:        D0;
+  --root:        iki1uc;
+  --system:      6E;
+  --dim:         D0;
+
+  /* ---- FLOW · Form → Struktur → Darstellung ---- */
+  --flow-1:      form;
+  --flow-2:      struktur;
+  --flow-3:      darstellung;
+
+  /* ---- STATUS ---- */
+  --status:      stabil;
+  --ready:       100%;
+}
+
+/* ---- CORE: index.html · style.raw · style.room ---- */
+.core {
+  room:        var(--room);
+  root:        var(--root);
+  system:      var(--system);
+  dim:         var(--dim);
+  axis:        form-achse;
+  flow:        var(--flow-1) var(--flow-2) var(--flow-3);
+  status:      var(--status);
+  ready:       var(--ready);
+}
+
+/* ---- SUPPORT: style.help · ID.html · README.md ---- */
+.support {
+  help:        style.help;
+  id:          ID.html;
+  readme:      README.md;
+}
+
+/* ---- EINGÄNGE · sechs ---- */
+.entry { }
+.entry.c6-move    { }
+.entry.qi         { }
+.entry.iqq        { }
+.entry.ges        { }
+.entry.des        { }
+.entry.max-move   { }
+
+/* ---- TMP-LAEUFER · SYQ ---- */
+.tmp-laeufer {
+  traeger:     SYQ;
+  parity:      D4 ↔ D5;
+}
