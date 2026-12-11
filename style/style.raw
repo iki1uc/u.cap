@@ -1,26 +1,85 @@
-RESPO = style.raw
-NAME = style
-ROOT = iki1uc
-SYSTEM = 6E
-MODUL = style
-DIM = D0
+/* ============================================================
+   style.raw · RESPO · CORE
+   ------------------------------------------------------------
+   NAME      = style
+   ROOT      = iki1uc
+   SYSTEM    = 6E
+   MODUL     = style
+   DIM       = D0
+   ROLLE     = Form / Oberfläche / Erscheinung
+   FUNKTION  = Eingangs-Filter für C6 / QI / IQQ / GES / DES / MAX-MOVE
+   POSITION  = D0 (Form-Achse)
+   PARITY    = D4 ↔ D5
+   TMP-LAEUFER = SYQ
+   STABILITAET = 12e
+   MODE      = REAL-LIVE
+   STATUS    = STABIL
+   READY     = 100%
+   ============================================================ */
 
-ROLLE = Form / Oberfläche / Erscheinung
-FUNKTION = Eingangs-Filter für C6 / QI / IQQ / GES / DES / MAX-MOVE
+:root {
+  --name:        style;
+  --root:        iki1uc;
+  --system:      6E;
+  --modul:       style;
+  --dim:         D0;
 
-C6-MOVE = Filter
-QI = Filter
-IQQ = Filter
-GES = Filter
-DES = Filter
-MAX-MOVE = Filter
+  --rolle:       form / oberfläche / erscheinung;
+  --position:    D0;          /* Form-Achse */
+  --parity:      D4 ↔ D5;
+  --tmp-laeufer: SYQ;
+  --stabilitaet: 12e;
+  --mode:        REAL-LIVE;
+  --status:      STABIL;
+  --ready:       100%;
+}
 
-POSITION = D0 (Form-Achse)
-PARITY = D4 ↔ D5
-TMP-LAEUFER = SYQ
+/* ---- RAW · ungefiltert, roh ---- */
+.raw {
+  name:        var(--name);
+  root:        var(--root);
+  system:      var(--system);
+  modul:       var(--modul);
+  dim:         var(--dim);
+  rolle:       var(--rolle);
+  position:    var(--position);
+  parity:      var(--parity);
+  tmp-laeufer: var(--tmp-laeufer);
+  stabilitaet: var(--stabilitaet);
+  mode:        var(--mode);
+  status:      var(--status);
+  ready:       var(--ready);
+}
 
-STABILITAET = 12e
-MODE = REAL-LIVE
+/* ---- EINGANGS-FILTER · sechs ---- */
+.filter { }
+.filter.c6-move    { rolle: filter; }
+.filter.qi         { rolle: filter; }
+.filter.iqq        { rolle: filter; }
+.filter.ges        { rolle: filter; }
+.filter.des        { rolle: filter; }
+.filter.max-move   { rolle: filter; }
+/* style.raw · RESPO · CORE · iki1uc */
+const STYLE_RAW = {
+  RESPO:      "style.raw",
+  NAME:       "style",
+  ROOT:       "iki1uc",
+  SYSTEM:     "6E",
+  MODUL:      "style",
+  DIM:        "D0",
 
-STATUS = STABIL
-READY = 100%
+  ROLLE:      "Form / Oberfläche / Erscheinung",
+  FUNKTION:   "Eingangs-Filter für C6 / QI / IQQ / GES / DES / MAX-MOVE",
+
+  FILTER:     ["C6-MOVE", "QI", "IQQ", "GES", "DES", "MAX-MOVE"],
+
+  POSITION:   "D0 (Form-Achse)",
+  PARITY:     "D4 ↔ D5",
+  TMP_LAEUFER: "SYQ",
+
+  STABILITAET: "12e",
+  MODE:        "REAL-LIVE",
+
+  STATUS:      "STABIL",
+  READY:       "100%"
+};
