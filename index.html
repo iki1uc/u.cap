@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVATAR · ECONOMIE-SIM · Furore · 756 Achsen · 729 Kette · 3 GLÄSER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#0f0;font:14px ui-monospace,Consolas,monospace;padding:16px}
+h1{font-size:18px;border-bottom:1px solid #0f0;padding-bottom:8px;margin:0 0 8px}
+h2{color:#ffcc44;font-size:13px;margin:0 0 8px}
+h3{color:#38d9e8;font-size:12px;margin:10px 0 4px}
+.box{border:1px solid #0f0;padding:12px;margin:10px 0;border-radius:4px}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+button{background:#111;color:#0f0;border:1px solid #0f0;padding:9px 14px;cursor:pointer;margin:3px 3px 3px 0;font-family:inherit}
+button:hover{background:#0f0;color:#000}
+button:disabled{opacity:.3;cursor:not-allowed}
+pre{white-space:pre-wrap;background:#050505;border:1px solid #1a3a1a;padding:10px;margin:6px 0}
+.halt{color:#ff3b30}.da{color:#00ff66}.gold{color:#ffcc44}.cyan{color:#38d9e8}
+.badge{display:inline-block;border:1px solid #0f0;padding:2px 8px;border-radius:99px;font-size:11px;margin:2px}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #1a3a1a;padding:6px;font-size:12px;text-align:left}
+th{color:#ffcc44}
+input[type=text]{width:90px;background:#000;color:#0f0;border:1px solid #0f0;padding:6px;font-family:inherit}
+.m3,.m9{display:grid;gap:3px}
+.m3{grid-template-columns:repeat(3,64px)}
+.m9{grid-template-columns:repeat(9,36px)}
+.c{border:1px solid #1a3a1a;border-radius:3px;text-align:center;background:#050505;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.m3 .c{height:64px}.m9 .c{height:36px;font-size:10px}
+.c.g{border-color:#35e6a0;color:#35e6a0}
+.c.y{border-color:#ffc24b;color:#ffc24b}
+.c.r{border-color:#ff5d73;color:#ff5d73}
+.c.center{border-color:#38d9e8;color:#38d9e8;font-weight:700;background:#0a1a22}
+.c.blk{background:#142a14}
+.c.herk{outline:2px solid #ff3b30}
+.c.home{outline:2px solid #ffcc44}
+.c.ende{outline:2px solid #ff3b30}
+.pad{display:grid;grid-template-columns:repeat(3,56px);gap:4px;margin:8px 0}
+.pad button{margin:0;padding:10px 0}
+.pad .x{background:#0a1a22;color:#38d9e8;border-color:#38d9e8;font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tab{background:#111;color:#0f0;border:1px solid #0f0;padding:8px 14px;cursor:pointer;font-family:inherit}
+.tab.active{background:#0f0;color:#000}
+.glas{display:none}.glas.active{display:block}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
+.nav button{background:#0a1a22;color:#38d9e8;border-color:#38d9e8}
+.nav button:hover{background:#38d9e8;color:#000}
+.zurueck{background:#1a0a0a;color:#ffcc44;border-color:#ffcc44}
+.zurueck:hover{background:#ffcc44;color:#000}
+.slide{background:#050505;border:1px solid #1a3a1a;padding:10px;margin:6px 0;min-height:60px}
+</style>
+</head>
+<body>
+<h1>【entity-AVATAR¦canonical_name=AVATAR】 · ECONOMIE-SIM · Furore</h1>
+<p>
+<span class="badge">756 Achsen behalten</span>
+<span class="badge">729 Kette behalten</span>
+<span class="badge">BOOT → AUFERSTANDEN</span>
+<span class="badge">RETURN → HOME 40 = 5-5-1</span>
+<span class="badge">MITTE 364 = 5-5-5</span>
+<span class="badge">ENDE 728 = 9-9-9 ZEUGE</span>
+<span class="badge">1 Klick = 1 Puls</span>
+<span class="badge">kein Dauer-Loop</span>
+</p>
+
+<!-- ============ NAV: ZURÜCK zu AVATAR + HOME 40 ============ -->
+<div class="nav">
+  <button class="zurueck" onclick="zurueckAvatar()">↩ ZURÜCK zu AVATAR</button>
+  <button class="zurueck" onclick="zurueckHome()">↩ ZURÜCK zu HOME 40</button>
+  <span class="badge" id="posBadge">POS: 0 = 1-1-1</span>
+  <span class="badge" id="massBadge">MASS: —</span>
+</div>
+
+<div class="nav">
+  <button onclick="gotoPos(0)">1-1-1</button>
+  <button onclick="gotoPos(40)">HOME 40</button>
+  <button onclick="gotoPos(364)">MITTE 364</button>
+  <button onclick="gotoPos(728)">ENDE 728</button>
+</div>
+
+<!-- ============ TABS: 3 GLÄSER / 360° ============ -->
+<div class="tabs">
+  <button class="tab active" onclick="zeigGlas(1,this)">GLAS 1 · EINGANG</button>
+  <button class="tab" onclick="zeigGlas(2,this)">GLAS 2 · KONTROLLE</button>
+  <button class="tab" onclick="zeigGlas(3,this)">GLAS 3 · LERNER</button>
+</div>
+
+<!-- ---------- GLAS 1: EINGANG ---------- -->
+<div class="glas active" id="glas1">
+  <div class="box"><h2>0 · PRÜFUNG — da oder nicht da</h2>
+    <label><input type="checkbox" id="da_a" checked> a / X da</label>
+    <label><input type="checkbox" id="da_b" checked> b / Y da</label>
+    <label><input type="checkbox" id="da_c" checked> c / Z da</label><br>
+    <button onclick="dreieckRufen()">DREIECK RUFEN</button>
+    <button onclick="zuMachen()">ZU</button>
+    <button onclick="aufMachen()" id="btnAuf">AUF</button>
+    <p>4.u: <span id="mode4u">FLOW</span> · Dreieck: <span id="dreieckState">DA</span></p>
+    <pre id="outDreieck">Bereit...</pre></div>
+
+  <div class="box"><h2>1 · WSAD-FALL — 3×3 grob, 9×9 fein</h2>
+    <p>WSAD = Herkunft. Klick = Fall. Herkunft bleibt als ZEUGE.</p>
+    <div class="pad">
+      <span></span><button onclick="wsadFall('W')">W</button><span></span>
+      <button onclick="wsadFall('A')">A</button><button class="x" disabled>X</button><button onclick="wsadFall('D')">D</button>
+      <span></span><button onclick="wsadFall('S')">S</button><span></span>
+    </div>
+    <p>Herkunft: <span id="herkunft">—</span> · Letzter Fall: <span id="letzterFall">—</span></p>
+    <pre id="fallOut"></pre>
+    <div class="row">
+      <div><b>3×3</b> (Klick = Block im 9×9)<div class="m3" id="m3"></div></div>
+      <div><b>9×9</b> (Klick = Zelle, Block, HOME)<div class="m9" id="m9"></div></div>
+    </div>
+    <pre id="zelleOut">Klick auf eine Zelle.</pre>
+    <p><span class="da">■ GRÜN = stabil</span> <span class="gold">■ GELB = riskant</span> <span class="halt">■ ROT = Drift</span> <span class="halt">▢ rot = Herkunft</span> <span class="gold">▢ gold = HOME 40</span> <span class="cyan">▢ cyan = MITTE 364</span></p></div>
+
+  <div class="box"><h2>2 · GRADE + ACHSEN</h2>
+    <button onclick="gradeRufen()">GRADE RUFEN</button>
+    <pre id="outGrade">Noch nicht gerufen.
+a = Ursache ruft H+Q · b = Wirkung ruft B+D · c = Continuum ruft T+F
+X=a · Y=b · Z=c · erst HBT, dann QDF</pre>
+    <table>
+      <tr><th>Punkt</th><th>Achse</th><th>Ruf</th><th>Gewicht</th><th>Grade</th><th>Phase</th></tr>
+      <tr><td>a = Ursache</td><td>X</td><td>3</td><td>33 %</td><td>H + Q</td><td class="da">grün</td></tr>
+      <tr><td>b = Wirkung</td><td>Y</td><td>9</td><td>66 %</td><td>B + D</td><td class="gold">gelb</td></tr>
+      <tr><td>c = Continuum</td><td>Z</td><td>81</td><td>99 %</td><td>T + F</td><td class="halt">rot</td></tr>
+      <tr><td colspan="2">ERN = Σ</td><td>729 = TOR</td><td>198</td><td colspan="2">Gewicht ≠ Ruf · zwei Ebenen</td></tr>
+    </table></div>
+
+  <div class="box"><h2>3 · RUF-KETTE — 729 Kette behalten</h2>
+    <button onclick="rauf()">RAUF</button>
+    <button onclick="zurueckZu3()">ZURÜCK ZU 3</button>
+    <p>Stufe: <span id="stufe">3</span> · Kette: <span id="kette">3</span> · <span class="cyan">729 ÷9 → 81 ÷9 → 9 ÷3 → 3 ÷3 → 1</span></p>
+    <pre id="outRuf">Bereit...</pre></div>
+
+  <div class="box"><h2>4 · ERN — 2.u</h2>
+    <p>a = <input type="text" id="w_a" value="33"> b = <input type="text" id="w_b" value="66"> c = <input type="text" id="w_c" value="99"> t = <input type="text" id="w_t" value="1"></p>
+    <button onclick="ernRechnen()">ERN RECHNEN</button>
+    <pre id="outErn">ERN = 33 + 66 + 99 = 198
+c = a x b x t = 33 x 66 x 1 = 2178
+198 = Gewicht. 729 = Ruf.</pre></div>
+
+  <div class="box"><h2>5 · SPIEL — LAUF AIR LANDEN TOR</h2>
+    <button onclick="lauf()">LAUF</button>
+    <button onclick="air()">AIR</button>
+    <button onclick="landenSauber()">LANDEN SAUBER = TOR</button>
+    <button onclick="landenFoul()">LANDEN FOUL = TOR ZURÜCK</button>
+    <pre id="outSpiel">Bereit...</pre></div>
+
+  <div class="box"><h2>6 · BOOT / RETURN / FLUG SPRUNG WACH EYE GLASSES</h2>
+    <button onclick="boot()">BOOT</button>
+    <button onclick="flug()">FLUG</button>
+    <button onclick="sprung()">SPRUNG</button>
+    <button onclick="wach()">WACH</button>
+    <button onclick="eye()">EYE</button>
+    <button onclick="glasses()">GLASSES</button>
+    <button onclick="home40()">HOME 40</button>
+    <button onclick="mitte364()">MITTE 364</button>
+    <button onclick="ende728()">ENDE 728</button>
+    <button onclick="halt()">HALT = ZIEL</button>
+    <pre id="outBoot">Bereit. BIOS wartet auf BOOT.</pre></div>
+</div>
+
+<!-- ---------- GLAS 2: KONTROLLE ---------- -->
+<div class="glas" id="glas2">
+  <div class="box"><h2>CTRL · HÄLT · PUMPT NICHT</h2>
+    <p>CTRL rechnet nicht. CTRL hält. K(U) = LOAD + SAVE → HALT.</p>
+    <button onclick="ctrlLaden()">LOAD</button>
+    <button onclick="ctrlSpeichern()">SAVE</button>
+    <button onclick="ctrlHalt()">HALT</button>
+    <pre id="outCtrl">Bereit. CTRL hält.</pre></div>
+
+  <div class="box"><h2>FUEL · 243 brutto − 30 TMP-Schlacke = 213 = 100%</h2>
+    <table>
+      <tr><th>Posten</th><th>Wert</th></tr>
+      <tr><td>brutto</td><td>243</td></tr>
+      <tr><td>TMP-Schlacke</td><td>−30</td></tr>
+      <tr><td>netto</td><td class="da">213 = 100%</td></tr>
+    </table>
+    <pre id="outFuel">FUEL = 243 − 30 = 213 = 100%</pre></div>
+
+  <div class="box"><h2>KANAL · NCOS_729_CTRL · STORE NCOS_729_NAV_V1</h2>
+    <p>BroadcastChannel sendet UND empfängt. <code>_bc.postMessage({position})</code> beim Senden und Empfangen.</p>
+    <button onclick="bcSenden()">KANAL SENDEN</button>
+    <pre id="outBc">Kanal bereit. Position: 0</pre></div>
+
+  <div class="box"><h2>756 ACHSEN · behalten</h2>
+    <p>756 Achsen bleiben. Sie werden nicht gelöscht, nicht umgebaut.</p>
+    <button onclick="achsenZeigen()">756 ACHSEN ZEIGEN</button>
+    <pre id="outAchsen">Bereit. 756 Achsen warten.</pre></div>
+</div>
+
+<!-- ---------- GLAS 3: LERNER ---------- -->
+<div class="glas" id="glas3">
+  <div class="box"><h2>PUPPETMASTER · 3×3 · HOME 40 / MITTE 41</h2>
+    <p>9 Ausgänge, 3 Seile a/b/c. Mitte bleibt 41. Ausgang führt.</p>
+    <pre id="outPup">Bereit. Mitte bleibt 41.</pre>
+    <div class="row" id="pupMatrix" style="display:grid;grid-template-columns:repeat(3,1fr);max-width:420px;gap:6px"></div></div>
+
+  <div class="box"><h2>ZEUGE-CHRONIK · letzte Klicks</h2>
+    <pre id="chronicle">Chronik bereit. Noch keine Klicks.</pre></div>
+
+  <div class="box"><h2>NC-54 VERDICHTUNG</h2>
+    <p>81 → [12,8,4,9,7,3,4,6,1] → [24,19,11] → 54</p>
+    <button onclick="verdichten()">VERDICHTEN</button>
+    <pre id="out54">Bereit. NC-54 wartet.</pre></div>
+
+  <div class="box"><h2>PI.js · OSF.vector · in der Datei, keine externen Imports</h2>
+    <button onclick="piRechnen()">PI.js RECHNEN</button>
+    <button onclick="osfZeigen()">OSF.vector ZEIGEN</button>
+    <pre id="outPi">Bereit. PI.js und OSF.vector liegen lokal.</pre></div>
+</div>
+
+<!-- ============ ECONOMIE-SIM · 1 KLICK = 1 PULS / DRIFT / SCORE / SLIDE ============ -->
+<div class="box"><h2>ECONOMIE-SIM · Furore · 1 Klick = 1 Puls · 1 Drift · 1 Score · 1 Slide</h2>
+  <p>Kein Dauer-Loop. Kein Polling. Kein Worker. Rechnen nur bei Klick.</p>
+  <div class="nav">
+    <button onclick="simKlick()">▲ 1 KLICK = 1 PULS</button>
+    <button onclick="simReset()">RESET</button>
+    <button onclick="simScore()">SCORE ANZEIGEN</button>
+  </div>
+  <table>
+    <tr><th>Größe</th><th>Wert</th><th>Bedeutung</th></tr>
+    <tr><td>Puls</td><td id="simPuls">0</td><td>1 Klick = 1 Puls</td></tr>
+    <tr><td>Drift</td><td id="simDrift">0</td><td>1 Klick = 1 Drift</td></tr>
+    <tr><td>Score</td><td id="simScore">0</td><td>1 Klick = 1 Score</td></tr>
+    <tr><td>Slide</td><td id="simSlide">0</td><td>1 Klick = 1 Slide</td></tr>
+  </table>
+  <div class="slide" id="simSlideView">Slide 0 · bereit.</div>
+</div>
+
+<!-- ============ MASSSTAB 364 / 728 ============ -->
+<div class="box"><h2>MASSSTAB · 364 und 728 mit Maßstab daneben</h2>
+  <table>
+    <tr><th>Position</th><th>Ebene 1</th><th>Ebene 2</th><th>Ebene 3</th></tr>
+    <tr><td class="cyan">364 = 5-5-5</td><td>364 = 3-3-3</td><td>364 = 27-27-27</td><td>364 = 243-243-243</td></tr>
+    <tr><td class="halt">728 = 9-9-9</td><td>728 = 9-9-9</td><td>728 = 81-81-81</td><td>728 = 9-9-9</td></tr>
+  </table>
+  <pre id="outMass">Deine Zahlen gelten. Maßstab steht daneben. Nichts umgerechnet.</pre></div>
+
+<!-- ============ ZEUGE / EXPORT / IMPORT ============ -->
+<div class="box"><h2>ZEUGE (angehängt, nichts gelöscht)</h2>
+  <pre id="zeuge">ZEUGE:
+- ALT bleibt Zeuge (Glas 1 ALT, index.html unberührt)
+- BOOT → AUFERSTANDEN
+- RETURN → HOME 40 = 5-5-1
+- MITTE 364 = 5-5-5 bleibt
+- ENDE 728 = 9-9-9 bleibt Zeuge
+- 756 Achsen behalten · 729 Kette behalten
+- kein Loop, kein Polling, kein Worker
+- Rechnen nur bei Klick: 1 Klick = 1 Puls, 1 Drift, 1 Score, 1 Slide
+- FUEL 243 − 30 = 213 = 100%
+- PI.js + OSF.vector lokal, keine externen Imports</pre>
+  <button onclick="zeugeExport()">EXPORT (JSON)</button>
+  <button onclick="zeugeImport()">IMPORT (JSON)</button>
+  <pre id="zeugeJson"></pre>
+  <textarea id="importArea" style="width:100%;height:80px;background:#000;color:#0f0;border:1px solid #0f0;font-family:inherit;margin-top:6px" placeholder="JSON hier einfügen und IMPORT drücken"></textarea>
+</div>
+
+<script>
+"use strict";
+// ================================================================
+// 【entity-AVATAR¦canonical_name=AVATAR】 · ECONOMIE-SIM · Furore
+// 1 Datei · offline · kein Build · kein Server · nichts gelöscht
+// 756 Achsen behalten · 729 Kette behalten
+// PI.js + OSF.vector lokal, keine externen Imports
+// K(U) = LOAD(U, §) + SAVE(U, Daten, §) -> HALT
+// Kein Dauer-Loop. Rechnen nur bei Klick.
+// ================================================================
+
+var $ = function (i) { return document.getElementById(i); };
+
+// ---- RAUM: p = (k-1)*81 + (i-1)*9 + (j-1) ----
+var HOME = 40, CENTER = 364, ENDE = 728;
+function raum(k, i, j) { return (k - 1) * 81 + (i - 1) * 9 + (j - 1); }
+function raumText(p) {
+  var k = Math.floor(p / 81) + 1;
+  var rest = p % 81;
+  var i = Math.floor(rest / 9) + 1;
+  var j = (rest % 9) + 1;
+  return k + "-" + i + "-" + j;
+}
+function posName(p) {
+  if (p === HOME) return "HOME 40 = 5-5-1";
+  if (p === CENTER) return "MITTE 364 = 5-5-5";
+  if (p === ENDE) return "ENDE 728 = 9-9-9";
+  return raumText(p);
+}
+
+// ---- MASSSTAB: 364 und 728 mit Maßstab daneben ----
+var MASSSTAB = {
+  364: { e1: "3-3-3", e2: "27-27-27", e3: "243-243-243" },
+  728: { e1: "9-9-9", e2: "81-81-81", e3: "9-9-9" }
+};
+function massText(p) {
+  var m = MASSSTAB[p];
+  if (!m) { return "—"; }
+  return p + " = " + m.e1 + " = " + m.e2 + " = " + m.e3;
+}
+
+// ---- 756 ACHSEN · behalten ----
+var ACHSEN = 756;
+
+// ---- 729 Kette: 729 ÷9 → 81 ÷9 → 9 ÷3 → 3 ÷3 → 1 ----
+var KETTE = [729, 81, 9, 3, 1];
+
+// ---- PI.js · lokal, keine externen Imports ----
+var PI = (function () {
+  // Leibniz-artige, klickgetriebene Näherung. Kein Loop im Hintergrund.
+  var k = 0, summe = 0;
+  return {
+    puls: function () {
+      summe += (k % 2 === 0 ? 1 : -1) / (2 * k + 1);
+      k++;
+      return { k: k, pi: 4 * summe };
+    },
+    stand: function () { return { k: k, pi: 4 * summe }; },
+    reset: function () { k = 0; summe = 0; return { k: 0, pi: 0 }; }
+  };
+}());
+
+// ---- OSF.vector · lokal, keine externen Imports ----
+var OSF = {
+  vector: function (p) {
+    // Vektor im Raum: k-i-j Achsen aus p abgeleitet. Reine Sicht, kein Umbau.
+    var k = Math.floor(p / 81) + 1;
+    var rest = p % 81;
+    var i = Math.floor(rest / 9) + 1;
+    var j = (rest % 9) + 1;
+    return { p: p, k: k, i: i, j: j, text: k + "-" + i + "-" + j };
+  }
+};
+
+// ---- Zustand ----
+var UNI = { a: { da: true }, b: { da: true }, c: { da: true } };
+var STUFEN = [3, 9, 81, 729, 3], idx = 0;
+var spiel = { lauf: false, air: false }, zu = false;
+var herkunftListe = [];
+var FELDER = [{ f: "A1" }, { f: "A2" }, { f: "A3" }, { f: "B1" }, { f: "X" }, { f: "B3" }, { f: "C1" }, { f: "C2" }, { f: "C3" }];
+var S = {
+  fall: "N3X", farbe: "stabil",
+  auto: { zustand: "STABIL", drift: 0, repair: 1 },
+  manuell: { frei: true, risiko: "frei", bonus: 0 },
+  herkunft: "—", path3: [], path9: [], herk3: -1, herk9: -1, blk: -1
+};
+var position = 0;
+
+// ---- ECONOMIE-SIM · 1 Klick = 1 Puls, 1 Drift, 1 Score, 1 Slide ----
+var SIM = { puls: 0, drift: 0, score: 0, slide: 0 };
+function simAnzeigen() {
+  $("simPuls").textContent = SIM.puls;
+  $("simDrift").textContent = SIM.drift;
+  $("simScore").textContent = SIM.score;
+  $("simSlide").textContent = SIM.slide;
+  $("simSlideView").textContent = "Slide " + SIM.slide + " · Puls " + SIM.puls + " · Drift " + SIM.drift + " · Score " + SIM.score;
+}
+function simKlick() {
+  tap();
+  SIM.puls += 1;
+  SIM.drift += 1;
+  SIM.score += 1;
+  SIM.slide += 1;
+  simAnzeigen();
+  zeugeHinzu("SIM Klick: Puls=" + SIM.puls + " Drift=" + SIM.drift + " Score=" + SIM.score + " Slide=" + SIM.slide);
+}
+function simReset() { tap(); SIM = { puls: 0, drift: 0, score: 0, slide: 0 }; simAnzeigen(); zeugeHinzu("SIM RESET"); }
+function simScore() { tap(); zeugeHinzu("SIM SCORE: " + SIM.score); }
+
+// ---- ZEUGE: Hash-Kette ----
+var chain = [], NULL_HASH = "0000000000000000";
+function fnv(s, x) { x >>>= 0; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x.toString(16).padStart(8, "0"); }
+function H(s) { return fnv(s, 2166136261) + fnv(s, 0x9747b28c); }
+function chainOk() { var p = NULL_HASH; return chain.every(function (e, i) { var ok = e.i === i && e.vorher === p && e.hash === H(e.vorher + "|" + e.i + "|" + e.text); p = e.hash; return ok; }); }
+function zeugeHinzu(z) {
+  var i = chain.length, v = i ? chain[i - 1].hash : NULL_HASH, t = new Date().toISOString() + " · " + z;
+  chain.push({ i: i, vorher: v, hash: H(v + "|" + i + "|" + t), text: t });
+  $("zeuge").textContent += "\n- " + t + "  [" + chain[i].hash.slice(0, 8) + "]";
+}
+
+// ---- FIX 1: safeLoad() Klammer geschlossen ----
+function safeLoad(key, fallback) {
+  try {
+    var raw = (typeof localStorage !== "undefined") ? localStorage.getItem(key) : null;
+    if (raw === null || raw === undefined) { return fallback; }
+    return JSON.parse(raw);
+  } catch (e) {
+    return fallback;
+  }
+}
+function safeSave(key, value) {
+  try {
+    if (typeof localStorage !== "undefined") { localStorage.setItem(key, JSON.stringify(value)); return true; }
+    return false;
+  } catch (e) {
+    return false;
+  }
+}
+
+// ---- FIX 3: parseCellId() wird echt genutzt für Sprung ----
+function parseCellId(id) {
+  if (id === null || id === undefined) { return null; }
+  var m = String(id).match(/^(\d+)-(\d+)-(\d+)$/);
+  if (m) { return raum(+m[1], +m[2], +m[3]); }
+  var n = parseInt(id, 10);
+  if (!isNaN(n) && n >= 0 && n <= 728) { return n; }
+  return null;
+}
+
+// ---- FIX 2: BroadcastChannel sendet UND empfängt ----
+var _bc = null, BC_NAME = "NCOS_729_CTRL", STORE_KEY = "NCOS_729_NAV_V1";
+try {
+  if (typeof BroadcastChannel !== "undefined") { _bc = new BroadcastChannel(BC_NAME); }
+} catch (e) { _bc = null; }
+
+function bcSenden() {
+  if (_bc) { try { _bc.postMessage({ position: position }); } catch (e) {} }
+  safeSave(STORE_KEY, { position: position, t: Date.now() });
+  $("outBc").textContent = "Kanal " + BC_NAME + " gesendet: {position: " + position + "}\nStore " + STORE_KEY + " geschrieben.";
+  zeugeHinzu("Kanal gesendet: " + position);
+}
+
+// ---- navigateTo(): Fix 2 + Fix 3 zusammen ----
+function navigateTo(ziel) {
+  var p = parseCellId(ziel);
+  if (p === null) { $("posBadge").textContent = "POS: ungültig"; return; }
+  position = p;
+  $("posBadge").textContent = "POS: " + p + " = " + posName(p);
+  $("massBadge").textContent = "MASS: " + massText(p);
+  if (_bc) { try { _bc.postMessage({ position: position }); } catch (e) {} }   // Kanal SENDET
+  safeSave(STORE_KEY, { position: position, t: Date.now() });
+  zeugeHinzu("navigateTo: " + position + " = " + posName(position));
+}
+function gotoPos(p) { navigateTo(String(p)); }
+
+if (_bc) {
+  _bc.onmessage = function (ev) {
+    if (ev && ev.data && typeof ev.data.position === "number") {
+      $("outBc").textContent = "Kanal " + BC_NAME + " empfangen: {position: " + ev.data.position + "}";
+    }
+  };
+}
+
+// ---- storage-Event bleibt wie es ist (Fix 5: Browserstandard) ----
+window.addEventListener("storage", function (ev) {
+  if (ev && ev.key === STORE_KEY && ev.newValue) {
+    try {
+      var d = JSON.parse(ev.newValue);
+      if (d && typeof d.position === "number") { $("outBc").textContent = "storage-Event: position = " + d.position; }
+    } catch (e) {}
+  }
+});
+
+// ---- FIX 4: lastTapAt mit Timeout sauber zurücksetzen ----
+var lastTapAt = 0, tapTimer = null;
+function tap() {
+  if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; }
+  lastTapAt = Date.now();
+  tapTimer = setTimeout(function () { lastTapAt = 0; tapTimer = null; }, 400);
+}
+
+// ---- 4.u / Dreieck ----
+function setMode(m) { $("mode4u").textContent = m; }
+function syncDa() { UNI.a.da = $("da_a").checked; UNI.b.da = $("da_b").checked; UNI.c.da = $("da_c").checked; }
+function dreieckDa() { return UNI.a.da && UNI.b.da && UNI.c.da; }
+function blockWennZu() { if (!zu) { return false; } $("outDreieck").textContent = "ZU = ROOT\nNichts mehr rechnen. Nur AUF drückt wieder auf."; return true; }
+function alleButtons(dis) { document.querySelectorAll("button").forEach(function (b) { if (b.id !== "btnAuf" && !b.classList.contains("keep")) { b.disabled = dis; } }); }
+function home(n) { return Math.min(n, HOME); }  // f(f(x)) = f(x)
+
+function dreieckRufen() {
+  if (blockWennZu()) { return; } syncDa();
+  var st = $("dreieckState");
+  if (!dreieckDa()) { st.textContent = "NICHT DA"; st.className = "halt"; setMode("NOK"); $("outDreieck").textContent = "HALT\nEin Punkt fehlt.\nKein Ruf. Kein Grad. Kein RESPO."; return; }
+  st.textContent = "DA"; st.className = "da"; setMode("FLOW");
+  $("outDreieck").textContent = "DREIECK = DA\na / X = 3 / H+Q / 33%\nb / Y = 9 / B+D / 66%\nc / Z = 81 / T+F / 99%\nDreieck ruft X -> Y -> Z. Kein Z vor X.";
+  zeugeHinzu("Dreieck gerufen: DA");
+}
+function zuMachen() { zu = true; setMode("ROOT"); alleButtons(true); $("outDreieck").textContent = "ZU\nROOT. Nichts mehr rechnen. ZEUGE bleibt."; zeugeHinzu("ZU gemacht = ROOT"); }
+function aufMachen() { zu = false; setMode("FLOW"); alleButtons(false); $("outDreieck").textContent = "AUF\nDreieck ruft wieder, wenn du drückst."; zeugeHinzu("AUF gemacht"); }
+
+// ---- WSAD-Fall ----
+function fk() { return S.farbe === "stabil" ? "g" : (S.farbe === "riskant" ? "y" : "r"); }
+function renderFall() {
+  $("fallOut").innerHTML = S.fall + ': <span class="' + fk() + '">' + S.farbe.toUpperCase() + '</span>\nAUTO: ' + S.auto.zustand + ' / DRIFT=' + S.auto.drift + ' / REPAIR=' + S.auto.repair + '\nMANUELL: ' + (S.manuell.frei ? 'FREI' : 'GESPERRT') + ' / RISIKO=' + S.manuell.risiko.toUpperCase() + ' / BONUS=' + S.manuell.bonus;
+  $("herkunft").textContent = S.herkunft;
+}
+function renderMatrix() {
+  var m3 = $("m3"), m9 = $("m9"); m3.innerHTML = ""; m9.innerHTML = "";
+  FELDER.forEach(function (it, i) {
+    var d = document.createElement("div"), cls = "c";
+    if (i === 4) { cls += " center"; d.textContent = "X"; }
+    else { d.textContent = it.f; if (S.path3.indexOf(i) >= 0) { cls += " " + fk(); } }
+    if (i === S.herk3) { cls += " herk"; }
+    d.className = cls;
+    d.onclick = function () {
+      tap();
+      S.blk = i; renderMatrix();
+      $("zelleOut").textContent = "3×3 Zelle " + it.f + " = Block im 9×9: Zeilen " + (Math.floor(i / 3) * 3 + 1) + "–" + (Math.floor(i / 3) * 3 + 3) + ", Spalten " + ((i % 3) * 3 + 1) + "–" + ((i % 3) * 3 + 3);
+    };
+    m3.appendChild(d);
+  });
+  for (var n = 1; n <= 81; n++) {
+    (function (n) {
+      var r = Math.floor((n - 1) / 9), c = (n - 1) % 9, d = document.createElement("div"), cls = "c";
+      if (n === 41) { cls += " center"; d.textContent = "X"; } else { d.textContent = n; }
+      if (n !== 41 && S.path9.indexOf(n) >= 0) { cls += " " + fk(); }
+      if (n === S.herk9) { cls += " herk"; }
+      if (n - 1 === HOME) { cls += " home"; }
+      if (n - 1 === CENTER) { cls += " center"; }
+      if (n - 1 === ENDE) { cls += " ende"; }
+      if (S.blk >= 0 && Math.floor(r / 3) === Math.floor(S.blk / 3) && Math.floor(c / 3) === S.blk % 3) { cls += " blk"; }
+      d.className = cls;
+      d.onclick = function () {
+        tap();
+        var block = "ABC"[Math.floor(r / 3)] + ((c / 3 | 0) + 1);
+        $("zelleOut").textContent = "9×9 Zelle " + n + " (Zeile " + (r + 1) + ", Spalte " + (c + 1) + ") · 3×3-Block " + block + " · home(" + n + ") = min(" + n + ",40) = " + home(n) + (n - 1 === HOME ? "  ← HOME 40 = 5-5-1" : "") + (n - 1 === CENTER ? "  ← MITTE 364 = 5-5-5" : "") + (n - 1 === ENDE ? "  ← ENDE 728 = 9-9-9" : "");
+        navigateTo(String(n - 1));
+      };
+      m9.appendChild(d);
+    })(n);
+  }
+}
+var DIRS = {
+  W: { p3: [1], p9: [5, 14, 23, 32], h3: 1, h9: 5 },
+  S: { p3: [7], p9: [77, 68, 59, 50], h3: 7, h9: 77 },
+  A: { p3: [3], p9: [37, 38, 39, 40], h3: 3, h9: 37 },
+  D: { p3: [5], p9: [45, 44, 43, 42], h3: 5, h9: 45 }
+};
+function wsadFall(r) {
+  if (blockWennZu()) { return; } syncDa();
+  if (!dreieckDa()) { setMode("NOK"); $("fallOut").textContent = "HALT — Dreieck nicht da. Kein Fall."; return; }
+  tap();
+  var d = DIRS[r];
+  S.herkunft = r; herkunftListe.push(r);
+  S.path3 = d.p3; S.path9 = d.p9; S.herk3 = d.h3; S.herk9 = d.h9;
+  $("letzterFall").textContent = r + " -> X (3×3: B2 · 9×9: 41, " + d.p9.length + " Zellen)";
+  S.auto.drift = (S.auto.drift + 1) % 4;
+  S.auto.repair = S.auto.drift > 0 ? 1 : 0;
+  S.auto.zustand = S.auto.drift === 0 ? "STABIL" : "DRIFT";
+  S.farbe = S.auto.drift === 0 ? "stabil" : (S.auto.drift < 2 ? "riskant" : "drift");
+  setMode("FLOW"); renderFall(); renderMatrix();
+  zeugeHinzu("WSAD-Fall: " + r + " -> X, 3×3 1 Zelle, 9×9 " + d.p9.length + " Zellen, DRIFT=" + S.auto.drift);
+}
+
+// ---- GRADE ----
+function gradeRufen() {
+  if (blockWennZu()) { return; } syncDa();
+  if (!dreieckDa()) { setMode("NOK"); $("outGrade").textContent = "HALT\nKein Grad ohne Dreieck."; return; }
+  setMode("FLOW");
+  $("outGrade").textContent = "GRADE = DA\na ruft H + Q\nb ruft B + D\nc ruft T + F\nErst HBT, dann QDF. 3 x 2 = 6 = HBTQDF";
+  zeugeHinzu("Grade gerufen: HBTQDF");
+}
+
+// ---- RUF-KETTE ----
+function zeigeRuf() {
+  var j = STUFEN[idx];
+  $("stufe").textContent = j;
+  $("kette").textContent = STUFEN.slice(0, idx + 1).join(" hoch ");
+  var o = $("outRuf");
+  if (j === 729) { setMode("ECHO"); o.textContent = "3 hoch 9 hoch 81 hoch 729\n729 = HALT = ZIEL\nECHO: Ruf wiederholt sich.\n729 ruft wieder 3."; }
+  else if (j === 3 && idx === 4) { setMode("FLOW"); o.textContent = "3 hoch 9 hoch 81 hoch 729 rauf zu 3\nZurück bei 3. Kreis geschlossen."; }
+  else { setMode("FLOW"); o.textContent = "Ruf: " + STUFEN.slice(0, idx + 1).join(" hoch "); }
+}
+function rauf() {
+  if (blockWennZu()) { return; } syncDa();
+  if (!dreieckDa()) { setMode("NOK"); $("outRuf").textContent = "HALT — Dreieck nicht da."; return; }
+  tap(); idx = (idx + 1) % STUFEN.length; zeigeRuf(); zeugeHinzu("RAUF: Stufe " + STUFEN[idx]);
+}
+function zurueckZu3() { if (blockWennZu()) { return; } tap(); idx = 0; zeigeRuf(); }
+
+// ---- ERN ----
+function ernRechnen() {
+  if (blockWennZu()) { return; }
+  var v = ["w_a", "w_b", "w_c", "w_t"].map(function (i) { return $(i).value.trim(); });
+  if (v.some(function (x) { return x === "" || !isFinite(Number(x)); })) {
+    setMode("VOID"); $("outErn").textContent = "VOID\nERN-Eingabe leer / ungültig.\nNichts geschätzt. Nichts gerechnet.";
+    zeugeHinzu("ERN: VOID, Eingabe leer/ungültig"); return;
+  }
+  var a = +v[0], b = +v[1], c = +v[2], t = +v[3], ern = a + b + c, cc = a * b * t;
+  setMode("FLOW");
+  $("outErn").textContent = "ERN = " + a + " + " + b + " + " + c + " = " + ern + "\nc = " + a + " x " + b + " x " + t + " = " + cc + "\n" + ern + " = Gewicht. 729 = Ruf. Zwei Ebenen.";
+  zeugeHinzu("ERN gerechnet: " + ern);
+}
+
+// ---- SPIEL ----
+function lauf() { if (blockWennZu()) { return; } syncDa(); if (!dreieckDa()) { setMode("NOK"); $("outSpiel").textContent = "HALT — Dreieck nicht da."; return; } tap(); spiel.lauf = true; spiel.air = false; setMode("FLOW"); $("outSpiel").textContent = "LAUF = DA\n3 gerufen. Nicht faul."; }
+function air() { if (blockWennZu()) { return; } if (!spiel.lauf) { setMode("BREAK"); $("outSpiel").textContent = "BREAK\nAIR ohne LAUF.\nFAUL = FOUL."; return; } tap(); spiel.air = true; setMode("FLOW"); $("outSpiel").textContent = "AIR = DA\n3 hoch 9. Ruf unterwegs."; }
+function landenSauber() { if (blockWennZu()) { return; } if (!spiel.lauf || !spiel.air) { setMode("BREAK"); $("outSpiel").textContent = "BREAK\nLANDEN ohne LAUF+AIR."; return; } tap(); setMode("OK"); $("outSpiel").textContent = "LANDEN = SAUBER\n3 hoch 9 hoch 81 hoch 729\nTOR = DA\n729 = HALT = ZIEL"; zeugeHinzu("Tor: DA, Landen sauber"); spiel.lauf = false; spiel.air = false; }
+function landenFoul() { if (blockWennZu()) { return; } if (!spiel.lauf || !spiel.air) { setMode("BREAK"); $("outSpiel").textContent = "BREAK\nLANDEN ohne LAUF+AIR."; return; } tap(); setMode("NOK"); $("outSpiel").textContent = "LANDEN = FOUL\nLanden + Treffer = FOUL\nTOR = NICHT DA\nTOR ZURÜCK -> 3\nTor war nie da."; zeugeHinzu("Tor zurück -> 3, Landen Foul"); spiel.lauf = false; spiel.air = false; idx = 0; zeigeRuf(); }
+
+// ---- BOOT / RETURN / FLUG SPRUNG WACH EYE GLASSES ----
+function boot() { tap(); $("outBoot").textContent = "BOOT\nBIOS lädt -> BIO erwacht -> BIOSEN wächst -> AUFERSTANDEN\nFUEL 243 − 30 = 213 = 100%"; zeugeHinzu("BOOT -> AUFERSTANDEN"); }
+function flug() { tap(); $("outBoot").textContent = "FLUG\nLAUF -> AIR. Ruf unterwegs 3 hoch 9."; zeugeHinzu("FLUG"); }
+function sprung() { tap(); $("outBoot").textContent = "SPRUNG\nSprung zur MITTE 364 = 5-5-5."; navigateTo(String(CENTER)); zeugeHinzu("SPRUNG -> MITTE 364"); }
+function wach() { tap(); $("outBoot").textContent = "WACH\nDreieck = DA. Nicht faul. Rechnen nur bei Klick."; zeugeHinzu("WACH"); }
+function eye() { tap(); $("outBoot").textContent = "EYE\nEYE BRAIN 2u -> PC. Sichten sichten in in in."; zeugeHinzu("EYE"); }
+function glasses() { tap(); $("outBoot").textContent = "GLASSES\n360° · 3e Glas. Glas 1 Eingang · Glas 2 Kontrolle · Glas 3 Lerner."; zeugeHinzu("GLASSES 360°"); }
+function home40() { tap(); $("outBoot").textContent = "HOME 40 = 5-5-1\nRETURN = HALT = ZIEL -> zurück auf HOME 40."; navigateTo(String(HOME)); zeugeHinzu("HOME 40 = 5-5-1"); }
+function mitte364() { tap(); $("outBoot").textContent = "MITTE 364 = 5-5-5\nMitte bleibt. Sie wird nicht verschoben.\nMaßstab: " + massText(CENTER); navigateTo(String(CENTER)); zeugeHinzu("MITTE 364 = 5-5-5 bleibt"); }
+function ende728() { tap(); $("outBoot").textContent = "ENDE 728 = 9-9-9\nENDE bleibt Zeuge. Nichts gelöscht.\nMaßstab: " + massText(ENDE); navigateTo(String(ENDE)); zeugeHinzu("ENDE 728 = 9-9-9 bleibt Zeuge"); }
+function halt() { tap(); $("outBoot").textContent = "HALT = ZIEL\nRETURN: HALT = ZIEL -> zurück auf HOME 40 = 5-5-1\nMITTE 364 = 5-5-5 bleibt\nENDE 728 = 9-9-9 bleibt Zeuge"; zeugeHinzu("HALT = ZIEL"); }
+
+// ---- ZURÜCK zu AVATAR + HOME 40 ----
+function zurueckAvatar() { tap(); $("outBoot").textContent = "ZURÜCK zu AVATAR\n【entity-AVATAR¦canonical_name=AVATAR】\nGlas 1 Eingang · Glas 2 Kontrolle · Glas 3 Lerner"; zeigGlas(1, document.querySelector(".tab")); zeugeHinzu("ZURÜCK zu AVATAR"); }
+function zurueckHome() { tap(); $("outBoot").textContent = "ZURÜCK zu HOME 40 = 5-5-1"; navigateTo(String(HOME)); zeugeHinzu("ZURÜCK zu HOME 40"); }
+
+// ---- GLAS 2: CTRL ----
+function ctrlLaden() { tap(); var d = safeLoad(STORE_KEY, null); $("outCtrl").textContent = "LOAD " + STORE_KEY + "\n" + (d ? JSON.stringify(d) : "kein Eintrag — Fallback"); zeugeHinzu("CTRL LOAD"); }
+function ctrlSpeichern() { tap(); safeSave(STORE_KEY, { position: position, t: Date.now() }); $("outCtrl").textContent = "SAVE " + STORE_KEY + "\n{position: " + position + "}"; zeugeHinzu("CTRL SAVE"); }
+function ctrlHalt() { tap(); $("outCtrl").textContent = "HALT\nK(U) = LOAD + SAVE -> HALT\nCTRL hält. CTRL pumpt nicht."; zeugeHinzu("CTRL HALT"); }
+
+// ---- 756 ACHSEN ----
+function achsenZeigen() {
+  tap();
+  $("outAchsen").textContent = "756 ACHSEN · behalten\n" +
+    "756 = " + ACHSEN + " · nicht gelöscht · nicht umgebaut\n" +
+    "729 Kette: " + KETTE.join(" ÷ → ") + "\n" +
+    "756 − 729 = 27 = 3×3×3 = Würfel der Achsen über der Kette.\n" +
+    "ALT bleibt Zeuge.";
+  zeugeHinzu("756 Achsen gezeigt");
+}
+
+// ---- GLAS 3: PUPPETMASTER ----
+var ZIELE = [
+  { output: 1, value: 37, rope: "1 / a / alpha" }, { output: 2, value: 38, rope: "1 / a / alpha" }, { output: 3, value: 39, rope: "1 / a / alpha" },
+  { output: 4, value: 40, rope: "2 / b / beta" }, { output: 5, value: 41, rope: "2 / b / beta" }, { output: 6, value: 42, rope: "2 / b / beta" },
+  { output: 7, value: 43, rope: "3 / c / gamma" }, { output: 8, value: 44, rope: "3 / c / gamma" }, { output: 9, value: 45, rope: "3 / c / gamma" }
+];
+var chronik = [];
+function renderPup() {
+  var box = $("pupMatrix"); box.innerHTML = "";
+  ZIELE.forEach(function (item) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "keep";
+    b.innerHTML = "<b>AUSGANG " + item.output + "</b><br>→ " + item.value + "<br><small>" + item.rope + "</small>";
+    b.onclick = function () {
+      tap();
+      $("outPup").textContent = "Ausgang " + item.output + " führt. Mitte bleibt 41.\n→ " + item.value + " · Seil " + item.rope;
+      chronik.push(new Date().toLocaleTimeString("de-DE") + " · Ausgang " + item.output + " → " + item.value + " · Seil " + item.rope);
+      while (chronik.length > 50) { chronik.shift(); }
+      $("chronicle").textContent = chronik.join("\n");
+      zeugeHinzu("Puppetmaster Ausgang " + item.output + " -> " + item.value);
+    };
+    box.appendChild(b);
+  });
+}
+
+// ---- NC-54 VERDICHTUNG ----
+function verdichten() {
+  tap();
+  var A = [12, 8, 4, 9, 7, 3, 4, 6, 1];
+  var B = [A[0] + A[1] + A[2], A[3] + A[4] + A[5], A[6] + A[7] + A[8]]; // [24,19,11]
+  var C = B[0] + B[1] + B[2]; // 54
+  $("out54").textContent =
+    "NC-54 VERDICHTUNG\n" +
+    "81 → [" + A.join(",") + "]\n" +
+    "→ [" + B.join(",") + "]\n" +
+    "→ " + C + "\n" +
+    "81 ÷ 9 = 9 · 9 ÷ 3 = 3 · Summe der 9 Glieder = 54\n" +
+    "54 = verdichteter Index. Nichts gelöscht, ALT bleibt Zeuge.";
+  zeugeHinzu("NC-54 verdichtet: 81 -> [" + A.join(",") + "] -> [" + B.join(",") + "] -> " + C);
+}
+
+// ---- PI.js / OSF.vector ----
+function piRechnen() {
+  tap();
+  var r = PI.puls();
+  $("outPi").textContent = "PI.js · pulsgetrieben, kein Loop\nk = " + r.k + "\nπ ≈ " + r.pi.toFixed(12) + "\n1 Klick = 1 Puls. Kein Hintergrundrechnen.";
+  zeugeHinzu("PI.js Puls k=" + r.k);
+}
+function osfZeigen() {
+  tap();
+  var v = OSF.vector(position);
+  $("outPi").textContent = "OSF.vector\np = " + v.p + "\nk = " + v.k + " · i = " + v.i + " · j = " + v.j + "\nVektor = " + v.text + "\nPosition = " + posName(position) + "\nReine Sicht. Kein Umbau.";
+  zeugeHinzu("OSF.vector " + v.text);
+}
+
+// ---- EXPORT / IMPORT ----
+function zeugeExport() {
+  tap();
+  $("zeugeJson").textContent = JSON.stringify({
+    entity: "AVATAR",
+    dreieck: dreieckDa() ? "DA" : "NICHT DA",
+    ern: "198 Gewicht, 729 Ruf",
+    ruf: STUFEN.slice(0, idx + 1),
+    herkunft: herkunftListe,
+    mode: $("mode4u").textContent,
+    kette: chainOk() ? "unversehrt" : "BESCHÄDIGT",
+    eintraege: chain.length,
+    position: position,
+    raum: posName(position),
+    massstab: massText(position),
+    achsen: ACHSEN,
+    fuel: "243 - 30 = 213 = 100%",
+    nc54: [12, 8, 4, 9, 7, 3, 4, 6, 1],
+    sim: SIM,
+    zeuge: $("zeuge").textContent
+  }, null, 2);
+  zeugeHinzu("EXPORT");
+}
+function zeugeImport() {
+  tap();
+  var raw = $("importArea").value.trim();
+  if (!raw) { $("zeugeJson").textContent = "IMPORT: leer. Nichts geladen."; return; }
+  try {
+    var d = JSON.parse(raw);
+    if (typeof d.position === "number") { navigateTo(String(d.position)); }
+    if (Array.isArray(d.herkunft)) { herkunftListe = d.herkunft.slice(); }
+    if (d.sim && typeof d.sim.puls === "number") { SIM = { puls: d.sim.puls, drift: d.sim.drift, score: d.sim.score, slide: d.sim.slide }; simAnzeigen(); }
+    $("zeugeJson").textContent = "IMPORT OK\n" + JSON.stringify(d, null, 2).slice(0, 800);
+    zeugeHinzu("IMPORT OK");
+  } catch (e) {
+    $("zeugeJson").textContent = "IMPORT FEHLER: " + e.message;
+    zeugeHinzu("IMPORT FEHLER");
+  }
+}
+
+// ---- TABS ----
+function zeigGlas(n, btn) {
+  tap();
+  [1, 2, 3].forEach(function (k) { $("glas" + k).classList.remove("active"); });
+  document.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("active"); });
+  $("glas" + n).classList.add("active");
+  if (btn) { btn.classList.add("active"); }
+  zeugeHinzu("Glas " + n + " gesichtet");
+}
+
+// ---- START ----
+renderFall(); renderMatrix(); zeigeRuf(); renderPup(); simAnzeigen();
+navigateTo(String(position));
+zeugeHinzu("START · AVATAR · ECONOMIE-SIM · Furore · 756 Achsen · 729 Kette · 3 GLÄSER");
+</script>
+</body>
+</html>
