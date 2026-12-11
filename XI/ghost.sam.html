@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SAM · Ghost-Scan · NC-Zeitlagen · Gestern → Heute</title>
+<title>ghost.sam · Ghost-Scan · NC-Zeitlagen · Gestern → Heute</title>
 <style>
   :root { color-scheme: dark; --bg:#000; --cyan:#0ff; --gold:#ffd866; --green:#50e69a; --line:#1a3a3a; --muted:#7fbdbd; }
   * { box-sizing:border-box; }
@@ -24,20 +24,19 @@
   .halt { color:#ff5d73; }
   button { background:#041414; color:var(--cyan); border:1px solid var(--cyan); padding:8px 14px; border-radius:8px; cursor:pointer; font:inherit; margin:3px 3px 3px 0; }
   button:hover { background:var(--cyan); color:#000; }
-  button:disabled { opacity:.3; cursor:not-allowed; }
 </style>
 </head>
 <body>
 <main>
 
-  <h1>👻 SAM · Ghost-Scan</h1>
-  <p class="muted">NC-Zeitlagen-Analyse · Gestern → Heute · alte Sicht, jetzt mit Namen</p>
+  <h1>👻 ghost.sam · Ghost-Scan</h1>
+  <p class="muted">NC-Zeitlagen-Analyse · Gestern → Heute · ghost trägt, sam benennt</p>
 
   <p>
-    <span class="badge gold">NAME: SAM</span>
-    <span class="badge">ALT: Ghost-Scan</span>
+    <span class="badge gold">NAME: ghost.sam</span>
+    <span class="badge">WURZEL: ghost</span>
+    <span class="badge">ZUSATZ: sam</span>
     <span class="badge">RAW: XI-I</span>
-    <span class="badge">x,y,t,h,b,evo</span>
     <span class="badge green">× 3.2</span>
     <span class="badge">kein Loop · kein Polling</span>
   </p>
@@ -54,8 +53,8 @@
   </div>
 
   <div class="box">
-    <h2>2 · Was die alte Sicht verschwieg</h2>
-    <p class="muted">Die alte Sicht rechnete nur x+t+h. y, b und evo standen da — und verpufften.</p>
+    <h2>2 · Was ghost verschwieg — sam zeigt es</h2>
+    <p class="muted">ghost rechnete nur x+t+h. y, b und evo standen da — und verpufften.</p>
     <table>
       <tr><th>Feld</th><th>Gestern</th><th>Heute</th><th>Delta</th></tr>
       <tr><td>x</td><td>1</td><td>2</td><td class="ok">+1</td></tr>
@@ -65,7 +64,7 @@
       <tr><td>b</td><td>1</td><td>0</td><td class="halt">−1</td></tr>
       <tr><td>evo</td><td>upg</td><td>upd</td><td class="halt">upg → upd</td></tr>
     </table>
-    <p class="muted">b fällt (−1), evo wechselt (upg → upd) — die alte Formel sah es nicht.</p>
+    <p class="muted">b fällt (−1), evo wechselt (upg → upd) — ghost sah es nicht, sam nennt es.</p>
   </div>
 
   <div class="box">
@@ -78,9 +77,10 @@
   <div class="box">
     <h2>4 · ZEUGE · nichts gelöscht</h2>
     <pre id="zeuge">ZEUGE:
-- alte Sicht = ghost.html (Gestern → Heute, x,y,t,h,b,evo)
+- ghost.html = alte Sicht (bleibt, nichts gelöscht)
+- ghost.sam.html = dieselbe Sicht + Name sam
+- Wurzel ghost bleibt, Zusatz sam kommt dazu
 - alte Nutzung = Produktivität in %, × 3.2
-- Name fehlte = SAM
 - neue Sicht = dieselbe Formel, jetzt benannt
 - kein Loop, kein Polling, kein Worker
 - Rechnen nur bei Klick</pre>
@@ -92,11 +92,13 @@
 
 <script>
 "use strict";
-// SAM · Ghost-Scan · alte Sicht, jetzt mit Namen · Formel unverändert · kein Loop, kein Polling
+// ghost.sam · Ghost-Scan · Wurzel ghost bleibt, Name sam kommt dazu
+// Formel unverändert · kein Loop, kein Polling
 
 var GESTERN = { x:1, y:0, t:3, h:2, b:1, evo:"upg" };
 var HEUTE   = { x:2, y:0, t:4, h:4, b:0, evo:"upd" };
 var FAKTOR  = 3.2;
+var NAME    = { WURZEL:"ghost", ZUSATZ:"sam", VOLL:"ghost.sam" };
 var chain   = [], NULL_HASH = "0000000000000000";
 
 function $ (i) { return document.getElementById(i); }
@@ -130,21 +132,16 @@ function produktiv (a, b) {
   return ((b.x + b.t + b.h) - (a.x + a.t + a.h)) * FAKTOR;
 }
 
-// volle Lage · was die alte Sicht verschwieg
+// volle Lage · was ghost verschwieg
 function delta (a, b) {
   return {
-    x: b.x - a.x,
-    y: b.y - a.y,
-    t: b.t - a.t,
-    h: b.h - a.h,
-    b: b.b - a.b,
-    evo: a.evo + " -> " + b.evo
+    x: b.x - a.x, y: b.y - a.y, t: b.t - a.t,
+    h: b.h - a.h, b: b.b - a.b, evo: a.evo + " -> " + b.evo
   };
 }
 
 function rechnen () {
-  var p = produktiv(GESTERN, HEUTE);
-  var d = delta(GESTERN, HEUTE);
+  var p = produktiv(GESTERN, HEUTE), d = delta(GESTERN, HEUTE);
   $("prod").textContent = p.toFixed(2) + "%";
   $("out").textContent =
     "PRODUKTIVITÄT = ((" + HEUTE.x + "+" + HEUTE.t + "+" + HEUTE.h + ") - (" +
@@ -153,8 +150,8 @@ function rechnen () {
     "= " + p.toFixed(2) + "%\n\n" +
     "DELTA (volle Lage):\n" +
     "x: " + d.x + " · y: " + d.y + " · t: " + d.t + " · h: " + d.h + " · b: " + d.b + " · evo: " + d.evo + "\n" +
-    "b fällt (" + d.b + "), evo wechselt (" + d.evo + ") — alte Formel sah es nicht.";
-  zeugeHinzu("SAM gerechnet: " + p.toFixed(2) + "% · b=" + d.b + " · evo " + d.evo);
+    "b fällt (" + d.b + "), evo wechselt (" + d.evo + ") — ghost sah es nicht, sam nennt es.";
+  zeugeHinzu("ghost.sam gerechnet: " + p.toFixed(2) + "% · b=" + d.b + " · evo " + d.evo);
 }
 
 function reset () {
@@ -165,8 +162,9 @@ function reset () {
 
 function zeugeExport () {
   $("zeugeJson").textContent = JSON.stringify({
-    NAME: "SAM",
-    ALT: "Ghost-Scan",
+    NAME: NAME.VOLL,
+    WURZEL: NAME.WURZEL,
+    ZUSATZ: NAME.ZUSATZ,
     RAW: "XI-I",
     gestern: GESTERN,
     heute: HEUTE,
@@ -185,7 +183,7 @@ $("btnZeuge").addEventListener("click", zeugeExport);
 
 // Startwert wie ghost.html: sofort sichtbar
 $("prod").textContent = produktiv(GESTERN, HEUTE).toFixed(2) + "%";
-zeugeHinzu("START · SAM · alte Sicht mit Namen · Gestern -> Heute");
+zeugeHinzu("START · ghost.sam · Wurzel ghost + Name sam · Gestern -> Heute");
 </script>
 </body>
 </html>
