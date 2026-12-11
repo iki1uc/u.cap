@@ -1,71 +1,180 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
-<title>style · D0 · iki1uc · RESPO</title>
+/* 9×9 · härter algorithmisiert · kein Loop, nur bei Klick */
+const N9 = {
+  CENTER: 41, HOME: 40,
 
-<style>
-body { background:#000; color:#0f0; font-family:Consolas, monospace; padding:25px; }
-h1 { color:#6cf; margin-bottom:20px; }
-h2 { color:#6cf; margin-top:30px; }
-pre { background:#111; border:1px solid #333; padding:12px; }
-a { color:#6cf; display:block; margin:6px 0; }
-</style>
-</head>
+  // n (1..81) → {r,c}
+  rc: n => ({ r: Math.floor((n - 1) / 9) + 1, c: ((n - 1) % 9) + 1 }),
 
-<body>
+  // n → Block (0..8)
+  blk: n => {
+    const { r, c } = N9.rc(n);
+    return Math.floor((r - 1) / 3) * 3 + Math.floor((c - 1) / 3);
+  },
 
-<h1>style · D0 · Form-Ebene</h1>
+  // Block (0..8) → 3×3-Zelle "A1".."C3"
+  blkName: b => "ABC"[Math.floor(b / 3)] + ((b % 3) + 1),
 
-<pre>
-RESPO = style.index
-NAME = style
-ROOT = iki1uc
-SYSTEM = 6E
-DIM = D0
-MODE = REAL-LIVE
-READY = 100%
-STABILITAET = 12e
-</pre>
+  // n → home(n) = min(n, 40) · idempotent
+  home: n => Math.min(n, N9.HOME),
 
-<h2>Module</h2>
-<a href="./CORE/ID.html">ID.html · Identität</a>
-<a href="./CORE/README.md">README.md · Befunde</a>
-<a href="./CORE/style.raw">style.raw · Formkern</a>
-<a href="./CORE/style.room">style.room · Formraum</a>
+  // Ausgang (1..9) → Wert (37..45)
+  out2val: o => 36 + o,
 
-<h2>Support</h2>
-<a href="./SUPPORT/style.help">style.help · Diagnose</a>
+  // Ausgang → Seil
+  out2rope: o => (o <= 3 ? "1 / a / alpha" : o <= 6 ? "2 / b / beta" : "3 / c / gamma"),
 
-<h2>Moves</h2>
-<pre>
-C6-MOVE = aktiv
-QI = aktiv
-IQQ = aktiv
-GES = aktiv
-DES = aktiv
-MAX-MOVE = aktiv
-</pre>
+  // n → Ausgang (nur 37..45 haben einen; sonst null)
+  n2out: n => (n >= 37 && n <= 45) ? n - 36 : null,
 
-<h2>6E‑Matrix</h2>
-<pre>
-D0 = style
-D1 = HEAD
-D2 = HTML
-D3 = body
-D4 = ANKER
-D5 = API
-</pre>
+  // Nachbar im 9×9 (WSAD), mit Randprüfung
+  step: (n, dir) => {
+    const { r, c } = N9.rc(n);
+    if (dir === "W") return r > 1 ? n - 9 : null;
+    if (dir === "S") return r < 9 ? n + 9 : null;
+    if (dir === "A") return c > 1 ? n - 1 : null;
+    if (dir === "D") return c < 9 ? n + 1 : null;
+    return null;
+  }
+};
 
-<h2>RESPO</h2>
-<pre>
-SYSTEM = /style/
-LEVEL = D0
-TMP-LAEUFER = SYQ
-PARITY = D4 ↔ D5
-STATE = STABIL
-READY = 100%
-</pre>
+      <!-- ===== EINBAU: neues Panel nach dem .layout-Block ===== -->
+<section class="panel">
+  <h2>9×9 · Algorithmus · home(n) = min(n, 40)</h2>
+  <p class="muted">
+    n = (r−1)·9 + c · blk = ⌊(r−1)/3⌋·3 + ⌊(c−1)/3⌋ ·
+    home(n) = min(n, 40) · MITTE 41 bleibt fest.
+  </p>
 
-</body>
-</html>
+  <div class="pad9" id="pad9" aria-label="WSAD im 9×9">
+    <span></span><button class="control" data-dir="W">W</button><span></span>
+    <button class="control" data-dir="A">A</button>
+    <button class="control x" disabled>X</button>
+    <button class="control" data-dir="D">D</button>
+    <span></span><button class="control" data-dir="S">S</button><span></span>
+  </div>
+
+  <div class="grid9" id="grid9" aria-label="9 mal 9 Zellen"></div>
+
+  <p id="cellInfo" class="ok" aria-live="polite">Klick auf eine Zelle.</p>
+  <p class="muted">
+    <span class="k center">41</span> MITTE ·
+    <span class="k home">40</span> HOME ·
+    <span class="k out">37–45</span> Ausgänge
+  </p>
+</section>
+
+      /* ===== EINBAU: ans Ende des <style>-Blocks ===== */
+.pad9 {
+  display: grid;
+  grid-template-columns: repeat(3, 48px);
+  gap: 6px;
+  margin: 10px 0;
+}
+.pad9 .x { color: var(--cyan); border-color: var(--cyan); font-weight: 700; }
+
+.grid9 {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(28px, 1fr));
+  gap: 3px;
+  max-width: 440px;
+}
+.grid9 .cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid #1a2130;
+  border-radius: 4px;
+  background: #0b0e17;
+  cursor: pointer;
+}
+.grid9 .cell.home   { color: var(--gold);  border-color: var(--gold); }
+.grid9 .cell.center { color: var(--cyan);  border-color: var(--cyan);
+                      background: #0a1a22; font-weight: 700; }
+.grid9 .cell.out    { color: var(--green); border-color: #244a36; }
+.grid9 .cell.herk   { outline: 2px solid var(--gold); }
+.grid9 .cell.path   { color: #07120c; background: var(--green);
+                      border-color: var(--green); }
+.k { padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; }
+.k.center { color: var(--cyan); } .k.home { color: var(--gold); }
+.k.out { color: var(--green); }
+
+        /* ===== EINBAU: ins IIFE, nach destinations ===== */
+const N9 = {
+  CENTER: 41, HOME: 40,
+  rc: n => ({ r: Math.floor((n - 1) / 9) + 1, c: ((n - 1) % 9) + 1 }),
+  blk: n => { const { r, c } = N9.rc(n);
+    return Math.floor((r - 1) / 3) * 3 + Math.floor((c - 1) / 3); },
+  blkName: b => "ABC"[Math.floor(b / 3)] + ((b % 3) + 1),
+  home: n => Math.min(n, N9.HOME),
+  out2val: o => 36 + o,
+  out2rope: o => (o <= 3 ? "1 / a / alpha" : o <= 6 ? "2 / b / beta" : "3 / c / gamma"),
+  n2out: n => (n >= 37 && n <= 45) ? n - 36 : null,
+  step: (n, dir) => { const { r, c } = N9.rc(n);
+    if (dir === "W") return r > 1 ? n - 9 : null;
+    if (dir === "S") return r < 9 ? n + 9 : null;
+    if (dir === "A") return c > 1 ? n - 1 : null;
+    if (dir === "D") return c < 9 ? n + 1 : null;
+    return null; }
+};
+
+const grid9 = document.getElementById("grid9");
+const cellInfo = document.getElementById("cellInfo");
+const path9 = [];           // Pfad im 9×9 · RAM, nur bei Klick
+let herk9 = null;           // Herkunft im 9×9
+
+function render9() {
+  grid9.innerHTML = "";
+  for (let n = 1; n <= 81; n++) {
+    const { r, c } = N9.rc(n);
+    const cell = document.createElement("div");
+    let cls = "cell";
+    if (n === N9.CENTER) cls += " center";
+    else if (n === N9.HOME) cls += " home";
+    else if (N9.n2out(n)) cls += " out";
+    if (n === herk9) cls += " herk";
+    if (path9.includes(n)) cls += " path";
+    cell.className = cls;
+    cell.textContent = n === N9.CENTER ? "X" : n;
+    cell.setAttribute("role", "button");
+    cell.setAttribute("tabindex", "0");
+    cell.title = "n=" + n + " · Zeile " + r + " · Spalte " + c +
+      " · Block " + N9.blkName(N9.blk(n)) + " · home(" + n + ")=" + N9.home(n);
+    cell.addEventListener("click", () => selectCell9(n));
+    grid9.appendChild(cell);
+  }
+}
+
+function selectCell9(n) {
+  const { r, c } = N9.rc(n);
+  const o = N9.n2out(n);
+  cellInfo.textContent =
+    "n=" + n + " · Zeile " + r + " · Spalte " + c +
+    " · Block " + N9.blkName(N9.blk(n)) +
+    " · home(" + n + ")=" + N9.home(n) +
+    (o ? " · AUSGANG " + o + " → " + N9.out2val(o) + " · " + N9.out2rope(o) : "") +
+    (n === N9.CENTER ? "  ← MITTE 41 = fest" : "") +
+    (n === N9.HOME ? "  ← HOME 40 = Referenz" : "");
+  addWitness({ time: new Date().toLocaleTimeString("de-DE"),
+    output: o ? o : "ZELLE", value: n, rope: "9×9" });
+}
+
+document.getElementById("pad9").addEventListener("click", (ev) => {
+  const dir = ev.target.dataset.dir;
+  if (!dir) return;
+  if (herk9 === null) herk9 = N9.CENTER;      // Start in der Mitte
+  const next = N9.step(herk9, dir);
+  if (next === null) { cellInfo.textContent = "RAND — kein Schritt (" + dir + ")."; return; }
+  path9.push(herk9);
+  herk9 = next;
+  render9();
+  selectCell9(next);
+});
+
+// 3×3-Ausgang markiert zusätzlich die 9×9-Zielzelle
+// (in selectOutput ergänzen, nach statusHalt-Zeile:)
+//   path9.length = 0; herk9 = item.value; render9(); selectCell9(item.value);
+
+render9();
