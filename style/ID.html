@@ -40,5 +40,43 @@ READY = 100%
 MODE = REAL-LIVE
 </pre>
 
+<pre>
+# FORM · GEOMETRIE · ZOLL · ZEICHEN
+
+GEOMETRIE
+X = Ursache   · 3   · grün
+Y = Wirkung   · 9   · gelb
+Z = Continuum · 81  · rot
+a = (3, 9, 81) → X
+b = (9, 81, 3) → Y
+c = (81, 3, 9) → Z
+DREIECK = a + b + c = DA
+
+ZOLL
+1 Zoll   = 1 Einheit
+3 Zoll   = Kante a
+9 Zoll   = Kante b
+81 Zoll  = Kante c
+729 Zoll = TOR
+1 Zoll = 2,54 cm  (nur Umrechnung)
+
+ZEICHEN
+§ = TMP-Führung (SYQ)
+§ vor / mitte / nach = Eingang / Führung / Ausgang
+
+ROSTER
+a = X · Ruf 3  · 33 % · grün
+b = Y · Ruf 9  · 66 % · gelb
+c = Z · Ruf 81 · 99 % · rot
+§ = TMP · Führung
+
+FAHRT
+START = §
+FAHRT = § → X → Y → Z → §
+ZIEL  = TOR (729)
+REGEL = kein Loop · kein Polling · nur bei Klick
+HALT  = ZIEL · MITTE 41 fest · HOME 40 Referenz
+</pre>
+
 </body>
 </html>
