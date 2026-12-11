@@ -1,1 +1,55 @@
+╔══════════════════════════════════════════════════════════════╗
+║  RESPO = style.room                                          ║
+║  CORE · style · INNEN                                        ║
+╚══════════════════════════════════════════════════════════════╝
 
+  style.room ist der Innenraum von style.
+  D0 ist die Oberfläche. CORE ist die Mitte.
+  Die Mitte bleibt. Die Oberfläche darf sich bewegen.
+
+  ── AUFBAU ────────────────────────────────────────────────────
+    D0  = Form / Oberfläche   (style/ID.html)
+    D4  = Master
+    D5  = Slave
+    MITTE = 41   · fest
+    HOME  = 40   · Referenz
+
+  ── WER IST DA ────────────────────────────────────────────────
+    a = X · Ursache   · 3   · grün
+    b = Y · Wirkung   · 9   · gelb
+    c = Z · Continuum · 81  · rot
+    DREIECK = a + b + c = DA
+
+  ── WAS LÄUFT ─────────────────────────────────────────────────
+    C6-MOVE   · Chance 1–6
+    QI        · Quantum-Impulse
+    IQQ       · Impulse-Quantum-Quadrat
+    GES       · Gate-Ebene-Sprung
+    DES       · Dimension-Ebene-Sprung
+    MAX-MOVE  · GES + DES + IQQ
+
+  ── WIE ES LÄUFT ──────────────────────────────────────────────
+    REGEL = kein Loop · kein Polling · nur bei Klick
+    FAHRT = § → X → Y → Z → §
+    ZIEL  = TOR (729)
+    HALT  = ZIEL · MITTE 41 fest · HOME 40 Referenz
+
+  ── TÜREN IM HAUS ─────────────────────────────────────────────
+    243 → 9   = index.html        — Eingang, LAUF läuft
+    486 → 99  = c.t.r.l.html      — CTRL, Pumpe hält
+    729 → 999 = c.t.r.l.ler.html  — Puppetmaster, MK.1 lernt
+    HH.lauf   = 243 + 486 + 729 in einem Repo
+
+  ── ZEUGE ─────────────────────────────────────────────────────
+    nichts gelöscht
+    Hash-Kette unversehrt
+    Chronik bleibt
+
+  ── STATUS ────────────────────────────────────────────────────
+    style = STABIL
+    READY = 100%
+    MODE  = REAL-LIVE
+
+╔══════════════════════════════════════════════════════════════╗
+║  CORE = Mitte · MITTE 41 fest · HOME 40 Referenz             ║
+╚══════════════════════════════════════════════════════════════╝
