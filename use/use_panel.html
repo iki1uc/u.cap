@@ -2,29 +2,45 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>USE – Interaktions‑Panel</title>
+<title>USE – Interaktions-Panel</title>
 <style>
-body { background:#000; color:#0f0; font-family:monospace; }
+body { background:#000; color:#0f0; font-family:monospace; padding:20px; }
 h1, h2 { color:#6cf; }
-pre { background:#000; padding:10px; border:1px solid #333; }
+pre { background:#000; padding:10px; border:1px solid #333; white-space:pre-wrap; }
 input { width:80%; padding:6px; background:#111; color:#0f0; border:1px solid #333; }
-button { padding:8px 14px; background:#333; color:#eee; border:1px solid #666; cursor:pointer; }
+button { padding:8px 14px; background:#333; color:#eee; border:1px solid #666; cursor:pointer; margin:4px 4px 4px 0; }
 button:hover { background:#444; }
+.badge{display:inline-block;border:1px solid #0f0;padding:2px 8px;border-radius:99px;font-size:11px;margin:2px}
+.kopie{border-color:#ffcc44;color:#ffcc44}
 </style>
 </head>
-
 <body>
 
-<h1>USE – Interaktions‑Panel</h1>
+<h1>USE – Interaktions-Panel</h1>
+<p>
+<span class="badge">KOPIE</span>
+<span class="badge">neutral</span>
+<span class="badge">keine Last</span>
+<span class="badge">kein Loop</span>
+<span class="badge kopie">Original vorbehalten</span>
+</p>
 <p>Zeigt mathematisch, was der User getan hat.</p>
 
 <input id="u" type="text" placeholder="Φ + AX + P4">
 <button onclick="go()">SCAN</button>
+<button onclick="koop()">KOOP (TRIO)</button>
 
 <pre id="out">Noch keine Eingabe.</pre>
 
 <script>
-// kompatibel mit index.html
+"use strict";
+/* use_panel.html · KOPIE · Original vorbehalten · iki1uc */
+
+// ---- Herkunft: die Kopie bekennt sich ----
+var HERKUNFT = "KOPIE";
+var ORIGINAL = "iki1uc/u.cap/use/use_panel.html";
+
+// ---- kompatibel mit index.html (unverändert) ----
 function orbit(f){
     if (f.includes("Φ")) return "IKI";
     if (f.includes("φ∞")) return "MA³";
@@ -32,13 +48,11 @@ function orbit(f){
     if (f.includes("φ")) return "BIR";
     return "none";
 }
-
 function operator(f){
     if (f.includes("AX")) return "AX";
     if (f.includes("XA")) return "XA";
     return "none";
 }
-
 function run(f){
     if (f.includes("P4")) return "Start";
     if (f.includes("P0")) return "Wake";
@@ -49,14 +63,12 @@ function run(f){
 }
 
 function go(){
-    let f = document.getElementById("u").value;
-
-    let X = f.length % 7;
-    let Y = f.length % 11;
-    let Z = f.length % 13;
-
+    var f = document.getElementById("u").value;
+    var X = f.length % 7, Y = f.length % 11, Z = f.length % 13;
     document.getElementById("out").innerText =
         "Interaktion – mathematisch\n\n" +
+        "Herkunft = " + HERKUNFT + "\n" +
+        "Original = " + ORIGINAL + "\n\n" +
         "X = " + X + "\n" +
         "Y = " + Y + "\n" +
         "Z = " + Z + "\n" +
@@ -65,7 +77,23 @@ function go(){
         "RUN = " + run(f) + "\n" +
         "SCAN = " + f.length + " Zeichen\n";
 }
-</script>
 
+// ---- NEU · Koop mit TRIO (243 + 486 + 729 = 1458) ----
+function koop(){
+    var f = document.getElementById("u").value;
+    var p = f.length;
+    document.getElementById("out").innerText =
+        "KOOP · Panel ↔ TRIO\n\n" +
+        "Panel-Eingabe = " + (f || "—") + "\n" +
+        "Panel-Puls = " + p + "\n" +
+        "TRIO 1 = 243 → 9   (Eingang)\n" +
+        "TRIO 2 = 486 → 99  (Kontrolle)\n" +
+        "TRIO 3 = 729 → 999 (Lerner)\n" +
+        "HH.lauf = 243 + 486 + 729 = 1458\n" +
+        "Kanal = NCOS_729_KOOP\n" +
+        "Orbit = " + orbit(f) + " · RUN = " + run(f) + "\n" +
+        "Kein Loop. Nur Klick.";
+}
+</script>
 </body>
 </html>
