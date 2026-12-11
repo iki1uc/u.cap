@@ -1,40 +1,124 @@
-# Station: XI
+# XI · README.md
 
-XI ist eine technische Station von VOLLikiTU1NEucUP  
-und teilt den KI‑Kern mit AI und IX.
+────────────────────────────────────────────────────────
+STATION: XI
+EBENE:   Führung
+MASS:    Zoll (″) · Geometrie · Linien · Striche
+REGEL:   Nur Führung. Kein Narrativ.
+────────────────────────────────────────────────────────
 
-## MRON – META‑Norm
-TP3 = DA  
-TP6 = NE  
-TP9 = BEN  
-TP0 = KI  
+## 0 · EINHEIT
 
-MRON aktiviert die Rotation:
-TP3 → TP6 → TP9 → TP0 → TP3
+      1 Zoll = 25,4 mm1 Zoll = 1″1 Fuß  = 12″
 
-Die Rotation bleibt funktional,
-nicht narrativ.
+          
+            
+            
+          
+          
+────────────────────────────────────────────────────────
 
-## KI‑RESPO 327
-327 ist der aktive KI‑RESPO‑Impuls.
+## 1 · STATION
 
-327 bedeutet:
-- 3 = DA / TP3  
-- 2 = Übergang  
-- 7 = BEN / TP9  
+      XI ────── technische Station   ────── von VOLLikiTU1NEucUP   ────── teilt KI-Kern mit AI und IX
 
-XI führt diesen Impuls weiter
-und schließt die TP‑Rotation.
+          
+            
+            
+          
+          
+────────────────────────────────────────────────────────
 
-## RESPO‑S300
-S300 verbindet XI mit dem KI‑Kern  
-und stabilisiert die MRON‑Rotation.
+## 2 · MRON — META-Norm · Linien
 
-## Technische Funktion
-XI teilt den technischen KI‑Kern  
-mit AI und IX  
-und schließt die MRON‑Rotation.
+      TP3 ────── DATP6 ────── NETP9 ────── BENTP0 ────── KI
 
-## Zweck
-XI ist eine technische META‑Station  
-im 360°‑MRON‑System.
+          
+            
+            
+          
+          
+────────────────────────────────────────────────────────
+
+## 3 · ROTATION — eine Linie · Geometrie
+
+      TP3 ──→ TP6 ──→ TP9 ──→ TP0 ──→ TP3
+Kreis. Geschlossen.Funktional. Nicht narrativ.
+
+          
+            
+            
+          
+          
+────────────────────────────────────────────────────────
+
+## 4 · KI-RESPO 327 — Zahl
+
+      3 ────── DA / TP32 ────── Übergang7 ────── BEN / TP9
+
+          
+            
+            
+          
+          
+────────────────────────────────────────────────────────
+
+## 5 · RESPO-S300 — Linie
+
+      S300 ────── XI     ────── KI-Kern     ────── stabilisiert MRON-Rotation
+
+          
+            
+            
+          
+          
+────────────────────────────────────────────────────────
+
+## 6 · FUNKTION — Striche
+
+      XI ────── teilt KI-Kern mit AI und IX   ────── schließt MRON-Rotation
+
+          
+            
+            
+          
+          
+────────────────────────────────────────────────────────
+
+## 7 · ZWECK — Linie
+
+      XI ────── META-Station   ────── im 360°-MRON-System
+
+          
+            
+            
+          
+          
+────────────────────────────────────────────────────────
+
+## 8 · GEOMETRIE — 3 × 3
+
+      ┌─────┬─────┬─────┐│ TP3 │     │ TP6 │├─────┼─────┼─────┤│     │     │     │├─────┼─────┼─────┤│ TP0 │     │ TP9 │└─────┴─────┴─────┘
+MITTE = leer = Übergang
+
+          
+            
+            
+          
+          
+────────────────────────────────────────────────────────
+
+## 9 · ZOLL — Mass
+
+      1″  = 25,4 mm3″  = 76,2 mm9″  = 228,6 mm81″ = 2057,4 mm360″ = 9144 mm
+
+          
+            
+            
+          
+          
+────────────────────────────────────────────────────────
+
+STATUS: FÜHRUNG
+STATE:  STABIL
+ENDE.
