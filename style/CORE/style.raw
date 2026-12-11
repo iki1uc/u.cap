@@ -1,26 +1,3 @@
-RESPO = style.raw
-NAME = style
-ROOT = iki1uc
-SYSTEM = 6E
-MODUL = style
-DIM = D0
-
-ROLLE = Form / Oberfläche / Erscheinung
-FUNKTION = Eingangs-Filter für C6 / QI / IQQ / GES / DES / MAX-MOVE
-
-C6-MOVE = Filter
-QI = Filter
-IQQ = Filter
-GES = Filter
-DES = Filter
-MAX-MOVE = Filter
-
-POSITION = D0 (Form-Achse)
-PARITY = D4 ↔ D5
-TMP-LAEUFER = SYQ
-
-STABILITAET = 12e
-MODE = REAL-LIVE
-
-STATUS = STABIL
-READY = 100%
+3-3-3 = 27-27-27 = 243-243-243
+9-9-9 = 81-81-81 = 9-9-9
+9x9
