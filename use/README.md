@@ -1,3 +1,9 @@
-use ist ein vollständig neutrales, frei einsetzbares Modul des iki1uc‑Systems.
-Es besitzt keine eigene Struktur, keine Last und keine Pflicht.
-Es kann jederzeit aktiviert oder deaktiviert werden, wenn das System oder Argumenteria es benötigt.
+use_panel.html   →  ZEIGT  (mathematisch, was der User tat)
+      ↓
+index.html       →  TRÄGT  (use · lage · respo · argumenteria · myWIKI)
+      ↓
+trio.tel.html    →  DEHNT  (3 → 9 → 81 → 729 → 3)
+      ↓
+ID.html (USE_ID) →  BEKENNT (KOPIE, Original vorbehalten)
+      ↓
+README.md        →  SORTIERT (243 → 9 · 486 → 99 · 729 → 999)
