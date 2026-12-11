@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUPER SLIME INDEX · TRIO · 243 + 486 + 729 = 1458 · kein Loop</title>
+<style>
+:root{color-scheme:dark;--bg:#000;--p:#111;--l:#1a3a1a;--g:#0f0;--gold:#ffcc44;--cyan:#38d9e8;--red:#ff3b30;--respo:#6cf}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--g);font:14px ui-monospace,Consolas,monospace}
+h1{font-size:18px;border-bottom:1px solid var(--g);padding-bottom:8px;margin:0 0 8px}
+h2{color:var(--gold);font-size:13px;margin:0 0 8px}
+h3{color:var(--cyan);font-size:12px;margin:10px 0 4px}
+.box{border:1px solid var(--g);padding:12px;margin:10px 0;border-radius:4px}
+.box.mod{border-color:var(--gold)}.box.respo{border-color:var(--respo)}
+button{background:var(--p);color:var(--g);border:1px solid var(--g);padding:9px 14px;cursor:pointer;margin:3px 3px 3px 0;font-family:inherit}
+button:hover{background:var(--g);color:#000}
+button:disabled{opacity:.3;cursor:not-allowed}
+pre{white-space:pre-wrap;background:#050505;border:1px solid var(--l);padding:10px;margin:6px 0;overflow:auto}
+.halt{color:var(--red)}.da{color:#00ff66}.gold{color:var(--gold)}.cyan{color:var(--cyan)}.respo{color:var(--respo)}
+.badge{display:inline-block;border:1px solid var(--g);padding:2px 8px;border-radius:99px;font-size:11px;margin:2px}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid var(--l);padding:6px;font-size:12px;text-align:left}th{color:var(--gold)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tab{background:var(--p);color:var(--g);border:1px solid var(--g);padding:8px 14px;cursor:pointer;font-family:inherit}
+.tab.active{background:var(--g);color:#000}
+.glas{display:none}.glas.active{display:block}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
+.karte{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.karte .k{border:1px solid var(--l);padding:10px;text-align:center;background:#050505;border-radius:4px}
+textarea{width:100%;height:80px;background:#000;color:var(--g);border:1px solid var(--g);font-family:inherit;padding:6px;margin-top:6px}
+</style>
+</head>
+<body>
+<h1>SUPER SLIME INDEX · TRIO · 243 + 486 + 729 = 1458</h1>
+<p>
+<span class="badge">kein index.html mehr</span>
+<span class="badge">ALT bleibt Zeuge</span>
+<span class="badge">kein Loop · kein Polling</span>
+<span class="badge">1 Klick = 1 Puls</span>
+<span class="badge">HH.lauf = 1458</span>
+<span class="badge" id="posBadge">POS: 0 = 1-1-1</span>
+<span class="badge" id="rdyBadge">RDY: —</span>
+<span class="badge" id="authBadge">AUTH: —</span>
+</p>
+
+<!-- ============ KARTE · ASCII <-> ZAHLEN ============ -->
+<div class="box"><h2>KARTE · jedes Teil = 1 Strichmännchen</h2>
+  <div class="nav">
+    <button onclick="karteModus('ascii')">ASCII</button>
+    <button onclick="karteModus('zahlen')">ZAHLEN</button>
+    <button onclick="karteZeichnen()">KARTE ZEICHNEN</button>
+  </div>
+  <p class="gold" id="karteModusTxt">Modus: ASCII</p>
+  <div class="karte" id="karteBox"></div>
+  <p class="cyan" id="karteInfo">Geo + Zoll + Metrie daneben.</p>
+</div>
+
+<!-- ============ TRIO ============ -->
+<div class="tabs">
+  <button class="tab active" onclick="zeigGlas(1,this)">1 · EINGANG · 243→9</button>
+  <button class="tab" onclick="zeigGlas(2,this)">2 · KONTROLLE · 486→99</button>
+  <button class="tab" onclick="zeigGlas(3,this)">3 · LERNER · 729→999</button>
+</div>
+
+<div class="glas active" id="glas1">
+  <div class="box"><h2>1 · EINGANG · LAUF läuft · 243 → 9</h2>
+    <div class="nav">
+      <button onclick="dreieckRufen()">DREIECK RUFEN</button>
+      <button onclick="wsadFall('W')">W</button><button onclick="wsadFall('A')">A</button>
+      <button onclick="wsadFall('D')">D</button><button onclick="wsadFall('S')">S</button>
+      <button onclick="rauf()">RAUF</button><button onclick="ernRechnen()">ERN</button>
+      <button onclick="lauf()">LAUF</button><button onclick="air()">AIR</button>
+      <button onclick="landenSauber()">TOR</button><button onclick="boot()">BOOT</button>
+      <button onclick="halt()">HALT = ZIEL</button>
+    </div>
+    <pre id="out1">Bereit. Eingang wartet auf Klick.</pre>
+  </div>
+</div>
+
+<div class="glas" id="glas2">
+  <div class="box"><h2>2 · KONTROLLE · Pumpe hält · 486 → 99</h2>
+    <div class="nav">
+      <button onclick="ctrlLaden()">LOAD</button>
+      <button onclick="ctrlSpeichern()">SAVE</button>
+      <button onclick="ctrlHalt()">HALT</button>
+      <button onclick="koopZeigen()">KOOP SICHT</button>
+    </div>
+    <pre id="out2">Bereit. CTRL hält. CTRL pumpt nicht.</pre>
+  </div>
+</div>
+
+<div class="glas" id="glas3">
+  <div class="box"><h2>3 · LERNER · MK.1 lernt · 729 → 999</h2>
+    <div class="nav">
+      <button onclick="pupZeigen()">9 AUSGÄNGE</button>
+      <button onclick="verdichten()">NC-54</button>
+      <button onclick="simKlick()">1 KLICK = 1 PULS</button>
+      <button onclick="simReset()">SIM RESET</button>
+    </div>
+    <pre id="out3">Bereit. MK.1 wartet.</pre>
+  </div>
+</div>
+
+<!-- ============ SUPER SLIME · DEHNEN ============ -->
+<div class="box mod"><h2>SUPER SLIME · stretch 3 → 9 → 81 → 729 → 3</h2>
+  <div class="nav">
+    <button onclick="stretch()">STRETCH</button>
+    <button onclick="stretchReset()">ZURÜCK ZU 3</button>
+    <button onclick="zeigeRuf()">STAND</button>
+  </div>
+  <pre id="outStretch">Stufe: 3 · Kette: 3</pre>
+</div>
+
+<!-- ============ DEINE ZAHLEN · MASSSTAB DANEBEN ============ -->
+<div class="box"><h2>DEINE ZAHLEN · MASSSTAB DANEBEN · keine 5-5-5 drüber</h2>
+  <table>
+    <tr><th>Zahl</th><th>Ebene 1</th><th>Ebene 2</th><th>Ebene 3</th></tr>
+    <tr><td class="cyan">364</td><td>3-3-3</td><td>27-27-27</td><td>243-243-243</td></tr>
+    <tr><td class="halt">728</td><td>9-9-9</td><td>81-81-81</td><td>9-9-9</td></tr>
+  </table>
+  <pre id="outMass">364 = 3-3-3 = 27-27-27 = 243-243-243
+728 = 9-9-9 = 81-81-81 = 9-9-9
+Deine Zahlen gelten. Maßstab steht daneben. Nichts umgerechnet.</pre>
+</div>
+
+<!-- ============ KANAL ============ -->
+<div class="box"><h2>KANAL · NCOS_729_KOOP · senden UND empfangen</h2>
+  <div class="nav">
+    <button onclick="koopSenden()">SENDEN</button>
+    <button onclick="koopZeigen()">EMPFANGEN / STAND</button>
+  </div>
+  <pre id="outKoop">Kanal bereit. 1 Klick = 1 Puls, 1 Dispatch, 1 ZEUGE-Eintrag.</pre>
+</div>
+
+<!-- ============ AUSWEIS · AUTH + KEY ============ -->
+<div class="box"><h2>AUSWEIS · AUTH sichtbar · KEY nur Fingerprint</h2>
+  <table>
+    <tr><th>Feld</th><th>Wert</th></tr>
+    <tr><td>AUTH</td><td class="da" id="idAuth">—</td></tr>
+    <tr><td>KEY (Fingerprint)</td><td class="gold" id="idKey">—</td></tr>
+    <tr><td>ID</td><td class="cyan" id="idId">—</td></tr>
+    <tr><td>Rolle</td><td id="idRolle">—</td></tr>
+  </table>
+  <pre id="outId">Ausweis wird bei Klick gesetzt.</pre>
+  <div class="nav"><button onclick="ausweisSetzen()">AUSWEIS SETZEN</button></div>
+</div>
+
+<!-- ============ ZEUGE ============ -->
+<div class="box"><h2>ZEUGE · Hash-Kette · nichts gelöscht</h2>
+  <pre id="zeuge">ZEUGE:
+- ALT bleibt Zeuge (index.html, vol.3, c.t.r.l, c.t.r.l.ler unberührt)
+- TRIO: 243 + 486 + 729 = 1458
+- kein Loop, kein Polling, null Auto, nur Klick
+- 1 Klick = 1 Puls, 1 Dispatch, 1 ZEUGE-Eintrag
+- Kanal NCOS_729_KOOP
+- KARTE: ASCII <-> ZAHLEN
+- AUTH sichtbar · KEY nur Fingerprint</pre>
+  <div class="nav">
+    <button onclick="zeugeExport()">EXPORT JSON</button>
+    <button onclick="zeugeImport()">IMPORT JSON</button>
+  </div>
+  <pre id="zeugeJson"></pre>
+  <textarea id="importArea" placeholder="JSON hier einfügen und IMPORT drücken"></textarea>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   SUPER SLIME INDEX · trio.tel.html · EINE Datei · offline
+   TRIO: 1 Eingang 243→9 · 2 Kontrolle 486→99 · 3 Lerner 729→999
+   HH.lauf = 243 + 486 + 729 = 1458
+   Kein Loop. Kein Polling. Null Auto. Nur Klick.
+   ============================================================ */
+var $=function(i){return document.getElementById(i);};
+
+// ---- TRIO ----
+var TRIO={
+  1:{nr:243,ruf:"9",  name:"EINGANG",  rolle:"LAUF läuft"},
+  2:{nr:486,ruf:"99", name:"KONTROLLE",rolle:"Pumpe hält"},
+  3:{nr:729,ruf:"999",name:"LERNER",   rolle:"MK.1 lernt"}
+};
+var HH_LAUF=TRIO[1].nr+TRIO[2].nr+TRIO[3].nr; // 1458
+
+// ---- RAUM ----
+var HOME=40,CENTER=364,ENDE=728;
+function raum(k,i,j){return (k-1)*81+(i-1)*9+(j-1);}
+function raumText(p){var k=Math.floor(p/81)+1,r=p%81,i=Math.floor(r/9)+1,j=(r%9)+1;return k+"-"+i+"-"+j;}
+function posName(p){return p===HOME?"HOME 40":p===CENTER?"MITTE 364":p===ENDE?"ENDE 728":raumText(p);}
+var MASSSTAB={364:{e1:"3-3-3",e2:"27-27-27",e3:"243-243-243"},728:{e1:"9-9-9",e2:"81-81-81",e3:"9-9-9"}};
+function massText(p){var m=MASSSTAB[p];return m?p+" = "+m.e1+" = "+m.e2+" = "+m.e3:"—";}
+
+// ---- ZUSTAND ----
+var ACHSEN=756,KETTE=[729,81,9,3,1],STUFEN=[3,9,81,729,3],idx=0,position=0,zu=false;
+var UNI={a:{da:true},b:{da:true},c:{da:true}};
+var SIM={puls:0,drift:0,score:0,slide:0};
+var chronik=[],karteModusIst="ascii";
+var karteDaten=[
+  {id:1,name:"EINGANG", nr:243,ruf:"9",  x:0,y:0,geo:"Nord", zoll:1},
+  {id:2,name:"KONTROLLE",nr:486,ruf:"99", x:1,y:1,geo:"Mitte",zoll:2},
+  {id:3,name:"LERNER",  nr:729,ruf:"999",x:2,y:2,geo:"Süd", zoll:3}
+];
+var AUTH={auth:"AVATAR·TRIO·SLIME",key:"",id:"",rolle:"SUPER SLIME INDEX"};
+
+// ---- ZEUGE Hash-Kette ----
+var chain=[],NULL_HASH="0000000000000000";
+function fnv(s,x){x>>>=0;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)>>>0;}return x.toString(16).padStart(8,"0");}
+function H(s){return fnv(s,2166136261)+fnv(s,0x9747b28c);}
+function chainOk(){var p=NULL_HASH;return chain.every(function(e,i){var ok=e.i===i&&e.vorher===p&&e.hash===H(e.vorher+"|"+e.i+"|"+e.text);p=e.hash;return ok;});}
+function zeugeHinzu(z){var i=chain.length,v=i?chain[i-1].hash:NULL_HASH,t=new Date().toISOString()+" · "+z;chain.push({i:i,vorher:v,hash:H(v+"|"+i+"|"+t),text:t});$("zeuge").textContent+="\n- "+t+"  ["+chain[i].hash.slice(0,8)+"]";}
+
+// ---- KEY als Fingerprint (nie Klartext) ----
+function fingerprint(s){
+  // nur Hash, nie Klartext
+  var h1=fnv(s,2166136261),h2=fnv(s,0x9747b28c),h3=fnv(s,0x811c9dc5);
+  return (h1+h2+h3).slice(0,24);
+}
+
+// ---- safeLoad / safeSave ----
+function safeLoad(k,f){try{var r=(typeof localStorage!=="undefined")?localStorage.getItem(k):null;return r?JSON.parse(r):f;}catch(e){return f;}}
+function safeSave(k,v){try{if(typeof localStorage!=="undefined"){localStorage.setItem(k,JSON.stringify(v));return true;}return false;}catch(e){return false;}}
+
+// ---- KANAL ----
+var _bc=null,KOOP_NAME="NCOS_729_KOOP";
+try{if(typeof BroadcastChannel!=="undefined"){_bc=new BroadcastChannel(KOOP_NAME);}}catch(e){_bc=null;}
+function koopSenden(){
+  tap();
+  var paket={von:"trio.tel",position:position,posName:posName(position),puls:SIM.puls,t:Date.now()};
+  if(_bc){try{_bc.postMessage(paket);}catch(e){}}
+  safeSave(KOOP_NAME, paket);
+  $("outKoop").textContent="SENDEN "+KOOP_NAME+"\n{position: "+position+" = "+posName(position)+", puls: "+SIM.puls+"}";
+  zeugeHinzu("KANAL gesendet: "+position);
+}
+if(_bc){_bc.onmessage=function(ev){if(ev&&ev.data&&ev.data.von){$("outKoop").textContent="EMPFANGEN von "+ev.data.von+": {position: "+ev.data.position+"}";zeugeHinzu("KANAL empfangen von "+ev.data.von);}};}
+function koopZeigen(){
+  tap();
+  $("outKoop").textContent=
+    "KOOP · TRIO zusammen\n"+
+    "1 "+TRIO[1].nr+" → "+TRIO[1].ruf+"  "+TRIO[1].name+"  ("+TRIO[1].rolle+")\n"+
+    "2 "+TRIO[2].nr+" → "+TRIO[2].ruf+"  "+TRIO[2].name+"  ("+TRIO[2].rolle+")\n"+
+    "3 "+TRIO[3].nr+" → "+TRIO[3].ruf+"  "+TRIO[3].name+"  ("+TRIO[3].rolle+")\n"+
+    "HH.lauf = "+TRIO[1].nr+" + "+TRIO[2].nr+" + "+TRIO[3].nr+" = "+HH_LAUF+"\n"+
+    "Kanal: "+KOOP_NAME+" · "+(_bc?"aktiv":"fehlt")+"\n"+
+    "Position: "+position+" = "+posName(position)+"\n"+
+    "Puls: "+SIM.puls+" · ZEUGE: "+chain.length+" Einträge · "+(chainOk()?"unversehrt":"BESCHÄDIGT")+"\n"+
+    "Kein Loop. Kein Polling. Nur Klick.";
+  zeugeHinzu("KOOP Sicht");
+}
+
+// ---- tap (nur Klick) ----
+var tapTimer=null;
+function tap(){if(tapTimer){clearTimeout(tapTimer);}tapTimer=setTimeout(function(){tapTimer=null;},400);}
+
+// ---- 4.u / Dreieck ----
+function dreieckDa(){return UNI.a.da&&UNI.b.da&&UNI.c.da;}
+function dreieckRufen(){tap();if(!dreieckDa()){$("out1").textContent="HALT\nEin Punkt fehlt.";return;}$("out1").textContent="DREIECK = DA\na / X = 3 / 33%\nb / Y = 9 / 66%\nc / Z = 81 / 99%\nKein Z vor X.";zeugeHinzu("Dreieck DA");}
+
+// ---- WSAD ----
+var DIRS={W:{p9:[5,14,23,32]},S:{p9:[77,68,59,50]},A:{p9:[37,38,39,40]},D:{p9:[45,44,43,42]}};
+function wsadFall(r){tap();if(!dreieckDa()){$("out1").textContent="HALT — kein Fall.";return;}var d=DIRS[r];$("out1").textContent="WSAD-Fall: "+r+" -> X\n9×9: "+d.p9.length+" Zellen bis Mitte 41";zeugeHinzu("WSAD "+r);}
+
+// ---- RUF-KETTE ----
+function zeigeRuf(){$("outStretch").textContent="Stufe: "+STUFEN[idx]+" · Kette: "+STUFEN.slice(0,idx+1).join(" hoch ");}
+function rauf(){tap();idx=(idx+1)%STUFEN.length;zeigeRuf();zeugeHinzu("RAUF: "+STUFEN[idx]);}
+function stretch(){tap();idx=(idx+1)%STUFEN.length;zeigeRuf();$("outStretch").textContent+="\nSLIME dehnt: "+STUFEN[idx];zeugeHinzu("STRETCH "+STUFEN[idx]);}
+function stretchReset(){tap();idx=0;zeigeRuf();zeugeHinzu("ZURÜCK ZU 3");}
+
+// ---- ERN ----
+function ernRechnen(){tap();var a=33,b=66,c=99,t=1;$("out1").textContent="ERN = "+a+" + "+b+" + "+c+" = "+(a+b+c)+"\nc = "+a+" x "+b+" x "+t+" = "+(a*b*t)+"\n198 = Gewicht. 729 = Ruf.";zeugeHinzu("ERN 198");}
+
+// ---- SPIEL ----
+var spiel={lauf:false,air:false};
+function lauf(){tap();spiel.lauf=true;spiel.air=false;$("out1").textContent="LAUF = DA";zeugeHinzu("LAUF");}
+function air(){tap();if(!spiel.lauf){$("out1").textContent="BREAK — AIR ohne LAUF.";return;}spiel.air=true;$("out1").textContent="AIR = DA";zeugeHinzu("AIR");}
+function landenSauber(){tap();if(!spiel.lauf||!spiel.air){$("out1").textContent="BREAK — LANDEN ohne LAUF+AIR.";return;}$("out1").textContent="LANDEN = SAUBER\nTOR = DA\n729 = HALT = ZIEL";zeugeHinzu("TOR DA");spiel.lauf=false;spiel.air=false;}
+
+// ---- BOOT / RETURN ----
+function boot(){tap();$("out1").textContent="BOOT\nBIOS lädt -> BIO erwacht -> BIOSEN wächst -> AUFERSTANDEN\nFUEL 243 − 30 = 213 = 100%\nRETURN -> HOME 40";navigateTo(HOME);zeugeHinzu("BOOT -> AUFERSTANDEN");}
+function halt(){tap();$("out1").textContent="HALT = ZIEL\nRETURN -> HOME 40\nMITTE 364 bleibt\nENDE 728 bleibt Zeuge";navigateTo(HOME);zeugeHinzu("HALT = ZIEL");}
+
+// ---- CTRL ----
+function ctrlLaden(){tap();var d=safeLoad(KOOP_NAME,null);$("out2").textContent="LOAD "+KOOP_NAME+"\n"+(d?JSON.stringify(d):"kein Eintrag");zeugeHinzu("CTRL LOAD");}
+function ctrlSpeichern(){tap();safeSave(KOOP_NAME,{position:position,t:Date.now()});$("out2").textContent="SAVE "+KOOP_NAME+"\n{position: "+position+"}";zeugeHinzu("CTRL SAVE");}
+function ctrlHalt(){tap();$("out2").textContent="HALT\nK(U) = LOAD + SAVE -> HALT\nCTRL hält. CTRL pumpt nicht.";zeugeHinzu("CTRL HALT");}
+
+// ---- LERNER ----
+var ZIELE=[{o:1,v:37},{o:2,v:38},{o:3,v:39},{o:4,v:40},{o:5,v:41},{o:6,v:42},{o:7,v:43},{o:8,v:44},{o:9,v:45}];
+function pupZeigen(){tap();$("out3").textContent="PUPPETMASTER · 9 Ausgänge\n"+ZIELE.map(function(z){return "Ausgang "+z.o+" → "+z.v;}).join("\n")+"\nMitte bleibt 41. Ausgang führt.";zeugeHinzu("9 Ausgänge");}
+function verdichten(){tap();var A=[12,8,4,9,7,3,4,6,1],B=[A[0]+A[1]+A[2],A[3]+A[4]+A[5],A[6]+A[7]+A[8]];$("out3").textContent="NC-54\n81 → ["+A.join(",")+"]\n→ ["+B.join(",")+"]\n→ "+(B[0]+B[1]+B[2]);zeugeHinzu("NC-54");}
+function simKlick(){tap();SIM.puls++;SIM.drift++;SIM.score++;SIM.slide++;$("out3").textContent="1 KLICK = 1 PULS\nPuls "+SIM.puls+" · Drift "+SIM.drift+" · Score "+SIM.score+" · Slide "+SIM.slide;zeugeHinzu("SIM Puls "+SIM.puls);}
+function simReset(){tap();SIM={puls:0,drift:0,score:0,slide:0};$("out3").textContent="SIM RESET";zeugeHinzu("SIM RESET");}
+
+// ---- KARTE ASCII <-> ZAHLEN ----
+function strichmaennchen(){
+  return " O \n/|\\\n/ \\";
+}
+function karteModus(m){tap();karteModusIst=m;$("karteModusTxt").textContent="Modus: "+(m==="ascii"?"ASCII":"ZAHLEN");karteZeichnen();zeugeHinzu("KARTE Modus "+m);}
+function karteZeichnen(){
+  var box=$("karteBox");box.innerHTML="";
+  karteDaten.forEach(function(k){
+    var d=document.createElement("div");d.className="k";
+    var inhalt = (karteModusIst==="ascii")
+      ? "<pre style='border:0;background:none;padding:0'>"+strichmaennchen()+"</pre><b>"+k.nr+"</b>"
+      : "<b style='font-size:22px'>"+k.nr+"</b><br>→ "+k.ruf;
+    d.innerHTML="<div>"+inhalt+"</div><small class='cyan'>"+k.name+" · "+k.geo+" · Zoll "+k.zoll+"</small>";
+    box.appendChild(d);
+  });
+  $("karteInfo").textContent="Geo + Zoll + Metrie daneben · 1 Klick = 1 Umschalten";
+  zeugeHinzu("KARTE gezeichnet ("+karteModusIst+")");
+}
+
+// ---- AUSWEIS ----
+function ausweisSetzen(){
+  tap();
+  AUTH.key=fingerprint(AUTH.auth+"|"+HH_LAUF);
+  AUTH.id=fingerprint("ID|"+AUTH.auth);
+  $("idAuth").textContent=AUTH.auth;
+  $("idKey").textContent=AUTH.key;
+  $("idId").textContent=AUTH.id;
+  $("idRolle").textContent=AUTH.rolle;
+  $("authBadge").textContent="AUTH: "+AUTH.auth;
+  $("outId").textContent="AUSWEIS gesetzt\nAUTH sichtbar: "+AUTH.auth+"\nKEY nur Fingerprint: "+AUTH.key+"\nID: "+AUTH.id+"\nNie Klartext.";
+  zeugeHinzu("AUSWEIS gesetzt");
+}
+
+// ---- NAVIGATION ----
+function navigateTo(p){
+  if(p<0||p>728){return;}
+  position=p;
+  $("posBadge").textContent="POS: "+p+" = "+posName(p);
+  if(_bc){try{_bc.postMessage({von:"trio.tel",position:p});}catch(e){}}
+  safeSave(KOOP_NAME,{position:p,t:Date.now()});
+  zeugeHinzu("navigateTo "+p+" = "+posName(p));
+}
+
+// ---- TABS ----
+function zeigGlas(n,btn){tap();[1,2,3].forEach(function(k){$("glas"+k).classList.remove("active");});document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("active");});$("glas"+n).classList.add("active");if(btn){btn.classList.add("active");}zeugeHinzu("Glas "+n);}
+
+// ---- EXPORT / IMPORT ----
+function zeugeExport(){tap();$("zeugeJson").textContent=JSON.stringify({
+  datei:"trio.tel.html",trio:TRIO,hhLauf:HH_LAUF,position:position,raum:posName(position),
+  massstab:massText(position),achsen:ACHSEN,kette:KETTE,sim:SIM,karte:karteDaten,
+  auth:{auth:AUTH.auth,key:AUTH.key,id:AUTH.id},ketteOk:chainOk(),eintraege:chain.length,
+  zeuge:$("zeuge").textContent
+},null,2);zeugeHinzu("EXPORT");}
+function zeugeImport(){tap();var raw=$("importArea").value.trim();if(!raw){$("zeugeJson").textContent="IMPORT: leer.";return;}try{var d=JSON.parse(raw);if(typeof d.position==="number"){navigateTo(d.position);}if(d.sim&&typeof d.sim.puls==="number"){SIM=d.sim;}if(d.auth){AUTH.auth=d.auth.auth||AUTH.auth;AUTH.key=d.auth.key||AUTH.key;AUTH.id=d.auth.id||AUTH.id;ausweisSetzen();}$("zeugeJson").textContent="IMPORT OK\n"+JSON.stringify(d,null,2).slice(0,600);zeugeHinzu("IMPORT OK");}catch(e){$("zeugeJson").textContent="IMPORT FEHLER: "+e.message;zeugeHinzu("IMPORT FEHLER");}}
+
+// ---- START · einmal, kein Loop ----
+karteZeichnen();zeigeRuf();ausweisSetzen();navigateTo(0);
+zeugeHinzu("START · trio.tel.html · SUPER SLIME INDEX · HH.lauf "+HH_LAUF);
+</script>
+</body>
+</html>
