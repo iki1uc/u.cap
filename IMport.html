@@ -2,38 +2,424 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>4u – IMport</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4u · IMport · 4.all = 4.u + 2.u + Dreieck · ohne HALT</title>
 <style>
-body{background:#000;color:#0f0;font-family:monospace;padding:20px;}
-pre{background:#111;padding:12px;border:1px solid #333;}
-input{background:#111;color:#0f0;border:1px solid #333;padding:6px;width:200px;}
-button{background:#111;color:#0f0;border:1px solid #333;padding:8px 16px;}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#0f0;font:14px ui-monospace,Consolas,monospace;padding:16px}
+h1{font-size:18px;border-bottom:1px solid #0f0;padding-bottom:8px;margin:0 0 8px}
+h2{color:#ffcc44;font-size:13px;margin:0 0 8px}
+h3{color:#38d9e8;font-size:12px;margin:10px 0 4px}
+.box{border:1px solid #0f0;padding:12px;margin:10px 0;border-radius:4px}
+.box.import{border-color:#35e6a0}
+.box.extern{border-color:#6cf}
+.box.mod{border-color:#ffcc44}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+button{background:#111;color:#0f0;border:1px solid #0f0;padding:9px 14px;cursor:pointer;margin:3px 3px 3px 0;font-family:inherit}
+button:hover{background:#0f0;color:#000}
+button:disabled{opacity:.3;cursor:not-allowed}
+pre{white-space:pre-wrap;background:#050505;border:1px solid #1a3a1a;padding:10px;margin:6px 0;max-height:320px;overflow:auto}
+.da{color:#00ff66}.gold{color:#ffcc44}.cyan{color:#38d9e8}.respo{color:#6cf}.drift{color:#ff5d73}.void{color:#ff3b30}
+.badge{display:inline-block;border:1px solid #0f0;padding:2px 8px;border-radius:99px;font-size:11px;margin:2px}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #1a3a1a;padding:6px;font-size:12px;text-align:left}
+th{color:#ffcc44}
+input[type=text],textarea{background:#000;color:#0f0;border:1px solid #0f0;padding:6px;font-family:inherit;width:100%}
+textarea{height:70px;resize:vertical}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
+.nav button{background:#0a1a22;color:#38d9e8;border-color:#38d9e8}
+.nav button:hover{background:#38d9e8;color:#000}
+.flowbar{height:14px;background:#050505;border:1px solid #1a3a1a;margin:4px 0}
+.flowbar > i{display:block;height:100%;background:#35e6a0;width:0;transition:width .25s}
+.drop{border:2px dashed #35e6a0;padding:18px;text-align:center;border-radius:6px;color:#35e6a0;cursor:pointer}
+.drop.over{background:#0a1a0a}
 </style>
 </head>
-
 <body>
+<h1>4u · IMport · 4.all = 4.u + 2.u + Dreieck · OHNE HALT</h1>
+<p>
+<span class="badge">4.u = Import-Layer</span>
+<span class="badge">2.u = ERN 198</span>
+<span class="badge">Dreieck = DA</span>
+<span class="badge">kein HALT</span>
+<span class="badge">kein Loop</span>
+<span class="badge">1 Klick = 1 Puls</span>
+<span class="badge">HOME 40 · MITTE 41</span>
+<span class="badge">729 Kette</span>
+<span class="badge">RDY.js · RESPO</span>
+</p>
 
-<h1>4u – IMport</h1>
+<!-- NAV -->
+<div class="nav">
+  <button onclick="gotoPos(0)">1-1-1</button>
+  <button onclick="gotoPos(40)">HOME 40</button>
+  <button onclick="gotoPos(41)">MITTE 41</button>
+  <button onclick="gotoPos(364)">MITTE 364</button>
+  <button onclick="gotoPos(728)">ENDE 728</button>
+  <span class="badge" id="posBadge">POS: 0 = 1-1-1</span>
+  <span class="badge" id="rdyBadge">RDY: —</span>
+</div>
 
-<input id="inp" placeholder="Daten eingeben">
-<button onclick="run()">IMPORT</button>
+<!-- FLUSS statt HALT -->
+<div class="box import">
+  <h2>FLUSS · Import fließt · kein HALT</h2>
+  <div class="flowbar"><i id="flussBar"></i></div>
+  <p>Fluss: <span id="flussText" class="da">FLIESSEND</span> · Puls: <span id="flussPuls">0</span> · Drift: <span id="flussDrift">0</span> · Importe: <span id="flussImport">0</span></p>
+  <button onclick="flussTritt()">▲ FLUSS TRETEN</button>
+  <button onclick="flussReset()">FLUSS NEU</button>
+</div>
 
-<pre id="out">Bereit...</pre>
+<!-- 0 · PRÜFUNG -->
+<div class="box"><h2>0 · PRÜFUNG — da oder nicht da</h2>
+  <label><input type="checkbox" id="da_a" checked> a / X da</label>
+  <label><input type="checkbox" id="da_b" checked> b / Y da</label>
+  <label><input type="checkbox" id="da_c" checked> c / Z da</label><br>
+  <button onclick="dreieckRufen()">DREIECK RUFEN</button>
+  <p>4.u: <span id="mode4u">FLOW</span> · Dreieck: <span id="dreieckState">DA</span></p>
+  <pre id="outDreieck">Bereit...</pre>
+</div>
+
+<!-- 1 · EINGABE -->
+<div class="box import"><h2>1 · EINGABE — 4.u nimmt auf</h2>
+  <h3>Text / Zahl / JSON</h3>
+  <input type="text" id="inp" placeholder="Daten eingeben — Text, Zahl oder JSON">
+  <div class="nav">
+    <button onclick="run()">IMPORT</button>
+    <button onclick="runJson()">ALS JSON IMPORTIEREN</button>
+    <button onclick="beispiel()">BEISPIEL LADEN</button>
+    <button onclick="leeren()">LEEREN</button>
+    <button onclick="run()" class="keep">NOCHMAL</button>
+  </div>
+  <h3>Datei / Drop</h3>
+  <div class="drop" id="drop">Datei hier ablegen oder klicken (JSON / TXT)</div>
+  <input type="file" id="file" style="display:none" accept=".json,.txt,.js,.html">
+  <pre id="out">Bereit... 4.u wartet auf Import.</pre>
+</div>
+
+<!-- 2 · 4.u TYPEN -->
+<div class="box"><h2>2 · 4.u TYPEN — was kommt rein</h2>
+  <table>
+    <tr><th>Typ</th><th>Erkennung</th><th>Behandlung</th></tr>
+    <tr><td>Zahl</td><td>isFinite(Number(x))</td><td>→ Position, home(n)=min(n,40)</td></tr>
+    <tr><td>Position</td><td>^k-i-j$</td><td>→ raum(k,i,j)=(k-1)*81+(i-1)*9+(j-1)</td></tr>
+    <tr><td>JSON</td><td>JSON.parse ok</td><td>→ Felder übernehmen (position, sim, fluss)</td></tr>
+    <tr><td>Text</td><td>sonst</td><td>→ ZEUGE-Notiz, nichts erfunden</td></tr>
+    <tr><td>Leer</td><td>""</td><td>→ VOID, nichts geschätzt</td></tr>
+  </table>
+  <pre id="outTyp">Noch kein Import. Typ unbekannt.</pre>
+</div>
+
+<!-- 3 · 4.all -->
+<div class="box"><h2>3 · 4.all = 4.u + 2.u + Dreieck</h2>
+  <table>
+    <tr><th>Teil</th><th>Bedeutung</th><th>Wert</th><th>Status</th></tr>
+    <tr><td>4.u</td><td>Import-Layer</td><td id="t4u">—</td><td id="s4u">wartet</td></tr>
+    <tr><td>2.u</td><td>ERN</td><td id="t2u">198</td><td id="s2u">33+66+99</td></tr>
+    <tr><td>Dreieck</td><td>a·b·c</td><td id="tDreieck">DA</td><td id="sDreieck">3·9·81</td></tr>
+    <tr><td colspan="2"><b>4.all</b></td><td id="tAll">—</td><td id="sAll">Summe</td></tr>
+  </table>
+  <button onclick="allRechnen()">4.all RECHNEN</button>
+  <pre id="outAll">4.all = 4.u + 2.u + Dreieck. Noch nicht gerechnet.</pre>
+</div>
+
+<!-- 4 · RDY / RESPO -->
+<div class="box mod"><h2>4 · RDY.js · RESPO · OSF</h2>
+  <div class="nav">
+    <button onclick="rdyCheck()">RDY CHECK</button>
+    <button onclick="rdyVitality()">VITALITY</button>
+    <button onclick="rdyRespo()">RESPO 404</button>
+    <button onclick="osfZeigen()">OSF.vector</button>
+  </div>
+  <pre id="outRdy">RDY: noch nicht geprüft.</pre>
+</div>
+
+<!-- 5 · ZEUGE -->
+<div class="box"><h2>5 · ZEUGE — angehängt, nichts gelöscht</h2>
+  <pre id="zeuge">ZEUGE:
+- 4.u nimmt auf, erfindet nichts
+- kein HALT, kein Loop, kein Polling
+- 1 Klick = 1 Puls
+- HOME 40 bleibt Referenz · MITTE 41 bleibt fest
+- RDY.js · RESPO · OSF aktiv
+- 729 Kette behalten</pre>
+  <div class="nav">
+    <button onclick="zeugeExport()">EXPORT (JSON)</button>
+    <button onclick="zeugeImport()">IMPORT (JSON)</button>
+    <button onclick="zeugeKette()">KETTE PRÜFEN</button>
+  </div>
+  <textarea id="importArea" placeholder="JSON hier einfügen und IMPORT drücken"></textarea>
+  <pre id="zeugeJson"></pre>
+</div>
 
 <script>
-function run(){
-  const x = inp.value;
-  const data = {
-    layer: "4u",
-    type: "import",
-    input: x,
-    status: "ok"
-  };
-  out.textContent = JSON.stringify(data, null, 2);
-}
-</script>
+"use strict";
+// 4u · IMport · 4.all = 4.u + 2.u + Dreieck · OHNE HALT · FLIESSEND
+// 1 Datei · offline · kein Build · kein Server · nichts gelöscht
+// 4.u nimmt auf. Erfindet nichts. HOME 40 · MITTE 41.
 
+var $ = function (i) { return document.getElementById(i); };
+
+// ---- RAUM ----
+var HOME = 40, CENTER = 41, KUBUS = 364, ENDE = 728;
+function raum(k, i, j) { return (k - 1) * 81 + (i - 1) * 9 + (j - 1); }
+function raumText(p) {
+  var k = Math.floor(p / 81) + 1, rest = p % 81;
+  return k + "-" + (Math.floor(rest / 9) + 1) + "-" + ((rest % 9) + 1);
+}
+function posName(p) {
+  if (p === HOME) { return "HOME 40 = 5-5-1"; }
+  if (p === CENTER) { return "MITTE 41 = 5-5-2"; }
+  if (p === KUBUS) { return "KUBUS 364 = 5-5-5"; }
+  if (p === ENDE) { return "ENDE 728 = 9-9-9"; }
+  return raumText(p);
+}
+function home(n) { return Math.min(n, HOME); }   // f(x)=min(x,40), f(f(x))=f(x)
+
+// ---- OSF.vector lokal ----
+var OSF = {
+  vector: function (p) {
+    var k = Math.floor(p / 81) + 1, rest = p % 81, i = Math.floor(rest / 9) + 1, j = (rest % 9) + 1;
+    return { p: p, k: k, i: i, j: j, text: k + "-" + i + "-" + j };
+  }
+};
+
+// ---- Zustand ----
+var UNI = { a: { da: true }, b: { da: true }, c: { da: true } };
+var position = 0, letzterImport = null, importZaehler = 0;
+
+// ---- FLUSS statt HALT ----
+var FLUSS = { puls: 0, drift: 0, wert: 0, importe: 0 };
+function flussRender() {
+  var w = Math.min(100, FLUSS.wert);
+  $("flussBar").style.width = w + "%";
+  $("flussText").textContent = w >= 100 ? "FLIESSEND VOLL" : "FLIESSEND";
+  $("flussText").className = "da";
+  $("flussPuls").textContent = FLUSS.puls;
+  $("flussDrift").textContent = FLUSS.drift;
+  $("flussImport").textContent = FLUSS.importe;
+}
+function flussTritt() {
+  tap(); FLUSS.puls += 1; FLUSS.drift = (FLUSS.drift + 1) % 4; FLUSS.wert += 10;
+  flussRender(); zeugeHinzu("FLUSS TRETEN Puls=" + FLUSS.puls);
+}
+function flussReset() {
+  tap(); FLUSS = { puls: 0, drift: 0, wert: 0, importe: 0 }; flussRender();
+  zeugeHinzu("FLUSS NEU");
+}
+
+// ---- ZEUGE Hash-Kette ----
+var chain = [], NULL_HASH = "0000000000000000";
+function fnv(s, x) { x >>>= 0; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x.toString(16).padStart(8, "0"); }
+function H(s) { return fnv(s, 2166136261) + fnv(s, 0x9747b28c); }
+function chainOk() { var p = NULL_HASH; return chain.every(function (e, i) { var ok = e.i === i && e.vorher === p && e.hash === H(e.vorher + "|" + e.i + "|" + e.text); p = e.hash; return ok; }); }
+function zeugeHinzu(z) {
+  var i = chain.length, v = i ? chain[i - 1].hash : NULL_HASH, t = new Date().toISOString() + " · " + z;
+  chain.push({ i: i, vorher: v, hash: H(v + "|" + i + "|" + t), text: t });
+  $("zeuge").textContent += "\n- " + t + "  [" + chain[i].hash.slice(0, 8) + "]";
+}
+
+// ---- tap / safeLoad / safeSave / parseCellId ----
+var lastTapAt = 0, tapTimer = null;
+function tap() { if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; } lastTapAt = Date.now(); tapTimer = setTimeout(function () { lastTapAt = 0; tapTimer = null; }, 400); }
+function safeLoad(key, fb) { try { var r = (typeof localStorage !== "undefined") ? localStorage.getItem(key) : null; return (r === null || r === undefined) ? fb : JSON.parse(r); } catch (e) { return fb; } }
+function safeSave(key, v) { try { if (typeof localStorage !== "undefined") { localStorage.setItem(key, JSON.stringify(v)); return true; } return false; } catch (e) { return false; } }
+function parseCellId(id) {
+  if (id === null || id === undefined) { return null; }
+  var m = String(id).match(/^(\d+)-(\d+)-(\d+)$/);
+  if (m) { return raum(+m[1], +m[2], +m[3]); }
+  var n = parseInt(id, 10);
+  return (!isNaN(n) && n >= 0 && n <= 728) ? n : null;
+}
+
+// ---- Dreieck ----
+function setMode(m) { $("mode4u").textContent = m; }
+function syncDa() { UNI.a.da = $("da_a").checked; UNI.b.da = $("da_b").checked; UNI.c.da = $("da_c").checked; }
+function dreieckDa() { return UNI.a.da && UNI.b.da && UNI.c.da; }
+function dreieckRufen() {
+  syncDa(); var st = $("dreieckState");
+  if (!dreieckDa()) { st.textContent = "NICHT DA"; st.className = "drift"; setMode("NOK"); $("outDreieck").textContent = "Ein Punkt fehlt.\nKein Ruf. Kein Grad. Kein RESPO."; return; }
+  st.textContent = "DA"; st.className = "da"; setMode("FLOW");
+  $("outDreieck").textContent = "DREIECK = DA\na / X = 3 / H+Q / 33%\nb / Y = 9 / B+D / 66%\nc / Z = 81 / T+F / 99%\nDreieck ruft X -> Y -> Z. Kein Z vor X.";
+  zeugeHinzu("Dreieck gerufen: DA");
+}
+
+// ---- IMPORT-KERN ----
+function typErkennen(x) {
+  if (x === "" || x === null || x === undefined) { return "leer"; }
+  var s = String(x).trim();
+  if (s === "") { return "leer"; }
+  var m = s.match(/^(\d+)-(\d+)-(\d+)$/);
+  if (m) { return "position"; }
+  if (isFinite(Number(s))) { return "zahl"; }
+  try { var o = JSON.parse(s); if (o && typeof o === "object") { return "json"; } } catch (e) {}
+  return "text";
+}
+function run() {
+  tap();
+  var x = $("inp").value;
+  var typ = typErkennen(x);
+  var data = { layer: "4.u", type: "import", input: x, typ: typ, status: "ok", t: new Date().toISOString() };
+
+  if (typ === "leer") {
+    data.status = "VOID";
+    $("out").textContent = JSON.stringify(data, null, 2) + "\n\nVOID — nichts geschätzt. 4.u nimmt nur auf, was da ist.";
+    $("outTyp").textContent = "Typ: LEER → VOID. Kein Import.";
+    setMode("VOID"); zeugeHinzu("IMPORT VOID (leer)"); return;
+  }
+
+  if (typ === "zahl") {
+    var n = Number(String(x).trim());
+    data.wert = n; data.home = home(n); data.position = (n >= 0 && n <= 728) ? n : null;
+    if (data.position !== null) { navigateTo(String(data.position)); }
+    $("out").textContent = JSON.stringify(data, null, 2) + "\n\nZahl " + n + " → home(" + n + ") = " + home(n);
+    $("outTyp").textContent = "Typ: ZAHL → Position " + data.position + " · home(" + n + ") = " + home(n);
+    setMode("FLOW"); zeugeHinzu("IMPORT ZAHL " + n); importZaehler++; FLUSS.importe++; flussRender(); return;
+  }
+
+  if (typ === "position") {
+    var p = parseCellId(String(x).trim());
+    data.position = p; data.raum = posName(p); data.osf = OSF.vector(p).text;
+    if (p !== null) { navigateTo(String(p)); }
+    $("out").textContent = JSON.stringify(data, null, 2) + "\n\nPosition " + p + " = " + posName(p) + " · OSF " + OSF.vector(p).text;
+    $("outTyp").textContent = "Typ: POSITION → " + p + " = " + posName(p);
+    setMode("FLOW"); zeugeHinzu("IMPORT POSITION " + p); FLUSS.importe++; flussRender(); return;
+  }
+
+  if (typ === "json") {
+    var o = JSON.parse(String(x).trim());
+    data.parsed = o;
+    if (typeof o.position === "number") { navigateTo(String(o.position)); data.position = o.position; }
+    $("out").textContent = JSON.stringify(data, null, 2) + "\n\nJSON übernommen. Felder: " + Object.keys(o).join(", ");
+    $("outTyp").textContent = "Typ: JSON → Felder " + Object.keys(o).join(", ");
+    setMode("FLOW"); zeugeHinzu("IMPORT JSON " + Object.keys(o).length + " Felder"); FLUSS.importe++; flussRender(); return;
+  }
+
+  // text
+  data.status = "notiz";
+  $("out").textContent = JSON.stringify(data, null, 2) + "\n\nTEXT als ZEUGE-Notiz aufgenommen. Nichts erfunden.";
+  $("outTyp").textContent = "Typ: TEXT → ZEUGE-Notiz (" + String(x).length + " Zeichen)";
+  setMode("FLOW"); zeugeHinzu("IMPORT TEXT " + String(x).slice(0, 40)); FLUSS.importe++; flussRender();
+}
+function runJson() {
+  tap();
+  var x = $("inp").value.trim();
+  if (!x) { $("out").textContent = "VOID — kein JSON eingegeben."; return; }
+  try { var o = JSON.parse(x); $("out").textContent = "JSON OK\n" + JSON.stringify(o, null, 2); zeugeHinzu("JSON geprüft"); }
+  catch (e) { $("out").textContent = "JSON FEHLER: " + e.message + "\nNichts übernommen."; zeugeHinzu("JSON FEHLER"); }
+}
+function beispiel() {
+  tap();
+  $("inp").value = '{"position":40,"sim":{"puls":3,"drift":1,"score":3,"slide":3}}';
+  $("out").textContent = "Beispiel geladen. IMPORT drücken.";
+}
+function leeren() { tap(); $("inp").value = ""; $("out").textContent = "Leer. 4.u wartet auf Import."; }
+
+// ---- Datei / Drop ----
+var drop = $("drop"), file = $("file");
+drop.onclick = function () { file.click(); };
+drop.ondragover = function (e) { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = function () { drop.classList.remove("over"); };
+drop.ondrop = function (e) {
+  e.preventDefault(); drop.classList.remove("over");
+  if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) { liesDatei(e.dataTransfer.files[0]); }
+};
+file.onchange = function () { if (file.files && file.files[0]) { liesDatei(file.files[0]); } };
+function liesDatei(f) {
+  tap();
+  if (typeof FileReader === "undefined") { $("out").textContent = "FileReader nicht verfügbar."; return; }
+  var r = new FileReader();
+  r.onload = function () {
+    var txt = String(r.result);
+    $("inp").value = txt.slice(0, 4000);
+    $("out").textContent = "Datei " + f.name + " (" + f.size + " B) gelesen.\nIMPORT drücken zum Aufnehmen.";
+    zeugeHinzu("Datei gelesen " + f.name);
+  };
+  r.onerror = function () { $("out").textContent = "Datei-Lesefehler."; };
+  r.readAsText(f);
+}
+
+// ---- 4.all ----
+function allRechnen() {
+  tap();
+  var u4 = FLUSS.importe;
+  var u2 = 198;
+  var dreieck = dreieckDa() ? (3 * 9 * 81) : 0;
+  var all = u4 + u2 + dreieck;
+  $("t4u").textContent = u4; $("s4u").textContent = u4 > 0 ? "aktiv" : "wartet";
+  $("t2u").textContent = u2; $("s2u").textContent = "33+66+99";
+  $("tDreieck").textContent = dreieckDa() ? "DA" : "NICHT DA"; $("sDreieck").textContent = "3·9·81 = " + dreieck;
+  $("tAll").textContent = all; $("sAll").textContent = "4.u(" + u4 + ") + 2.u(" + u2 + ") + Dreieck(" + dreieck + ")";
+  $("outAll").textContent = "4.all = 4.u + 2.u + Dreieck\n= " + u4 + " + " + u2 + " + " + dreieck + "\n= " + all + "\n4.u zählt Importe. 2.u = ERN 198. Dreieck = 3·9·81 = 2187.";
+  zeugeHinzu("4.all = " + all);
+}
+
+// ---- RDY / RESPO / OSF ----
+function rdyCheck() {
+  tap();
+  var n = [];
+  n.push("BroadcastChannel: " + (typeof BroadcastChannel !== "undefined" ? "da" : "fehlt"));
+  n.push("localStorage: " + (typeof localStorage !== "undefined" ? "da" : "fehlt"));
+  n.push("FileReader: " + (typeof FileReader !== "undefined" ? "da" : "fehlt"));
+  n.push("Hash-Kette: " + (chainOk() ? "unversehrt" : "BESCHÄDIGT"));
+  n.push("Dreieck: " + (dreieckDa() ? "DA" : "NICHT DA"));
+  n.push("Position: " + position + " = " + posName(position));
+  n.push("Importe: " + FLUSS.importe);
+  var ok = chainOk();
+  $("rdyBadge").textContent = "RDY: " + (ok ? "OK" : "PRÜFEN");
+  $("outRdy").textContent = "RDY.js CHECK\n" + n.join("\n");
+  zeugeHinzu("RDY " + (ok ? "OK" : "PRÜFEN"));
+}
+function rdyVitality() {
+  tap();
+  $("outRdy").textContent = "VITALITY\nLayer = 4.u\nImporte = " + FLUSS.importe + "\nPuls = " + FLUSS.puls + "\nDrift = " + FLUSS.drift + "\nPosition = " + position + " = " + posName(position) + "\nKette = 729 ÷ 81 ÷ 9 ÷ 3\nFuel = 243 − 30 = 213 = 100%";
+  zeugeHinzu("VITALITY");
+}
+function rdyRespo() { tap(); $("outRdy").textContent = "RESPO — Layer nicht gefunden\nAVATAR bleibt stabil · GEO hält · OSF aktiv"; zeugeHinzu("RESPO 404"); }
+function osfZeigen() { tap(); var v = OSF.vector(position); $("outRdy").textContent = "OSF.vector\np = " + v.p + " · " + v.text + "\nPosition = " + posName(position); zeugeHinzu("OSF " + v.text); }
+
+// ---- NAV ----
+function navigateTo(ziel) {
+  var p = parseCellId(ziel);
+  if (p === null) { $("posBadge").textContent = "POS: ungültig"; return; }
+  position = p;
+  $("posBadge").textContent = "POS: " + p + " = " + posName(p);
+  safeSave("4U_IMPORT_NAV", { position: position, t: Date.now() });
+  zeugeHinzu("navigateTo " + position + " = " + posName(position));
+}
+function gotoPos(p) { navigateTo(String(p)); }
+
+// ---- EXPORT / IMPORT (ZEUGE) ----
+function zeugeExport() {
+  tap();
+  $("zeugeJson").textContent = JSON.stringify({
+    entity: "AVATAR", datei: "IMport.html", layer: "4.u", modus: "ohne HALT · fließend",
+    dreieck: dreieckDa() ? "DA" : "NICHT DA", position: position, raum: posName(position),
+    importe: FLUSS.importe, fluss: FLUSS, letzterImport: letzterImport,
+    kette: chainOk() ? "unversehrt" : "BESCHÄDIGT", eintraege: chain.length, zeuge: $("zeuge").textContent
+  }, null, 2);
+  zeugeHinzu("EXPORT");
+}
+function zeugeImport() {
+  tap();
+  var raw = $("importArea").value.trim();
+  if (!raw) { $("zeugeJson").textContent = "IMPORT: leer."; return; }
+  try {
+    var d = JSON.parse(raw);
+    if (typeof d.position === "number") { navigateTo(String(d.position)); }
+    if (d.fluss) { FLUSS = { puls: d.fluss.puls || 0, drift: d.fluss.drift || 0, wert: d.fluss.wert || 0, importe: d.fluss.importe || 0 }; flussRender(); }
+    $("zeugeJson").textContent = "IMPORT OK\n" + JSON.stringify(d, null, 2).slice(0, 800);
+    zeugeHinzu("IMPORT OK");
+  } catch (e) { $("zeugeJson").textContent = "IMPORT FEHLER: " + e.message; zeugeHinzu("IMPORT FEHLER"); }
+}
+function zeugeKette() {
+  tap();
+  $("zeugeJson").textContent = "KETTE " + (chainOk() ? "unversehrt" : "BESCHÄDIGT") + "\nEinträge: " + chain.length + "\nNULL_HASH: " + NULL_HASH;
+  zeugeHinzu("KETTE geprüft");
+}
+
+// ---- START ----
+flussRender(); navigateTo(String(position));
+zeugeHinzu("START · IMport.html · 4.u · ohne HALT");
+</script>
 </body>
 </html>
-
