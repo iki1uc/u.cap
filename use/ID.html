@@ -1,12 +1,50 @@
+/* ============================================================
+   use/ID.html · USE_ID · ANPASSUNG DER KOPIE
+   ------------------------------------------------------------
+   Dies ist eine KOPIE. Das ORIGINAL bleibt vorbehalten.
+   Die Kopie bekennt sich als Kopie — sie verstellt sich nicht.
+   ------------------------------------------------------------
+   use ist ein vollständig neutrales, frei einsetzbares Modul
+   des iki1uc-Systems. Keine eigene Struktur, keine Last, keine Pflicht.
+   Aktivierbar / deaktivierbar, wenn System oder Argumenteria es braucht.
+   ============================================================ */
+
 const USE_ID = {
-    name: "",          // dynamisch
-    core: "",          // IKI / BIR / UC / MA³
-    pos: [0, ""],      // (n, Φ/φ/φ²/φ∞)
-    axis: ["IKI","BIR","UC","MA³"],
-    load: ["RESPO","RAW","PIPE"],
-    run: ["P4","P0","P1","P2","Pe"],
-    map: ["Φ","φ","φ²","φ∞"],
+    // ---- HERKUNFT · die Kopie bekennt sich ----
+    herkunft: "KOPIE",              // nicht ORIGINAL
+    original: "use/ID.html",        // das Original bleibt Zeuge
+    kopie_von: "iki1uc/u.cap/use/ID.html",
+
+    // ---- KERN ----
+    name: "",                       // dynamisch — leer bis gesetzt
+    core: "",                       // IKI / BIR / UC / MA³ — EINER, nicht alle
+
+    // ---- POSITION ----
+    pos: [0, ""],                   // (n, Φ/φ/φ²/φ∞)
+
+    // ---- ACHSEN ----
+    axis: ["IKI", "BIR", "UC", "MA³"],
+
+    // ---- LAST ----
+    load: ["RESPO", "RAW", "PIPE"],
+
+    // ---- LAUF ----
+    run: ["P4", "P0", "P1", "P2", "Pe"],
+
+    // ---- KARTE ----
+    map: ["Φ", "φ", "φ²", "φ∞"],
+
+    // ---- RESPO ----
     respo: "",
+
+    // ---- CODE ----
     code: "",
-    scientist: ""
+
+    // ---- WISSENSCHAFTLER ----
+    scientist: "",
+
+    // ---- NEU · KOOP mit TRIO ----
+    trio: { 1: 243, 2: 486, 3: 729 },
+    hhLauf: 1458,                   // 243 + 486 + 729
+    kanal: "NCOS_729_KOOP"
 };
