@@ -2,33 +2,326 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>4u – EXport</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4u · EXport · rausgeben · 4.all = 4.u + 2.u + Dreieck</title>
 <style>
-body{background:#000;color:#0f0;font-family:monospace;padding:20px;}
-pre{background:#111;padding:12px;border:1px solid #333;}
-button{background:#111;color:#0f0;border:1px solid #333;padding:8px 16px;}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#0f0;font:14px ui-monospace,Consolas,monospace;padding:16px}
+h1{font-size:18px;border-bottom:1px solid #0f0;padding-bottom:8px;margin:0 0 8px}
+h2{color:#ffcc44;font-size:13px;margin:0 0 8px}
+h3{color:#38d9e8;font-size:12px;margin:10px 0 4px}
+.box{border:1px solid #0f0;padding:12px;margin:10px 0;border-radius:4px}
+.box.exp{border-color:#35e6a0}
+.box.imp{border-color:#6cf}
+.box.mod{border-color:#ffcc44}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+button{background:#111;color:#0f0;border:1px solid #0f0;padding:9px 14px;cursor:pointer;margin:3px 3px 3px 0;font-family:inherit}
+button:hover{background:#0f0;color:#000}
+button:disabled{opacity:.3;cursor:not-allowed}
+pre{white-space:pre-wrap;background:#050505;border:1px solid #1a3a1a;padding:10px;margin:6px 0;max-height:320px;overflow:auto}
+.da{color:#00ff66}.gold{color:#ffcc44}.cyan{color:#38d9e8}.respo{color:#6cf}.drift{color:#ff5d73}.void{color:#ff3b30}
+.badge{display:inline-block;border:1px solid #0f0;padding:2px 8px;border-radius:99px;font-size:11px;margin:2px}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #1a3a1a;padding:6px;font-size:12px;text-align:left}
+th{color:#ffcc44}
+input[type=text],textarea{background:#000;color:#0f0;border:1px solid #0f0;padding:6px;font-family:inherit;width:100%}
+textarea{height:70px;resize:vertical}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
+.nav button{background:#0a1a22;color:#38d9e8;border-color:#38d9e8}
+.nav button:hover{background:#38d9e8;color:#000}
+.flowbar{height:14px;background:#050505;border:1px solid #1a3a1a;margin:4px 0}
+.flowbar > i{display:block;height:100%;background:#35e6a0;width:0;transition:width .25s}
+.dl{background:#0a1a22;color:#38d9e8;border-color:#38d9e8}
 </style>
 </head>
-
 <body>
+<h1>4u · EXport · rausgeben · 4.all = 4.u + 2.u + Dreieck</h1>
+<p>
+<span class="badge">4.u = Export-Layer</span>
+<span class="badge">2.u = ERN 198</span>
+<span class="badge">Dreieck = DA</span>
+<span class="badge">kein HALT</span>
+<span class="badge">kein Loop</span>
+<span class="badge">1 Klick = 1 Export</span>
+<span class="badge">HOME 40 · MITTE 41</span>
+<span class="badge">729 Kette</span>
+<span class="badge">JSON · TXT · XML · CSV · DL</span>
+</p>
 
-<h1>4u – EXport</h1>
+<!-- NAV -->
+<div class="nav">
+  <button onclick="gotoPos(0)">1-1-1</button>
+  <button onclick="gotoPos(40)">HOME 40</button>
+  <button onclick="gotoPos(41)">MITTE 41</button>
+  <button onclick="gotoPos(364)">MITTE 364</button>
+  <button onclick="gotoPos(728)">ENDE 728</button>
+  <span class="badge" id="posBadge">POS: 0 = 1-1-1</span>
+  <span class="badge" id="expBadge">EXPORTE: 0</span>
+</div>
 
-<button onclick="run()">EXPORT</button>
+<!-- FLUSS -->
+<div class="box exp">
+  <h2>FLUSS · Export fließt raus · kein HALT</h2>
+  <div class="flowbar"><i id="flussBar"></i></div>
+  <p>Fluss: <span id="flussText" class="da">FLIESSEND</span> · Puls: <span id="flussPuls">0</span> · Drift: <span id="flussDrift">0</span> · Exporte: <span id="flussExport">0</span></p>
+  <button onclick="flussTritt()">▲ FLUSS TRETEN</button>
+  <button onclick="flussReset()">FLUSS NEU</button>
+</div>
 
-<pre id="out">Bereit...</pre>
+<!-- 0 · PRÜFUNG -->
+<div class="box"><h2>0 · PRÜFUNG — da oder nicht da</h2>
+  <label><input type="checkbox" id="da_a" checked> a / X da</label>
+  <label><input type="checkbox" id="da_b" checked> b / Y da</label>
+  <label><input type="checkbox" id="da_c" checked> c / Z da</label><br>
+  <button onclick="dreieckRufen()">DREIECK RUFEN</button>
+  <p>4.u: <span id="mode4u">FLOW</span> · Dreieck: <span id="dreieckState">DA</span></p>
+  <pre id="outDreieck">Bereit...</pre>
+</div>
+
+<!-- 1 · QUELLE -->
+<div class="box imp"><h2>1 · QUELLE — was rausgegeben wird</h2>
+  <p class="lbl">EXport gibt raus, was da ist. Nichts erfunden. Leer bleibt VOID.</p>
+  <div class="nav">
+    <button onclick="quelleImport()">AUS IMport ZIEHEN</button>
+    <button onclick="quelleBeispiel()">BEISPIEL LADEN</button>
+    <button onclick="quelleLeeren()">QUELLE LEEREN</button>
+  </div>
+  <table>
+    <tr><th>Feld</th><th>Wert</th></tr>
+    <tr><td>Quelle</td><td id="qQuelle">—</td></tr>
+    <tr><td>Typ</td><td id="qTyp">—</td></tr>
+    <tr><td>Position</td><td id="qPos">—</td></tr>
+    <tr><td>Umfang</td><td id="qUmfang">—</td></tr>
+  </table>
+  <textarea id="qText" placeholder="Quelle hier sichtbar — Text, Zahl, JSON, Position"></textarea>
+</div>
+
+<!-- 2 · FORMAT -->
+<div class="box exp"><h2>2 · FORMAT — wohin raus</h2>
+  <div class="nav">
+    <button onclick="exp('json')">JSON</button>
+    <button onclick="exp('txt')">TXT</button>
+    <button onclick="exp('xml')">XML</button>
+    <button onclick="exp('csv')">CSV</button>
+    <button onclick="exp('md')">MD</button>
+    <button onclick="exp('html')">HTML</button>
+  </div>
+  <p>Format: <span id="fmt" class="cyan">—</span> · Status: <span id="expStatus">—</span></p>
+  <pre id="out">Bereit... 4.u gibt raus, was da ist.</pre>
+  <div class="nav">
+    <button class="dl" onclick="download()">▼ DOWNLOAD</button>
+    <button onclick="kopieren()">⧉ KOPIEREN</button>
+    <button onclick="zeugeHinzu('Export kopiert')">NUR ZEUGE</button>
+  </div>
+</div>
+
+<!-- 3 · 4.all -->
+<div class="box"><h2>3 · 4.all = 4.u + 2.u + Dreieck</h2>
+  <table>
+    <tr><th>Teil</th><th>Bedeutung</th><th>Wert</th><th>Status</th></tr>
+    <tr><td>4.u</td><td>Export-Layer</td><td id="t4u">—</td><td id="s4u">wartet</td></tr>
+    <tr><td>2.u</td><td>ERN</td><td id="t2u">198</td><td id="s2u">33+66+99</td></tr>
+    <tr><td>Dreieck</td><td>a·b·c</td><td id="tDreieck">DA</td><td id="sDreieck">3·9·81</td></tr>
+    <tr><td colspan="2"><b>4.all</b></td><td id="tAll">—</td><td id="sAll">Summe</td></tr>
+  </table>
+  <button onclick="allRechnen()">4.all RECHNEN</button>
+  <pre id="outAll">4.all = 4.u + 2.u + Dreieck. Noch nicht gerechnet.</pre>
+</div>
+
+<!-- 4 · ZEUGE -->
+<div class="box"><h2>4 · ZEUGE — angehängt, nichts gelöscht</h2>
+  <pre id="zeuge">ZEUGE:
+- EXport gibt raus, was da ist
+- kein HALT, kein Loop, kein Polling
+- 1 Klick = 1 Export
+- HOME 40 bleibt Referenz · MITTE 41 bleibt fest
+- 729 Kette behalten</pre>
+  <div class="nav">
+    <button onclick="zeugeExport()">EXPORT (JSON)</button>
+    <button onclick="zeugeKette()">KETTE PRÜFEN</button>
+  </div>
+  <pre id="zeugeJson"></pre>
+</div>
 
 <script>
-function run(){
-  const data = {
-    layer: "4u",
-    type: "export",
-    status: "ok"
-  };
-  out.textContent = JSON.stringify(data, null, 2);
-}
-</script>
+"use strict";
+// 4u · EXport · 4.all = 4.u + 2.u + Dreieck · OHNE HALT · FLIESSEND
+// 1 Datei · offline · kein Build · kein Server · nichts gelöscht
+// EXport gibt raus, was da ist. Erfindet nichts. HOME 40 · MITTE 41.
 
+var $ = function (i) { return document.getElementById(i); };
+
+// ---- RAUM ----
+var HOME = 40, CENTER = 41, KUBUS = 364, ENDE = 728;
+function raum(k, i, j) { return (k - 1) * 81 + (i - 1) * 9 + (j - 1); }
+function raumText(p) { var k = Math.floor(p / 81) + 1, rest = p % 81; return k + "-" + (Math.floor(rest / 9) + 1) + "-" + ((rest % 9) + 1); }
+function posName(p) {
+  if (p === HOME) { return "HOME 40 = 5-5-1"; }
+  if (p === CENTER) { return "MITTE 41 = 5-5-2"; }
+  if (p === KUBUS) { return "KUBUS 364 = 5-5-5"; }
+  if (p === ENDE) { return "ENDE 728 = 9-9-9"; }
+  return raumText(p);
+}
+function home(n) { return Math.min(n, HOME); }
+
+// ---- Zustand ----
+var UNI = { a: { da: true }, b: { da: true }, c: { da: true } };
+var position = 0, quelle = null, quelleTyp = "leer", fmtAktuell = null, exportZaehler = 0;
+var FLUSS = { puls: 0, drift: 0, wert: 0, exporte: 0 };
+
+// ---- FLUSS ----
+function flussRender() {
+  var w = Math.min(100, FLUSS.wert);
+  $("flussBar").style.width = w + "%";
+  $("flussText").textContent = w >= 100 ? "FLIESSEND VOLL" : "FLIESSEND";
+  $("flussText").className = "da";
+  $("flussPuls").textContent = FLUSS.puls;
+  $("flussDrift").textContent = FLUSS.drift;
+  $("flussExport").textContent = FLUSS.exporte;
+  $("expBadge").textContent = "EXPORTE: " + FLUSS.exporte;
+}
+function flussTritt() { FLUSS.puls += 1; FLUSS.drift = (FLUSS.drift + 1) % 4; FLUSS.wert += 10; flussRender(); zeugeHinzu("FLUSS TRETEN Puls=" + FLUSS.puls); }
+function flussReset() { FLUSS = { puls: 0, drift: 0, wert: 0, exporte: 0 }; flussRender(); zeugeHinzu("FLUSS NEU"); }
+
+// ---- ZEUGE ----
+var chain = [], NULL_HASH = "0000000000000000";
+function fnv(s, x) { x >>>= 0; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x.toString(16).padStart(8, "0"); }
+function H(s) { return fnv(s, 2166136261) + fnv(s, 0x9747b28c); }
+function chainOk() { var p = NULL_HASH; return chain.every(function (e, i) { var ok = e.i === i && e.vorher === p && e.hash === H(e.vorher + "|" + e.i + "|" + e.text); p = e.hash; return ok; }); }
+function zeugeHinzu(z) { var i = chain.length, v = i ? chain[i - 1].hash : NULL_HASH, t = new Date().toISOString() + " · " + z; chain.push({ i: i, vorher: v, hash: H(v + "|" + i + "|" + t), text: t }); $("zeuge").textContent += "\n- " + t + "  [" + chain[i].hash.slice(0, 8) + "]"; }
+
+// ---- safeLoad / safeSave ----
+function safeLoad(key, fb) { try { var r = (typeof localStorage !== "undefined") ? localStorage.getItem(key) : null; return (r === null || r === undefined) ? fb : JSON.parse(r); } catch (e) { return fb; } }
+function safeSave(key, v) { try { if (typeof localStorage !== "undefined") { localStorage.setItem(key, JSON.stringify(v)); return true; } return false; } catch (e) { return false; } }
+
+// ---- Dreieck ----
+function syncDa() { UNI.a.da = $("da_a").checked; UNI.b.da = $("da_b").checked; UNI.c.da = $("da_c").checked; }
+function dreieckDa() { return UNI.a.da && UNI.b.da && UNI.c.da; }
+function dreieckRufen() {
+  syncDa(); var st = $("dreieckState");
+  if (!dreieckDa()) { st.textContent = "NICHT DA"; st.className = "drift"; $("outDreieck").textContent = "Ein Punkt fehlt.\nKein Export ohne Dreieck."; return; }
+  st.textContent = "DA"; st.className = "da";
+  $("outDreieck").textContent = "DREIECK = DA\na / X = 3 · b / Y = 9 · c / Z = 81\nDreieck ruft X -> Y -> Z. Kein Z vor X.";
+  zeugeHinzu("Dreieck gerufen: DA");
+}
+
+// ---- QUELLE ----
+function quelleSetzen(text, typ, pos) {
+  quelle = text; quelleTyp = typ;
+  $("qText").value = text;
+  $("qQuelle").textContent = text ? "gesetzt" : "—";
+  $("qTyp").textContent = typ;
+  $("qPos").textContent = (pos !== undefined && pos !== null) ? (pos + " = " + posName(pos)) : "—";
+  $("qUmfang").textContent = text ? text.length + " Zeichen" : "—";
+}
+function quelleImport() {
+  var nav = safeLoad("4U_IMPORT_NAV", null);
+  if (nav && typeof nav.position === "number") { position = nav.position; gotoPos(position); }
+  var t = $("qText").value || "";
+  if (!t && nav) { t = JSON.stringify(nav); }
+  if (!t) { $("out").textContent = "VOID — keine Quelle. IMport hat nichts hinterlassen."; return; }
+  var typ = t.trim().match(/^(\d+)-(\d+)-(\d+)$/) ? "position" : (isFinite(Number(t.trim())) ? "zahl" : (t.trim()[0] === "{" ? "json" : "text"));
+  quelleSetzen(t, typ, position);
+  $("out").textContent = "Quelle aus IMport gezogen.\nTyp = " + typ + "\nPosition = " + position + " = " + posName(position);
+  zeugeHinzu("Quelle aus IMport");
+}
+function quelleBeispiel() {
+  quelleSetzen('{"position":40,"sim":{"puls":3,"drift":1,"score":3,"slide":3}}', "json", 40);
+  gotoPos(40);
+  $("out").textContent = "Beispiel geladen. FORMAT wählen.";
+}
+function quelleLeeren() { quelleSetzen("", "leer", null); $("out").textContent = "Quelle leer. VOID."; }
+
+// ---- EXPORT-KERN ----
+function exp(format) {
+  if (!dreieckDa()) { syncDa(); if (!dreieckDa()) { $("out").textContent = "Kein Export ohne Dreieck."; return; } }
+  var t = $("qText").value;
+  if (!t) { $("out").textContent = "VOID — nichts zu exportieren. EXport erfindet nichts."; $("expStatus").textContent = "VOID"; $("expStatus").className = "void"; return; }
+  fmtAktuell = format; $("fmt").textContent = format.toUpperCase();
+
+  var daten = {
+    layer: "4.u", type: "export", format: format,
+    position: position, raum: posName(position),
+    dreieck: dreieckDa() ? "DA" : "NICHT DA",
+    quelle: t, status: "ok", t: new Date().toISOString()
+  };
+
+  var aus = "";
+  if (format === "json") { aus = JSON.stringify(daten, null, 2); }
+  else if (format === "txt") { aus = "4.u EXPORT\nPosition: " + position + " = " + posName(position) + "\nTyp: 4.u\nStatus: ok\n\nQUELLE:\n" + t; }
+  else if (format === "xml") { aus = '<export layer="4.u" type="export" position="' + position + '" raum="' + posName(position) + '">\n  <dreieck>' + (dreieckDa() ? "DA" : "NICHT DA") + '</dreieck>\n  <quelle><![CDATA[' + t + ']]></quelle>\n</export>'; }
+  else if (format === "csv") { aus = "feld,wert\nlayer,4.u\ntype,export\nposition," + position + "\nraum," + posName(position) + "\ndreieck," + (dreieckDa() ? "DA" : "NICHT DA") + "\nstatus,ok"; }
+  else if (format === "md") { aus = "# 4.u EXPORT\n\n- **Position:** " + position + " = " + posName(position) + "\n- **Layer:** 4.u\n- **Dreieck:** " + (dreieckDa() ? "DA" : "NICHT DA") + "\n- **Status:** ok\n\n## Quelle\n\n```\n" + t + "\n```"; }
+  else if (format === "html") { aus = '<!DOCTYPE html>\n<html lang="de"><head><meta charset="UTF-8"><title>4.u EXPORT</title></head>\n<body style="background:#000;color:#0f0;font-family:monospace;padding:20px">\n<h1>4.u EXPORT</h1>\n<pre>Position: ' + position + ' = ' + posName(position) + '\nDreieck: ' + (dreieckDa() ? "DA" : "NICHT DA") + '\n\n' + t.replace(/</g, "&lt;") + '</pre>\n</body></html>'; }
+
+  $("out").textContent = aus;
+  $("expStatus").textContent = "OK"; $("expStatus").className = "da";
+  exportZaehler++; FLUSS.exporte++; flussRender();
+  zeugeHinzu("EXPORT " + format.toUpperCase() + " · " + aus.length + " Zeichen");
+}
+
+// ---- DOWNLOAD / KOPIEREN ----
+function download() {
+  if (!fmtAktuell) { $("out").textContent = "Erst FORMAT wählen."; return; }
+  var t = $("qText").value;
+  if (!t) { $("out").textContent = "VOID — nichts zum Download."; return; }
+  var aus = $("out").textContent;
+  var ext = { json: "json", txt: "txt", xml: "xml", csv: "csv", md: "md", html: "html" }[fmtAktuell];
+  try {
+    var blob = new Blob([aus], { type: "text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "4u-export-" + position + "." + ext;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    $("out").textContent = aus + "\n\n▼ Download: 4u-export-" + position + "." + ext;
+    zeugeHinzu("Download " + a.download);
+  } catch (e) { $("out").textContent = "Download-Fehler: " + e.message; }
+}
+function kopieren() {
+  var aus = $("out").textContent;
+  if (!aus || aus.indexOf("Bereit") === 0) { $("out").textContent = "Nichts zu kopieren."; return; }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(aus); $("out").textContent = aus + "\n\n⧉ Kopiert."; }
+    else { $("qText").value = aus; $("out").textContent = aus + "\n\n⧉ In Quelle kopiert (Clipboard fehlt)."; }
+    zeugeHinzu("Kopiert");
+  } catch (e) { $("out").textContent = "Kopier-Fehler."; }
+}
+
+// ---- 4.all ----
+function allRechnen() {
+  var u4 = FLUSS.exporte, u2 = 198, dreieck = dreieckDa() ? (3 * 9 * 81) : 0;
+  var all = u4 + u2 + dreieck;
+  $("t4u").textContent = u4; $("s4u").textContent = u4 > 0 ? "aktiv" : "wartet";
+  $("t2u").textContent = u2; $("s2u").textContent = "33+66+99";
+  $("tDreieck").textContent = dreieckDa() ? "DA" : "NICHT DA"; $("sDreieck").textContent = "3·9·81 = " + dreieck;
+  $("tAll").textContent = all; $("sAll").textContent = "4.u(" + u4 + ") + 2.u(" + u2 + ") + Dreieck(" + dreieck + ")";
+  $("outAll").textContent = "4.all = 4.u + 2.u + Dreieck\n= " + u4 + " + " + u2 + " + " + dreieck + "\n= " + all;
+  zeugeHinzu("4.all = " + all);
+}
+
+// ---- ZEUGE EXPORT ----
+function zeugeExport() {
+  $("zeugeJson").textContent = JSON.stringify({
+    entity: "AVATAR", datei: "EXport.html", layer: "4.u", modus: "ohne HALT · fließend",
+    dreieck: dreieckDa() ? "DA" : "NICHT DA", position: position, raum: posName(position),
+    exporte: FLUSS.exporte, fluss: FLUSS, letztesFormat: fmtAktuell,
+    kette: chainOk() ? "unversehrt" : "BESCHÄDIGT", eintraege: chain.length, zeuge: $("zeuge").textContent
+  }, null, 2);
+  zeugeHinzu("EXPORT ZEUGE");
+}
+function zeugeKette() { $("zeugeJson").textContent = "KETTE " + (chainOk() ? "unversehrt" : "BESCHÄDIGT") + "\nEinträge: " + chain.length; zeugeHinzu("KETTE geprüft"); }
+
+// ---- NAV ----
+function gotoPos(p) {
+  if (p < 0 || p > 728) { $("posBadge").textContent = "POS: ungültig"; return; }
+  position = p; $("posBadge").textContent = "POS: " + p + " = " + posName(p);
+  safeSave("4U_EXPORT_NAV", { position: position, t: Date.now() });
+  zeugeHinzu("gotoPos " + position + " = " + posName(position));
+}
+
+// ---- START ----
+flussRender(); gotoPos(0);
+zeugeHinzu("START · EXport.html · 4.u · ohne HALT");
+</script>
 </body>
 </html>
