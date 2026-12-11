@@ -1,8 +1,278 @@
-<!-- RAW‑ID — FREE CORE v1.0 -->
-<raw-id state="free" layer="0" drift="0" ghost="0">
-    <identity>RAW‑FREE‑CORE</identity>
-    <bind>none</bind>
-    <pipeline>none</pipeline>
-    <superlage>VOID</superlage>
-    <sync>neutral</sync>
-</raw-id>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID · RAW-FREE-CORE · AUTH + KEY sichtbar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#0f0;font:14px ui-monospace,Consolas,monospace;padding:16px}
+h1{font-size:18px;border-bottom:1px solid #0f0;padding-bottom:8px;margin:0 0 8px}
+h2{color:#ffcc44;font-size:13px;margin:0 0 8px}
+h3{color:#38d9e8;font-size:12px;margin:10px 0 4px}
+.box{border:1px solid #0f0;padding:12px;margin:10px 0;border-radius:4px}
+.box.auth{border-color:#35e6a0}
+.box.key{border-color:#ffcc44}
+.box.raw{border-color:#6cf}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+button{background:#111;color:#0f0;border:1px solid #0f0;padding:9px 14px;cursor:pointer;margin:3px 3px 3px 0;font-family:inherit}
+button:hover{background:#0f0;color:#000}
+pre{white-space:pre-wrap;background:#050505;border:1px solid #1a3a1a;padding:10px;margin:6px 0;max-height:280px;overflow:auto}
+.da{color:#00ff66}.gold{color:#ffcc44}.cyan{color:#38d9e8}.respo{color:#6cf}.drift{color:#ff5d73}.void{color:#ff3b30}
+.badge{display:inline-block;border:1px solid #0f0;padding:2px 8px;border-radius:99px;font-size:11px;margin:2px}
+.badge.auth{border-color:#35e6a0;color:#35e6a0}
+.badge.key{border-color:#ffcc44;color:#ffcc44}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #1a3a1a;padding:6px;font-size:12px;text-align:left}
+th{color:#ffcc44}
+input[type=text],textarea{background:#000;color:#0f0;border:1px solid #0f0;padding:6px;font-family:inherit;width:100%}
+textarea{height:70px;resize:vertical}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
+.nav button{background:#0a1a22;color:#38d9e8;border-color:#38d9e8}
+.nav button:hover{background:#38d9e8;color:#000}
+.ausweis{border:2px solid #35e6a0;border-radius:8px;padding:14px;background:linear-gradient(180deg,#04120a,#000)}
+.ausweis .titel{font-size:16px;color:#35e6a0;letter-spacing:2px;margin-bottom:8px}
+.karte{border:1px solid #1a3a1a;border-radius:6px;padding:10px;background:#050505;min-width:200px;flex:1}
+.karte .lbl{color:#a2abc0;font-size:11px}
+.karte .val{color:#00ff66;font-size:15px;word-break:break-all}
+.karte.key .val{color:#ffcc44}
+.fp{font-size:13px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<h1>ID · RAW-FREE-CORE v1.1 · AUTH + KEY SICHTBAR</h1>
+<p>
+<span class="badge auth">AUTH: SICHTBAR</span>
+<span class="badge key">KEY: FINGERPRINT</span>
+<span class="badge">RAW-ID</span>
+<span class="badge">FREE CORE</span>
+<span class="badge">layer 0</span>
+<span class="badge">drift 0</span>
+<span class="badge">ghost 0</span>
+<span class="badge">HOME 40 · MITTE 41</span>
+<span class="badge">kein Loop</span>
+</p>
+
+<!-- AUSWEIS -->
+<div class="ausweis">
+  <div class="titel">⬢ AUSWEIS · ID</div>
+  <div class="row">
+    <div class="karte"><div class="lbl">IDENTITY</div><div class="val" id="cardIdentity">RAW-FREE-CORE</div></div>
+    <div class="karte"><div class="lbl">STATE</div><div class="val" id="cardState">free</div></div>
+    <div class="karte key"><div class="lbl">AUTH</div><div class="val" id="cardAuth">—</div></div>
+    <div class="karte key"><div class="lbl">KEY-FINGERPRINT</div><div class="val fp" id="cardKey">—</div></div>
+  </div>
+  <p style="margin:10px 0 0" class="lbl">readme sagt, was es ist. id sagt, wer es ist. AUTH zeigt Rolle. KEY zeigt nur den Fingerabdruck — nie den Key selbst.</p>
+</div>
+
+<!-- AUTH -->
+<div class="box auth">
+  <h2>1 · AUTH — wer bist du · sichtbar</h2>
+  <table>
+    <tr><th>Feld</th><th>Wert</th><th>Bedeutung</th></tr>
+    <tr><td>Rolle</td><td id="authRolle">—</td><td>wer handelt</td></tr>
+    <tr><td>Layer</td><td id="authLayer">0</td><td>RAW-FREE-CORE</td></tr>
+    <tr><td>Scope</td><td id="authScope">—</td><td>was darf</td></tr>
+    <tr><td>Status</td><td id="authStatus">—</td><td>freigegeben / gesperrt</td></tr>
+    <tr><td>AUTH-Hash</td><td id="authHash" class="fp">—</td><td>Prüfsumme des Ausweises</td></tr>
+  </table>
+  <div class="nav">
+    <button onclick="authSetzen('AVATAR','read write nav','frei')">AUTH = AVATAR</button>
+    <button onclick="authSetzen('GAST','read','frei')">AUTH = GAST</button>
+    <button onclick="authSetzen('ROOT','read write nav halt','gesperrt')">AUTH = ROOT (gesperrt)</button>
+    <button onclick="authPruefen()">AUTH PRÜFEN</button>
+  </div>
+  <pre id="outAuth">AUTH: noch nicht gesetzt. 4.u nimmt auf, erfindet nichts.</pre>
+</div>
+
+<!-- KEY -->
+<div class="box key">
+  <h2>2 · KEY — sichtbar als FINGERPRINT · nie im Klartext</h2>
+  <p class="lbl">Der Key selbst bleibt geheim. Sichtbar ist nur der Fingerabdruck (Hash) — damit du prüfen kannst, ob er stimmt.</p>
+  <div class="nav">
+    <button onclick="keySetzen()">KEY EINGEBEN (nur lokal)</button>
+    <button onclick="keyFingerprint()">FINGERPRINT ZEIGEN</button>
+    <button onclick="keyPruefen()">KEY PRÜFEN</button>
+    <button onclick="keyLoeschen()">KEY LÖSCHEN</button>
+  </div>
+  <input type="password" id="keyInp" placeholder="KEY hier eingeben — bleibt im RAM, wird nicht gespeichert">
+  <table>
+    <tr><th>Feld</th><th>Wert</th></tr>
+    <tr><td>KEY-Fingerprint</td><td id="keyFp" class="fp gold">—</td></tr>
+    <tr><td>KEY-Länge</td><td id="keyLen">—</td></tr>
+    <tr><td>KEY-Status</td><td id="keyStatus">—</td></tr>
+    <tr><td>KEY-Quelle</td><td id="keyQuelle">RAM (nicht gespeichert)</td></tr>
+  </table>
+  <pre id="outKey">KEY: noch nicht gesetzt. Fingerprint erscheint nach Eingabe.</pre>
+</div>
+
+<!-- RAW-ID -->
+<div class="box raw">
+  <h2>3 · RAW-ID — der Ausweis als XML</h2>
+  <p class="lbl">Der Ausweis ist auch maschinenlesbar. AUTH und KEY-Fingerprint stehen drin.</p>
+  <pre id="rawXml">&lt;!-- RAW-ID — FREE CORE v1.1 --&gt;
+&lt;raw-id state="free" layer="0" drift="0" ghost="0"&gt;
+    &lt;identity&gt;RAW-FREE-CORE&lt;/identity&gt;
+    &lt;auth&gt;—&lt;/auth&gt;
+    &lt;key-fingerprint&gt;—&lt;/key-fingerprint&gt;
+    &lt;bind&gt;none&lt;/bind&gt;
+    &lt;pipeline&gt;none&lt;/pipeline&gt;
+    &lt;superlage&gt;VOID&lt;/superlage&gt;
+    &lt;sync&gt;neutral&lt;/sync&gt;
+&lt;/raw-id&gt;</pre>
+  <div class="nav">
+    <button onclick="rawAktualisieren()">RAW-ID AKTUALISIEREN</button>
+    <button onclick="rawExport()">RAW-ID EXPORT</button>
+  </div>
+</div>
+
+<!-- ZEUGE -->
+<div class="box">
+  <h2>4 · ZEUGE — angehängt, nichts gelöscht</h2>
+  <pre id="zeuge">ZEUGE:
+- ID zeigt AUTH sichtbar
+- KEY nur als Fingerprint, nie Klartext
+- RAW-FREE-CORE bleibt
+- kein Loop, kein Polling
+- HOME 40 bleibt Referenz · MITTE 41 bleibt fest</pre>
+  <div class="nav">
+    <button onclick="zeugeExport()">EXPORT (JSON)</button>
+    <button onclick="zeugeKette()">KETTE PRÜFEN</button>
+  </div>
+  <pre id="zeugeJson"></pre>
+</div>
+
+<script>
+"use strict";
+// ID · RAW-FREE-CORE v1.1 · AUTH + KEY sichtbar
+// AUTH = sichtbarer Ausweis · KEY = nur Fingerprint, nie Klartext
+// 1 Datei · offline · kein Build · kein Server · nichts gelöscht
+
+var $ = function (i) { return document.getElementById(i); };
+
+// ---- Zustand ----
+var ID = {
+  identity: "RAW-FREE-CORE",
+  state: "free",
+  layer: 0,
+  drift: 0,
+  ghost: 0,
+  auth: { rolle: null, scope: null, status: null },
+  key: { fp: null, len: 0, gesetzt: false }
+};
+
+// ---- Hash (FNV-1a, doppelt) ----
+function fnv(s, x) { x >>>= 0; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x.toString(16).padStart(8, "0"); }
+function H(s) { return fnv(s, 2166136261) + fnv(s, 0x9747b28c); }
+
+// ---- AUTH ----
+function authSetzen(rolle, scope, status) {
+  ID.auth = { rolle: rolle, scope: scope, status: status };
+  var hash = H(rolle + "|" + scope + "|" + status + "|" + ID.identity);
+  $("authRolle").textContent = rolle;
+  $("authLayer").textContent = ID.layer;
+  $("authScope").textContent = scope;
+  $("authStatus").textContent = status;
+  $("authStatus").className = status === "frei" ? "da" : "drift";
+  $("authHash").textContent = hash;
+  $("cardAuth").textContent = rolle;
+  $("outAuth").textContent = "AUTH gesetzt\nRolle = " + rolle + "\nScope = " + scope + "\nStatus = " + status + "\nAUTH-Hash = " + hash + "\nSichtbar im Ausweis. Prüfbar.";
+  rawAktualisieren(); zeugeHinzu("AUTH = " + rolle);
+}
+function authPruefen() {
+  if (!ID.auth.rolle) { $("outAuth").textContent = "AUTH: nicht gesetzt."; return; }
+  var erwartet = H(ID.auth.rolle + "|" + ID.auth.scope + "|" + ID.auth.status + "|" + ID.identity);
+  var ist = $("authHash").textContent;
+  var ok = erwartet === ist;
+  $("outAuth").textContent = "AUTH PRÜFEN\nRolle = " + ID.auth.rolle + "\nerwartet = " + erwartet + "\nist = " + ist + "\n" + (ok ? "AUTH = UNVERSEHRT" : "AUTH = BESCHÄDIGT");
+  zeugeHinzu("AUTH geprüft " + (ok ? "OK" : "BESCHÄDIGT"));
+}
+
+// ---- KEY (nur Fingerprint, nie Klartext) ----
+function keySetzen() {
+  var k = $("keyInp").value;
+  if (!k) { $("outKey").textContent = "KEY: leer. Nichts gesetzt."; return; }
+  ID.key.fp = H("KEY|" + k);
+  ID.key.len = k.length;
+  ID.key.gesetzt = true;
+  $("keyFp").textContent = ID.key.fp;
+  $("keyLen").textContent = k.length + " Zeichen";
+  $("keyStatus").textContent = "gesetzt";
+  $("keyStatus").className = "da";
+  $("cardKey").textContent = ID.key.fp;
+  $("outKey").textContent = "KEY gesetzt (nur lokal)\nFingerprint = " + ID.key.fp + "\nLänge = " + k.length + "\nDer Key selbst wird NICHT gespeichert und NICHT angezeigt.";
+  $("keyInp").value = "";
+  rawAktualisieren(); zeugeHinzu("KEY gesetzt, Fingerprint " + ID.key.fp.slice(0, 8));
+}
+function keyFingerprint() {
+  if (!ID.key.gesetzt) { $("outKey").textContent = "KEY: noch nicht gesetzt. Fingerprint fehlt."; return; }
+  $("outKey").textContent = "KEY-Fingerprint\n" + ID.key.fp + "\nLänge = " + ID.key.len + "\nQuelle = RAM (nicht gespeichert)";
+}
+function keyPruefen() {
+  var k = $("keyInp").value;
+  if (!k) { $("outKey").textContent = "KEY PRÜFEN: nichts eingegeben."; return; }
+  var fp = H("KEY|" + k);
+  var ok = fp === ID.key.fp;
+  $("outKey").textContent = "KEY PRÜFEN\nFingerprint = " + fp + "\n" + (ok ? "KEY = STIMMT" : "KEY = STIMMT NICHT") + "\nDer Key selbst wird nie angezeigt.";
+  $("keyInp").value = "";
+  zeugeHinzu("KEY geprüft " + (ok ? "OK" : "FALSCH"));
+}
+function keyLoeschen() {
+  ID.key = { fp: null, len: 0, gesetzt: false };
+  $("keyFp").textContent = "—"; $("keyLen").textContent = "—";
+  $("keyStatus").textContent = "gelöscht"; $("keyStatus").className = "drift";
+  $("cardKey").textContent = "—";
+  $("outKey").textContent = "KEY gelöscht. Fingerprint leer. Nichts gespeichert.";
+  rawAktualisieren(); zeugeHinzu("KEY gelöscht");
+}
+
+// ---- RAW-ID XML ----
+function rawAktualisieren() {
+  var auth = ID.auth.rolle ? (ID.auth.rolle + " · " + ID.auth.scope + " · " + ID.auth.status) : "—";
+  var kfp = ID.key.fp ? ID.key.fp : "—";
+  $("rawXml").textContent =
+    '<!-- RAW-ID — FREE CORE v1.1 -->\n' +
+    '<raw-id state="' + ID.state + '" layer="' + ID.layer + '" drift="' + ID.drift + '" ghost="' + ID.ghost + '">\n' +
+    '    <identity>' + ID.identity + '</identity>\n' +
+    '    <auth>' + auth + '</auth>\n' +
+    '    <key-fingerprint>' + kfp + '</key-fingerprint>\n' +
+    '    <bind>none</bind>\n' +
+    '    <pipeline>none</pipeline>\n' +
+    '    <superlage>VOID</superlage>\n' +
+    '    <sync>neutral</sync>\n' +
+    '</raw-id>';
+}
+function rawExport() {
+  var blob = $("rawXml").textContent;
+  $("zeugeJson").textContent = blob;
+  zeugeHinzu("RAW-ID exportiert");
+}
+
+// ---- ZEUGE Hash-Kette ----
+var chain = [], NULL_HASH = "0000000000000000";
+function chainOk() { var p = NULL_HASH; return chain.every(function (e, i) { var ok = e.i === i && e.vorher === p && e.hash === H(e.vorher + "|" + e.i + "|" + e.text); p = e.hash; return ok; }); }
+function zeugeHinzu(z) {
+  var i = chain.length, v = i ? chain[i - 1].hash : NULL_HASH, t = new Date().toISOString() + " · " + z;
+  chain.push({ i: i, vorher: v, hash: H(v + "|" + i + "|" + t), text: t });
+  $("zeuge").textContent += "\n- " + t + "  [" + chain[i].hash.slice(0, 8) + "]";
+}
+function zeugeExport() {
+  $("zeugeJson").textContent = JSON.stringify({
+    entity: "AVATAR", datei: "ID.html", version: "RAW-FREE-CORE v1.1",
+    identity: ID.identity, state: ID.state, layer: ID.layer,
+    auth: ID.auth, key: { fp: ID.key.fp, len: ID.key.len, gesetzt: ID.key.gesetzt },
+    kette: chainOk() ? "unversehrt" : "BESCHÄDIGT", eintraege: chain.length
+  }, null, 2);
+  zeugeHinzu("EXPORT");
+}
+function zeugeKette() {
+  $("zeugeJson").textContent = "KETTE " + (chainOk() ? "unversehrt" : "BESCHÄDIGT") + "\nEinträge: " + chain.length;
+  zeugeHinzu("KETTE geprüft");
+}
+
+// ---- START ----
+rawAktualisieren();
+zeugeHinzu("START · ID.html · RAW-FREE-CORE v1.1 · AUTH + KEY sichtbar");
+</script>
+</body>
+</html>
