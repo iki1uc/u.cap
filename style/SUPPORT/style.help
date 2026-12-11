@@ -1,23 +1,59 @@
-RESPO = style.help
-HELP · style · D0
+╔══════════════════════════════════════════════════════════════╗
+║  RESPO = style.help                                          ║
+║  HELP · style · D0                                           ║
+╚══════════════════════════════════════════════════════════════╝
 
-style ist die Form-Ebene des 6E-Würfels.
-Sie filtert alle Eingangs-Moves.
+  style ist die Form-Ebene des 6E-Würfels.
+  Sie filtert alle Eingangs-Moves.
 
-style verarbeitet:
-- C6-MOVE
-- QI
-- IQQ
-- GES
-- DES
-- MAX-MOVE
+  ── VERARBEITET ───────────────────────────────────────────────
+    C6-MOVE   · Chance 1–6
+    QI        · Quantum-Impulse
+    IQQ       · Impulse-Quantum-Quadrat
+    GES       · Gate-Ebene-Sprung
+    DES       · Dimension-Ebene-Sprung
+    MAX-MOVE  · GES + DES + IQQ
 
-FEHLER:
-- Wenn Oberfläche bricht → D0 prüfen
-- Wenn Darstellung driftet → SYQ prüfen
-- Wenn Parität falsch angezeigt wird → D4/D5 prüfen
+  ── FEHLER ────────────────────────────────────────────────────
+    Oberfläche bricht        → D0 prüfen
+    Darstellung driftet      → SYQ prüfen
+    Parität falsch angezeigt → D4/D5 prüfen
 
-STATUS:
-style = STABIL
-READY = 100%
-MODE = REAL-LIVE
+  ── STATUS ────────────────────────────────────────────────────
+    style = STABIL
+    READY = 100%
+    MODE  = REAL-LIVE
+
+  ── PARITÄT ───────────────────────────────────────────────────
+    D4 ↔ D5   (Master / Slave)
+    TMP-LAEUFER = SYQ
+
+  ── FORM · GEOMETRIE · ZOLL ───────────────────────────────────
+    X = Ursache   · 3   · grün
+    Y = Wirkung   · 9   · gelb
+    Z = Continuum · 81  · rot
+    DREIECK = a + b + c = DA
+
+    1 Zoll = 1 Einheit   · 3 Zoll = Kante a
+    9 Zoll = Kante b     · 81 Zoll = Kante c
+    729 Zoll = TOR       · 1 Zoll = 2,54 cm
+
+  ── ZEICHEN ───────────────────────────────────────────────────
+    § = TMP-Führung (SYQ)
+    § vor / mitte / nach = Eingang / Führung / Ausgang
+
+  ── FAHRT ─────────────────────────────────────────────────────
+    START = §
+    FAHRT = § → X → Y → Z → §
+    ZIEL  = TOR (729)
+    REGEL = kein Loop · kein Polling · nur bei Klick
+    HALT  = ZIEL · MITTE 41 fest · HOME 40 Referenz
+
+  ── SORTIERUNG ────────────────────────────────────────────────
+    243 → 9   = index.html        — Eingang, LAUF läuft
+    486 → 99  = c.t.r.l.html      — CTRL, Pumpe hält
+    729 → 999 = c.t.r.l.ler.html  — Puppetmaster, MK.1 lernt
+
+╔══════════════════════════════════════════════════════════════╗
+║  style = STABIL · READY = 100% · MODE = REAL-LIVE            ║
+╚══════════════════════════════════════════════════════════════╝
