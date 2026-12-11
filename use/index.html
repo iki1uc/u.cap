@@ -2,26 +2,53 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>use() – iki1uc Operator</title>
+<title>index · use() · iki1uc Operator · umfassend</title>
 <style>
 body { background:#000; color:#0f0; font-family:monospace; padding:20px; }
-pre { background:#111; padding:10px; border:1px solid #333; }
-button { background:#111; border:1px solid #0f0; color:#0f0; padding:6px 12px; margin:6px; }
-#out { margin-top:20px; white-space:pre; }
+h1{font-size:18px;border-bottom:1px solid #0f0;padding-bottom:8px}
+h2 { color:#6cf; font-size:14px; }
+pre { background:#111; padding:10px; border:1px solid #333; white-space:pre-wrap; }
+button { background:#111; border:1px solid #0f0; color:#0f0; padding:6px 12px; margin:6px 6px 6px 0; cursor:pointer; }
+button:hover{background:#0f0;color:#000}
+input { width:80%; padding:6px; background:#111; color:#0f0; border:1px solid #333; }
+.badge{display:inline-block;border:1px solid #0f0;padding:2px 8px;border-radius:99px;font-size:11px;margin:2px}
+.kopie{border-color:#ffcc44;color:#ffcc44}
 </style>
 </head>
 <body>
 
+<h1>index · use() · iki1uc Operator · umfassend</h1>
+<p>
+<span class="badge">use ist neutral</span>
+<span class="badge">keine Last</span>
+<span class="badge">keine Pflicht</span>
+<span class="badge">kein Loop</span>
+<span class="badge">nur Klick</span>
+<span class="badge kopie">Original vorbehalten</span>
+</p>
+
 <h2>use(user(lage(respo(argumenteria,myWIKI),formeln),fähigkeiten))</h2>
 
-<button onclick="runUse()">use()</button>
+<div>
+  <input id="u" type="text" placeholder="Φ + AX + P4">
+  <button onclick="runUse()">use()</button>
+  <button onclick="scan()">SCAN</button>
+  <button onclick="koop()">KOOP (TRIO)</button>
+</div>
 
 <pre id="out">bereit.</pre>
 
 <script>
+"use strict";
+/* index.html · umfassend · use() + Panel + TRIO · iki1uc
+   Kein Loop. Kein Polling. Null Auto. Nur Klick. */
+
+// ============ use() ============
 function runUse() {
+  var f = document.getElementById('u').value || "—";
   document.getElementById('out').textContent =
     'use() aktiv.\n' +
+    'EINGABE: ' + f + '\n' +
     'LAGE: W S A D Q R Y C X geladen\n' +
     'RESPO: Struktur + Ordnung + Wirkung\n' +
     'Argumenteria: Klarheit + Integrität\n' +
@@ -31,7 +58,57 @@ function runUse() {
     'GHOST-SCAN: bereit\n' +
     'reFINAL: +1 System-Reingewinn';
 }
-</script>
 
+// ============ Panel-Funktionen (kompatibel) ============
+function orbit(f){
+    if (f.includes("Φ")) return "IKI";
+    if (f.includes("φ∞")) return "MA³";
+    if (f.includes("φ²")) return "UC";
+    if (f.includes("φ")) return "BIR";
+    return "none";
+}
+function operator(f){
+    if (f.includes("AX")) return "AX";
+    if (f.includes("XA")) return "XA";
+    return "none";
+}
+function run(f){
+    if (f.includes("P4")) return "Start";
+    if (f.includes("P0")) return "Wake";
+    if (f.includes("P1")) return "Melt";
+    if (f.includes("P2")) return "Merge";
+    if (f.includes("Pe")) return "End";
+    return "none";
+}
+
+function scan(){
+  var f = document.getElementById("u").value;
+  var X = f.length % 7, Y = f.length % 11, Z = f.length % 13;
+  document.getElementById("out").textContent =
+    "Interaktion – mathematisch\n\n" +
+    "X = " + X + "\n" +
+    "Y = " + Y + "\n" +
+    "Z = " + Z + "\n" +
+    "Orbit = " + orbit(f) + "\n" +
+    "Operator = " + operator(f) + "\n" +
+    "RUN = " + run(f) + "\n" +
+    "SCAN = " + f.length + " Zeichen\n";
+}
+
+// ============ TRIO-Koop ============
+function koop(){
+  var f = document.getElementById("u").value;
+  document.getElementById("out").textContent =
+    "KOOP · index ↔ TRIO ↔ Panel\n\n" +
+    "Eingabe = " + (f || "—") + "\n" +
+    "Orbit = " + orbit(f) + " · RUN = " + run(f) + "\n" +
+    "TRIO 1 = 243 → 9   (Eingang)\n" +
+    "TRIO 2 = 486 → 99  (Kontrolle)\n" +
+    "TRIO 3 = 729 → 999 (Lerner)\n" +
+    "HH.lauf = 1458\n" +
+    "Kanal = NCOS_729_KOOP\n" +
+    "Kein Loop. Nur Klick.";
+}
+</script>
 </body>
 </html>
