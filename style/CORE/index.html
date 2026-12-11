@@ -1,68 +1,413 @@
 <!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
-<title>style · D0 · iki1uc · RESPO</title>
-
+<html lang="de"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Eyememory · Chess Ghosts · 9×9</title>
 <style>
-body { background:#000; color:#0f0; font-family:Consolas, monospace; padding:25px; }
-h1 { color:#6cf; margin-bottom:20px; }
-h2 { color:#6cf; margin-top:30px; }
-pre { background:#111; border:1px solid #333; padding:12px; }
-a { color:#6cf; display:block; margin:6px 0; }
-</style>
-</head>
+:root{--bg:#000;--bg2:#06101c;--bg3:#0a1420;--line:rgba(120,200,180,.18);--line2:rgba(120,200,180,.1);--dim:#5a7288;--tx:#c8d8e8;--amber:#ff8a2a;--cyan:#5cf0ff;--green:#39ff88;--violet:#b388ff;--gold:#f0d080;--bad:#ff5a7a;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:12px/1.4 Consolas,ui-monospace,Menlo,monospace}
+button{font:inherit;color:var(--tx);background:var(--bg3);border:1px solid var(--line);border-radius:3px;padding:7px 10px;cursor:pointer;letter-spacing:1px;text-transform:uppercase;font-size:10px;min-height:34px}
+button:hover{border-color:var(--amber);color:var(--amber)}
+button.on{border-color:var(--green);color:var(--green);background:rgba(0,255,106,.1)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input[type=range]{accent-color:var(--amber);height:3px}
+.app{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:260px minmax(0,1fr) 320px;gap:1px;background:var(--line2);border:1px solid var(--line)}
+@media(max-width:1050px){.app{grid-template-columns:1fr}}
+header{grid-column:1/-1;background:linear-gradient(#06101c,#02060a);padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:11px;letter-spacing:2px}
+header h1{font-size:12px;color:var(--amber);text-shadow:0 0 12px var(--amber);font-family:Georgia,serif;font-weight:700}
+header .st{margin-left:auto;display:flex;flex-wrap:wrap;gap:12px;font-size:10px;color:var(--dim)}
+header b{color:var(--amber)}
+aside,.right{background:var(--bg2);padding:8px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.h{font:9px Georgia,serif;color:var(--dim);letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid var(--line2);padding:0 4px 4px}
+.ch{padding:6px 8px;border-left:2px solid transparent;border-radius:3px;cursor:pointer;margin-bottom:2px;font-size:10.5px;width:100%;text-align:left;background:none;border-top:0;border-right:0;border-bottom:0;text-transform:none;letter-spacing:.5px;display:block}
+.ch:hover,.ch.on{background:rgba(255,138,42,.1);border-left-color:var(--amber);color:var(--tx)}
+.ch .r{display:flex;justify-content:space-between}
+.ch .s{font-size:9px;color:var(--dim);margin-top:2px;display:flex;gap:8px}
+.repo{padding:7px 8px;margin-bottom:4px;border:1px solid var(--line);border-radius:4px;background:var(--bg3);cursor:pointer;text-align:left;width:100%;text-transform:none;letter-spacing:0;display:block}
+.repo.on{border-color:var(--amber);background:rgba(255,138,42,.12)}
+.repo .d{font-size:9px;color:var(--dim);margin-top:3px}
+.bar{height:3px;background:#0a1420;border-radius:3px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a2a,#39ff88)}
+.mid{background:#02060a;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+canvas{display:block;border-radius:6px;box-shadow:0 0 60px rgba(0,255,106,.15),0 0 120px rgba(255,138,42,.08);max-width:100%;touch-action:manipulation}
+.ttl{text-align:center}
+.ttl .n{font:22px Georgia,serif;color:var(--gold);letter-spacing:4px;text-shadow:0 0 20px rgba(240,208,128,.7)}
+.ttl .m{font-size:10px;color:var(--dim);letter-spacing:3px;margin-top:2px}
+.mv{text-align:center;min-height:42px}
+.mv .a{font:18px Georgia,serif;color:#00ff6a;text-shadow:0 0 14px #00ff6a}
+.mv .b{font-size:10px;letter-spacing:3px;color:var(--amber);margin-top:2px}
+.meter{display:flex;align-items:center;gap:8px;width:100%;max-width:640px;font-size:10px}
+.meter .t{flex:1;height:5px;background:#0a1420;border-radius:3px;overflow:hidden}
+.meter .t i{display:block;height:100%}
+.card{background:var(--bg3);border:1px solid var(--line);border-radius:5px;padding:8px}
+.card h3{font:10px Georgia,serif;color:var(--green);letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid var(--line2);padding-bottom:4px;margin-bottom:8px;display:flex;justify-content:space-between;gap:6px}
+.card h3 span{font:9px Consolas,monospace;color:var(--amber);background:rgba(255,138,42,.1);padding:0 4px;border-radius:3px}
+.lv{padding:7px;border:1px solid var(--line2);border-radius:4px;margin-bottom:6px;font-size:9px}
+.lv.on{background:rgba(255,255,255,.04)}
+.lv .d{color:var(--dim);margin-top:3px}
+.row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:10px}
+.row label{width:52px;color:var(--dim);font-size:9px}
+.row input{flex:1;min-width:0}
+.kv{display:flex;justify-content:space-between;font-size:10px;margin:4px 0}
+.kv span:first-child{color:var(--dim)}
+.big{background:rgba(0,0,0,.4);border-radius:4px;padding:8px;text-align:center;margin-top:6px}
+.big .v{font:24px Georgia,serif;color:var(--gold);text-shadow:0 0 12px rgba(240,208,128,.6)}
+.fs{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:9px}
+.fs .l{width:92px;color:var(--dim)}
+.fs .t{flex:1;height:5px;background:#0a1420;border-radius:3px;overflow:hidden}
+.fs .t i{display:block;height:100%}
+#log{max-height:170px;overflow-y:auto;font-size:9.5px;line-height:1.55;color:var(--dim)}
+#log div{padding:1px 0;border-bottom:1px solid rgba(255,255,255,.03)}
+.ok{color:var(--green)}.warn{color:var(--amber)}.err{color:var(--bad)}.info{color:var(--cyan)}
+.note{font-size:10px;line-height:1.6;color:var(--dim);font-style:italic}
+footer{grid-column:1/-1;background:var(--bg2);padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+footer .sep{width:1px;height:20px;background:var(--line)}
+footer .lab{font-size:9px;color:var(--dim);letter-spacing:1.5px}
+.end{grid-column:1/-1;background:#000;padding:6px;text-align:center;font-size:9px;letter-spacing:2px;color:var(--dim)}
+.end a{color:var(--gold)}
+</style></head><body>
+<div class="app">
+<header><h1 id="hTitle">◈ CHESS GHOSTS · 9×9 · 3× ROOT · WERTUNG → BEWERTUNG</h1>
+ <div class="st"><span>MODUS <b id="hMode"></b></span><span id="hPart"></span><span id="hZug"></span><span>ROOT <b id="hRoot"></b></span><span id="hRam"></span><span id="hGpu"></span></div></header>
 
-<body>
+<aside>
+ <div class="h">◈ Kapitel · Chess Ghosts</div><div id="chapters"></div>
+ <div class="h" style="margin-top:6px">◈ ROOT / ROOOT / ROOOOT · iki1uc</div><div id="repos"></div>
+</aside>
 
-<h1>style · D0 · Form-Ebene</h1>
+<main class="mid">
+ <canvas id="cv" width="640" height="640" aria-label="Schachbrett 9 mal 9"></canvas>
+ <div class="ttl" id="ttl"></div>
+ <div class="mv" id="mv" role="status" aria-live="polite"></div>
+ <div class="meter"><span>RAM</span><div class="t"><i id="ramBar" style="background:linear-gradient(90deg,#ff8a2a,#39ff88)"></i></div><span id="ramTx"></span><span>GPU</span><div class="t"><i id="gpuBar" style="background:linear-gradient(90deg,#5cf0ff,#b388ff)"></i></div><span id="gpuTx"></span></div>
+</main>
 
-<pre>
-RESPO = style.index
-NAME = style
-ROOT = iki1uc
-SYSTEM = 6E
-DIM = D0
-MODE = REAL-LIVE
-READY = 100%
-STABILITAET = 12e
-</pre>
+<section class="right">
+ <div class="card"><h3>◈ 3× ROOT Filter <span id="depTag"></span></h3>
+  <div id="lvls"></div>
+  <div class="row"><label>TIEFE</label><input id="rDepth" type="range" min="1" max="3"><b id="vDepth"></b></div>
+  <div class="row"><label>RAM MB</label><input id="rRam" type="range" min="256" max="4096" step="128"><b id="vRam"></b></div>
+  <div class="row"><label>GPU %</label><input id="rGpu" type="range" min="10" max="100"><b id="vGpu"></b></div>
+ </div>
+ <div class="card"><h3>◈ Wertung → Bewertung <span id="viewTag"></span></h3><div id="bew"></div></div>
+ <div class="card"><h3>◈ Figur-Statistik <span id="zTag"></span></h3><div id="stats"></div>
+  <div class="note" style="margin-top:6px">N = W A D S Q E Y C · der Bauer will alle Figuren sein · Achse gefiltert durch 3× ROOT</div></div>
+ <div class="card"><h3>◈ Log <span style="color:var(--cyan)">live</span></h3><div id="log"></div></div>
+ <div class="card"><h3>◈ Was wirklich passiert</h3><div class="note" id="real"></div></div>
+</section>
 
-<h2>Module</h2>
-<a href="./ID.html">ID.html · Identität</a>
-<a href="./README.md">README.md · Befunde</a>
-<a href="./style.raw">style.raw · Formkern</a>
-<a href="./style.room">style.room · Formraum</a>
+<footer>
+ <button id="bPlay"></button><button id="bStep">⏭ Zug</button><button id="bBack">⏮ Zurück</button>
+ <span class="sep"></span>
+ <button id="bPrev">◀◀ Partie</button><button id="bNext">Partie ▶▶</button>
+ <span class="sep"></span>
+ <span class="lab">TEMPO</span><input id="rTempo" type="range" min="1" max="10" style="width:90px">
+ <span class="sep"></span>
+ <button id="d1">ROOT</button><button id="d2">ROOOT</button><button id="d3">ROOOOT</button>
+ <span class="sep"></span>
+ <button id="bView"></button><button id="bRam">RAM Flush</button><button id="bGpu">GPU Flush</button>
+ <span class="sep"></span>
+ <button id="bTrail">◈ Spur</button><button id="bGlow">✦ Glow</button>
+ <span class="sep"></span>
+ <button id="bMode"></button><button id="bNew">Neue Partie</button>
+</footer>
+<div class="end">9 × 9 = 81 · 6d⊗6e→6de · RAM/GPU gebunden · iki1uc · <a href="https://github.com/iki1uc" target="_blank" rel="noopener noreferrer">iki1uc · GitHub</a></div>
+</div>
 
-<h2>Moves</h2>
-<pre>
-C6-MOVE = aktiv
-QI = aktiv
-IQQ = aktiv
-GES = aktiv
-DES = aktiv
-MAX-MOVE = aktiv
-</pre>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const N=9;                                    /* 9×9 */
+const FILES="abcdefghi";
 
-<h2>6E‑Matrix</h2>
-<pre>
-D0 = style
-D1 = HEAD
-D2 = HTML
-D3 = body
-D4 = ANKER
-D5 = API
-</pre>
+/* ---------- DATEN (aus Eyememory V8 übernommen) ---------- */
+const RAW=[
+{n:"Die Unsterbliche",y:1949,t:"pferd",w:"Remis",e:"😱",m:"e2b3 f4h4 b1e2 a6f4 h3g2 g3c3 a2f5 d1e6 b6d4 g6g5 h7a4 b7g1 d6b7 a4h8 h6g4 h5g2"},
+{n:"Opernpartie",y:1941,t:"opfer",w:"Schwarz",e:"🎭",m:"f3f4 h6e5 g1b2 c1c5 c6c1 a8f4 e6b5 f1f4 d3h6 a1a8 d8g3 c6h6 b1b1 h1c4 h2f3 g5d5 f2c1 d7g5"},
+{n:"Evergreen",y:1932,t:"remis",w:"Schwarz",e:"🌿",m:"b8f2 c6f7 c7c5 c1h3 b3a4 e7c3 d7b2 f3h1 h2h5 f6c6 g2b5 a1b7 d6b3 d2h4"},
+{n:"Match des Jahrhunderts",y:1889,t:"laufer",w:"Remis",e:"❤",m:"a6h4 e6h5 b1b3 a6g8 a7f2 a5g4 g3a4 c2d5 e8a6 a7c4 f4h6 d3g7 f1b5 e3d2 d8g5 a2h6"},
+{n:"Kasparov vs. Deep Blue",y:1825,t:"schafer",w:"Weiß",e:"🤖",m:"d4g5 d2b8 g5f4 h1f4 a8c8 h4d7 g5g7 e5h1 f3c8 a6d3 g4d4 h2d1 g6d7 d4e1 e5h3 d5h2 c7a2 b3e1 f3g1 a3c1 g1h1 g2d1 b1b6 g1d1"},
+{n:"Schäferzug",y:1924,t:"dame",w:"Schwarz",e:"🐤",m:"h7f7 e7g5 c4c8 b1h5 e2g1 f4g1 f7f6 b7f2 d7g6 e6b5 b8h1 b5d1 d3c3 f3d1"}];
+const GAMES=RAW.map(g=>({...g,moves:g.m.trim().split(/\s+/).map(s=>({from:s.slice(0,2),to:s.slice(2,4)}))}));
+const REPOS=[
+{name:"iki1uc",type:"ROOT",wertung:360,status:"Online",desc:"public identity · no engine · 3× ROOT anchor",ram:128,gpu:5},
+{name:"SYS",type:"ROOT",wertung:120,status:"Online",desc:"RUN8 / O12 / H/B/T",ram:256,gpu:8},
+{name:"TEM",type:"ROOT",wertung:90,status:"Idle",desc:"zeitachse · engine stub",ram:180,gpu:6},
+{name:"ID",type:"ROOT",wertung:80,status:"Online",desc:"identität · W A D S Q E Y C",ram:90,gpu:3},
+{name:"OP",type:"ROOT",wertung:70,status:"Online",desc:"operation · public filter",ram:120,gpu:4},
+{name:"3hit90",type:"ROOOT",wertung:900,status:"Active",desc:"engine · RUN8 · nested depth 1",ram:1200,gpu:32},
+{name:"re (Borg)",type:"ROOOT",wertung:450,status:"Sync",desc:"Borg Achse reB.nav.vector",ram:800,gpu:28},
+{name:"SETUP",type:"ROOOT",wertung:240,status:"Setup",desc:"setup · fusion matrix prep",ram:600,gpu:18},
+{name:"hdf",type:"ROOOOT",wertung:756,status:"Deep",desc:"HDF Operationsachse · d.hdf.rom … w.hdf.rom",ram:1500,gpu:45},
+{name:"RESPO.ai",type:"ROOOOT",wertung:819,status:"Core",desc:"D/H/O/S/T · 6 Stationen · 36 Übergänge",ram:2000,gpu:60}];
+const COL={N:"#ff8a2a",B:"#5cf0ff",R:"#39ff88",Q:"#b388ff",X:"#ff5a7a"};
+const CATL={N:"W (Wille)",B:"A (Aether)",R:"D (Denken)",Q:"Q (Quelle)",X:"E (Error)"};
 
-<h2>RESPO</h2>
-<pre>
-SYSTEM = /style/
-LEVEL = D0
-TMP-LAEUFER = SYQ
-PARITY = D4 ↔ D5
-STATE = STABIL
-READY = 100%
-</pre>
+/* ---------- KERNEL: Zug → Figur-Charakter (wie Original, auf 9×9 anwendbar) ---------- */
+function klass(a,b){
+ const f1=a.charCodeAt(0)-97,r1=parseInt(a.slice(1),10)-1,f2=b.charCodeAt(0)-97,r2=parseInt(b.slice(1),10)-1;
+ const dx=Math.abs(f2-f1),dy=Math.abs(r2-r1);
+ if(!dx&&!dy)return{sym:"·",name:"steht still",cat:"X"};
+ if(dx===2&&dy===1||dx===1&&dy===2)return{sym:"♞",name:"Springer → W",cat:"N"};
+ if(dx===dy)return{sym:"♝",name:"Läufer → A",cat:"B"};
+ if(!dx||!dy)return{sym:"♜",name:"Turm → D",cat:"R"};
+ return{sym:"✧",name:"unmöglich → E",cat:"X"};
+}
+const bew=m=>{const p=m.ram?m.ram/1000:1,g=m.gpu?m.gpu/100:1;return Math.max(1,Math.floor(m.wertung/Math.max(.3,p)/Math.max(.3,g)));};
+const sq=(f,r)=>FILES[f]+(r+1);
+const pos=(s,V)=>{const f=s.charCodeAt(0)-97,r=parseInt(s.slice(1),10)-1;return{x:f*V+V/2,y:(N-1-r)*V+V/2,ok:f>=0&&f<N&&r>=0&&r<N};};
 
-</body>
-</html>
+/* ---------- ZUSTAND ---------- */
+const S={mode:"ghost",game:0,u:0,play:true,tempo:4,trail:true,glow:true,depth:2,ram:2048,gpu:70,sel:0,view:"BEWERTUNG",prog:0,log:[]};
+let B,turn,pSel,pTargets,pStats,pCount,pOver;
+const white=p=>p===p.toUpperCase();
+const inb=(r,c)=>r>=0&&r<N&&c>=0&&c<N;
+
+function log(msg,cls){S.log.push({t:new Date().toLocaleTimeString("de-DE"),msg,cls:cls||""});if(S.log.length>80)S.log.shift();renderLog();}
+const repos=()=>REPOS.filter(r=>S.depth>=3||(S.depth===2&&r.type!=="ROOOOT")||(S.depth===1&&r.type==="ROOT"));
+const sumRam=()=>repos().reduce((a,r)=>a+r.ram,0),sumGpu=()=>repos().reduce((a,r)=>a+r.gpu,0);
+
+/* ---------- SPIEL-MODUS 9×9 (aus der eigenen Fassung) ---------- */
+const START=["rnbqkqbnr","ppppppppp","         ","         ","         ","         ","         ","PPPPPPPPP","RNBQKQBNR"];
+const GLY={K:"♚",Q:"♛",R:"♜",B:"♝",N:"♞",P:"♟"};
+function neuPartie(){
+ B=START.map(s=>[...s].map(c=>c===" "?null:c));
+ turn="w";pSel=null;pTargets=[];pStats={N:0,B:0,R:0,Q:0,X:0};pCount=0;pOver=false;
+ log("▸ Neue 9×9-Partie · Weiß beginnt","ok");render();
+}
+function gen(r,c){
+ const p=B[r][c],w=white(p),t=p.toUpperCase(),out=[];
+ const add=(a,b)=>{if(!inb(a,b))return false;const q=B[a][b];if(!q){out.push([a,b]);return true;}if(white(q)!==w)out.push([a,b]);return false;};
+ const slide=ds=>ds.forEach(([dr,dc])=>{let a=r+dr,b=c+dc;while(add(a,b)){a+=dr;b+=dc;}});
+ const D=[[1,0],[-1,0],[0,1],[0,-1]],X=[[1,1],[1,-1],[-1,1],[-1,-1]];
+ if(t==="R")slide(D);else if(t==="B")slide(X);else if(t==="Q")slide(D.concat(X));
+ else if(t==="N")[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]].forEach(([a,b])=>add(r+a,c+b));
+ else if(t==="K")D.concat(X).forEach(([a,b])=>add(r+a,c+b));
+ else{const d=w?-1:1,st=w?N-2:1;
+  if(inb(r+d,c)&&!B[r+d][c]){out.push([r+d,c]);if(r===st&&!B[r+2*d][c])out.push([r+2*d,c]);}
+  [-1,1].forEach(dc=>{if(inb(r+d,c+dc)){const q=B[r+d][c+dc];if(q&&white(q)!==w)out.push([r+d,c+dc]);}});}
+ return out;
+}
+function playClick(r,c){
+ if(pOver)return;
+ const hit=pTargets.find(([a,b])=>a===r&&b===c);
+ if(pSel&&hit){
+  const [sr,sc]=pSel,p=B[sr][sc],q=B[r][c];
+  const from=sq(sc,N-1-sr),to=sq(c,N-1-r),k=klass(from,to);
+  B[r][c]=p;B[sr][sc]=null;
+  if(p==="P"&&r===0)B[r][c]="Q";if(p==="p"&&r===N-1)B[r][c]="q";
+  pStats[k.cat]++;pCount++;pSel=null;pTargets=[];
+  log(`${turn==="w"?"Weiß":"Schwarz"}: ${from}→${to} · ${k.sym} ${k.name}`,"info");
+  if(q&&q.toUpperCase()==="K"){pOver=true;log((turn==="w"?"Weiß":"Schwarz")+" schlägt den König · Partie vorbei","warn");}
+  else turn=turn==="w"?"b":"w";
+  render();return;
+ }
+ const p=B[r][c];
+ if(p&&white(p)===(turn==="w")){pSel=[r,c];pTargets=gen(r,c);}else{pSel=null;pTargets=[];}
+}
+
+/* ---------- ZEICHNEN ---------- */
+const cv=$("cv"),ctx=cv.getContext("2d");
+let W=640;
+function fit(){
+ const w=Math.max(280,Math.min(640,cv.parentElement.clientWidth-24)),d=Math.min(window.devicePixelRatio||1,2);
+ W=Math.floor(w/N)*N;
+ cv.width=W*d;cv.height=W*d;cv.style.width=W+"px";cv.style.height=W+"px";ctx.setTransform(d,0,0,d,0,0);
+}
+function board(V){
+ ctx.fillStyle="#02060a";ctx.fillRect(0,0,W,W);
+ for(let r=0;r<N;r++)for(let f=0;f<N;f++){ctx.fillStyle=(r+f)%2===0?"rgba(12,24,40,.95)":"rgba(2,6,10,.95)";ctx.fillRect(f*V,r*V,V,V);}
+ ctx.fillStyle="rgba(240,208,128,.07)";ctx.fillRect(4*V,4*V,V,V);                       /* Mitte e5 */
+ ctx.font=Math.max(9,V*.14)+"px Consolas,monospace";ctx.fillStyle="rgba(90,114,136,.7)";ctx.textBaseline="top";ctx.textAlign="left";
+ for(let f=0;f<N;f++)ctx.fillText(FILES[f],f*V+4,W-V*.2);
+ ctx.textAlign="right";for(let r=0;r<N;r++)ctx.fillText(String(r+1),W-4,(N-1-r)*V+4);
+ ctx.strokeStyle="rgba(255,138,42,.35)";ctx.lineWidth=1.5;ctx.strokeRect(0,0,W,W);
+ const t=V*.4;ctx.strokeStyle="rgba(0,255,106,.55)";ctx.lineWidth=2;
+ [[0,0,1,1],[W,0,-1,1],[0,W,1,-1],[W,W,-1,-1]].forEach(([x,y,a,b])=>{ctx.beginPath();ctx.moveTo(x+a*t,y);ctx.lineTo(x,y);ctx.lineTo(x,y+b*t);ctx.stroke();});
+}
+function overlays(V,now){
+ if(S.depth>=2){
+  ctx.save();ctx.globalAlpha=S.depth===2?.2:.12;ctx.strokeStyle="rgba(92,240,255,.6)";ctx.lineWidth=.5;
+  for(let i=0;i<=N;i++){ctx.beginPath();ctx.moveTo(i*V,0);ctx.lineTo(i*V,W);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*V);ctx.lineTo(W,i*V);ctx.stroke();}
+  ctx.globalAlpha=.9;ctx.strokeStyle="rgba(240,208,128,.5)";ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(W/2,W/2,V*1.2,0,6.2832);ctx.stroke();
+  ctx.fillStyle="rgba(240,208,128,.08)";ctx.fill();ctx.restore();
+  ctx.save();ctx.fillStyle="rgba(92,240,255,.75)";ctx.font="9px Consolas";ctx.textAlign="left";ctx.textBaseline="top";ctx.fillText("ROOOT · 9×9 = 81 · CubeMind",8,8);ctx.restore();
+ }
+ if(S.depth>=3){
+  ctx.save();const c=W/2,R=W*.46,pu=Math.sin(now*.002)*.08+1;
+  ctx.globalAlpha=.22;ctx.strokeStyle="rgba(179,136,255,.8)";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(c,c,R,0,6.2832);ctx.stroke();
+  ctx.globalAlpha=.35;ctx.fillStyle="#b388ff";
+  for(let i=0;i<84;i++){const a=i/84*6.2832;ctx.beginPath();ctx.arc(c+R*Math.cos(a),c+R*Math.sin(a),1.2,0,6.2832);ctx.fill();}
+  ctx.globalAlpha=.9*pu;const g=ctx.createRadialGradient(c,c,0,c,c,V*.9);
+  g.addColorStop(0,"rgba(240,208,128,1)");g.addColorStop(.4,"rgba(240,208,128,.35)");g.addColorStop(1,"rgba(240,208,128,0)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(c,c,V*.9*pu,0,6.2832);ctx.fill();
+  ctx.globalAlpha=1;ctx.fillStyle="rgba(179,136,255,.85)";ctx.font="9px Consolas";ctx.textAlign="left";ctx.textBaseline="top";ctx.fillText("ROOOOT · 756 · HDF · NC²",8,20);ctx.restore();
+ }
+}
+function ghostLayer(V){
+ const g=GAMES[S.game];
+ if(S.trail)for(let i=0;i<S.u&&i<g.moves.length;i++){
+  const m=g.moves[i],a=pos(m.from,V),b=pos(m.to,V);if(!a.ok||!b.ok)continue;
+  const k=klass(m.from,m.to);ctx.save();ctx.globalAlpha=.12+i/Math.max(1,S.u)*.25;
+  if(m.from===m.to){ctx.strokeStyle=COL.N;ctx.lineWidth=1;ctx.beginPath();ctx.arc(a.x,a.y,V*.18,0,6.2832);ctx.stroke();}
+  else{const gr=ctx.createLinearGradient(a.x,a.y,b.x,b.y);gr.addColorStop(0,COL[k.cat]+"88");gr.addColorStop(1,COL[k.cat]+"ff");
+   ctx.strokeStyle=gr;ctx.lineWidth=1.1;if(k.cat==="X")ctx.setLineDash([3,4]);
+   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
+   ctx.fillStyle="rgba(90,114,136,.5)";ctx.beginPath();ctx.arc(a.x,a.y,V*.07,0,6.2832);ctx.fill();}
+  ctx.restore();
+ }
+ const m=g.moves[S.u];if(!m)return;
+ const a=pos(m.from,V),b=pos(m.to,V);if(!a.ok||!b.ok)return;
+ const k=klass(m.from,m.to),pr=S.prog;
+ ctx.save();ctx.strokeStyle="#ff8a2a";ctx.lineWidth=2;ctx.strokeRect(Math.floor(a.x/V)*V+2,Math.floor(a.y/V)*V+2,V-4,V-4);ctx.restore();
+ if(m.from!==m.to){
+  const x=a.x+(b.x-a.x)*pr,y=a.y+(b.y-a.y)*pr;
+  if(S.glow){const gr=ctx.createRadialGradient(x,y,0,x,y,V*.7);gr.addColorStop(0,COL[k.cat]+"ff");gr.addColorStop(1,COL[k.cat]+"00");ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,V*.7,0,6.2832);ctx.fill();}
+  ctx.save();ctx.font=V*.55+"px 'Segoe UI Symbol',serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#fff";ctx.shadowColor=COL[k.cat];ctx.shadowBlur=20;ctx.fillText(k.sym,x,y+V*.02);ctx.restore();
+ }else{
+  ctx.save();ctx.strokeStyle="#ff8a2a";ctx.lineWidth=2;ctx.beginPath();ctx.arc(a.x,a.y,V*(.3+Math.sin(performance.now()*.005)*.1),0,6.2832);ctx.stroke();ctx.restore();
+ }
+ ctx.save();ctx.font=V*.4+"px 'Segoe UI Symbol',serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=COL[k.cat];ctx.globalAlpha=.35;ctx.fillText(k.sym,b.x,b.y+V*.02);ctx.restore();
+}
+function playLayer(V){
+ ctx.textAlign="center";ctx.textBaseline="middle";
+ if(pSel){ctx.strokeStyle="#f0d080";ctx.lineWidth=3;ctx.strokeRect(pSel[1]*V+2,pSel[0]*V+2,V-4,V-4);}
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+  const p=B[r][c];
+  if(p){ctx.font=V*.72+"px 'Segoe UI Symbol',serif";ctx.lineWidth=3;ctx.strokeStyle="#000";
+   ctx.strokeText(GLY[p.toUpperCase()],c*V+V/2,r*V+V/2+V*.03);
+   ctx.fillStyle=white(p)?"#e8f0f8":"#ff8a2a";ctx.fillText(GLY[p.toUpperCase()],c*V+V/2,r*V+V/2+V*.03);}
+ }
+ pTargets.forEach(([r,c])=>{
+  if(B[r][c]){ctx.strokeStyle="#ff5a7a";ctx.lineWidth=3;ctx.strokeRect(c*V+3,r*V+3,V-6,V-6);}
+  else{ctx.fillStyle="rgba(57,255,136,.85)";ctx.beginPath();ctx.arc(c*V+V/2,r*V+V/2,V*.14,0,6.2832);ctx.fill();}
+ });
+}
+function draw(now){
+ const V=W/N;board(V);
+ if(S.mode==="ghost"){ghostLayer(V);overlays(V,now);}else{overlays(V,now);playLayer(V);}
+}
+
+/* ---------- SCHLEIFE ---------- */
+let last=0;
+function frame(now){
+ const dt=Math.min(50,now-last||16);last=now;
+ if(S.mode==="ghost"&&S.play){
+  S.prog+=dt/(1200-S.tempo*100);
+  if(S.prog>=1){S.prog=0;const g=GAMES[S.game];
+   if(g&&S.u<g.moves.length){S.u++;renderMove();}
+   else if(S.game<GAMES.length-1){S.game++;S.u=0;log("▸ Partie "+S.game+": "+GAMES[S.game].n,"info");render();}
+   else{S.play=false;log("■ Letzte Partie beendet","warn");render();}}
+ }
+ draw(now);requestAnimationFrame(frame);
+}
+
+/* ---------- ANZEIGE ---------- */
+function ghostStats(){const s={N:0,B:0,R:0,Q:0,X:0};const g=GAMES[S.game];for(let i=0;i<S.u&&i<g.moves.length;i++)s[klass(g.moves[i].from,g.moves[i].to).cat]++;return s;}
+function renderChapters(){
+ $("chapters").innerHTML=GAMES.map((g,i)=>`<button type="button" class="ch ${S.mode==="ghost"&&i===S.game?"on":""}" data-g="${i}"><div class="r"><span>${g.n}</span><span>${g.e}</span></div><div class="s"><span>${g.y}</span><span style="color:var(--green)">${g.t}</span><span style="color:var(--violet)">${g.w}</span></div></button>`).join("");
+ $("chapters").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{S.mode="ghost";S.game=+b.dataset.g;S.u=0;S.prog=0;log("▸ Partie "+S.game+": "+GAMES[S.game].n,"info");render();});
+}
+function renderRepos(){
+ const list=repos();
+ $("repos").innerHTML=["ROOT","ROOOT","ROOOOT"].map(t=>{
+  const rs=REPOS.filter(r=>r.type===t&&list.includes(r));if(!rs.length)return"";
+  const c=t==="ROOT"?"#ff8a2a":t==="ROOOT"?"#5cf0ff":"#b388ff";
+  return`<div><div class="h" style="color:${c};display:flex;justify-content:space-between;border:0"><span>${t}</span><span>${rs.length}</span></div>`+
+  rs.map(r=>`<button type="button" class="repo ${REPOS.indexOf(r)===S.sel?"on":""}" data-r="${REPOS.indexOf(r)}"><div style="display:flex;justify-content:space-between"><b>${r.name}</b><span style="color:var(--dim);font-size:8px">${r.status}</span></div><div class="d">${r.desc}</div><div class="d">WERTUNG <b style="color:var(--tx)">${r.wertung}</b> → <b style="color:var(--amber)">${bew(r)}</b> BEWERTUNG</div><div class="bar"><i style="width:${Math.min(100,r.ram/25)}%"></i></div></button>`).join("")+`</div>`;
+ }).join("");
+ $("repos").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{S.sel=+b.dataset.r;renderRepos();renderBew();});
+}
+function renderBew(){
+ let r=REPOS[S.sel];if(!repos().includes(r)){r=repos()[0];S.sel=REPOS.indexOf(r);}
+ $("viewTag").textContent=S.view;
+ $("bew").innerHTML=`<div class="kv"><span>REPO</span><b>${r.name}</b></div><div class="kv"><span>TYPE</span><b>${r.type}</b></div><div class="kv"><span>WERTUNG</span><b style="color:var(--amber)">${r.wertung}</b></div><div class="kv"><span>RAM FAKTOR</span><span>${(r.ram/1000).toFixed(2)}x</span></div><div class="kv"><span>GPU FAKTOR</span><span>${(r.gpu/100).toFixed(2)}x</span></div>
+ <div class="big"><div style="font-size:9px;color:var(--dim)">BEWERTUNG = WERTUNG / RAM / GPU</div><div class="v">${S.view==="BEWERTUNG"?bew(r):r.wertung}</div></div>`;
+}
+function renderStats(){
+ const s=S.mode==="ghost"?ghostStats():pStats,tot=Object.values(s).reduce((a,b)=>a+b,0),den=Math.max(1,tot);
+ $("zTag").textContent=tot+" Züge";
+ const L=[["N","SPRINGER · W"],["B","LÄUFER · A"],["R","TURM · D"],["Q","KÖNIG/D. · Q"],["X","UNMÖGL. · E"]];
+ $("stats").innerHTML=L.map(([k,l])=>`<div class="fs"><span class="l">${l}</span><div class="t"><i style="width:${s[k]/den*100}%;background:linear-gradient(90deg,${COL[k]}33,${COL[k]})"></i></div><b style="color:${COL[k]};width:22px;text-align:right">${s[k]}</b></div>`).join("");
+}
+function renderLog(){const el=$("log");el.innerHTML=S.log.slice(-40).map(l=>`<div><span style="color:#2a3644">[${l.t}]</span> <span class="${l.cls}">${l.msg}</span></div>`).join("");el.scrollTop=el.scrollHeight;}
+function renderMove(){
+ const g=GAMES[S.game];
+ if(S.mode==="ghost"){
+  const m=g.moves[S.u];
+  $("hPart").innerHTML=`PARTIE <b>${S.game} / ${GAMES.length-1}</b>`;
+  $("hZug").innerHTML=`ZUG <b style="color:var(--cyan)">${S.u} / ${g.moves.length}</b>`;
+  $("ttl").innerHTML=`<div class="n">${g.n}</div><div class="m"><span style="color:var(--cyan)">${g.y}</span> · <span style="color:var(--violet)">${g.w}</span> · ${g.e} · DEPTH ${S.depth}×</div>`;
+  if(m){const k=klass(m.from,m.to);$("mv").innerHTML=`<div class="a">${m.from} → ${m.to}</div><div class="b">${k.sym} ${k.name} · ${CATL[k.cat]}</div>`;}
+  else $("mv").innerHTML=`<div class="a" style="color:var(--dim);text-shadow:none">— ENDE —</div>`;
+  $("real").innerHTML=`Original <b style="color:var(--amber);font-style:normal">history_chess</b>: immer derselbe schwarze Bauer, der diagonal wandert, wie ein Springer springt und auf sich selbst steht. Jetzt auf einem <b style="color:var(--amber);font-style:normal">9×9-Brett</b>, gefiltert bis Tiefe ${S.depth}.`;
+ }else{
+  $("hPart").innerHTML=`<b>9×9</b> · 81 Felder`;$("hZug").innerHTML=`ZUG <b style="color:var(--cyan)">${pCount}</b>`;
+  $("ttl").innerHTML=`<div class="n">Spiel 9×9</div><div class="m">${pOver?"PARTIE VORBEI":(turn==="w"?"WEISS":"SCHWARZ")+" AM ZUG"} · DEPTH ${S.depth}×</div>`;
+  $("mv").innerHTML=`<div class="b">Figur anklicken, grüne Punkte = Ziele, rot = Schlag</div>`;
+  $("real").innerHTML=`Spielmodus: Figuren ziehen wie im Schach. <b style="color:var(--amber);font-style:normal">Kein Schach-Gebot, keine Rochade, kein En passant</b>; die Partie endet, wenn ein König geschlagen wird.`;
+ }
+ renderStats();
+ $("hMode").textContent=S.mode==="ghost"?"GEISTER":"SPIEL";
+}
+function renderMeters(){
+ const ram=sumRam(),gpu=sumGpu();
+ $("hRoot").textContent=S.depth+"×";
+ $("hRam").innerHTML=`RAM <b style="color:${ram>S.ram?"var(--bad)":"var(--green)"}">${ram}/${S.ram} MB</b>`;
+ $("hGpu").innerHTML=`GPU <b style="color:${gpu>S.gpu?"var(--bad)":"var(--cyan)"}">${gpu}/${S.gpu}%</b>`;
+ $("ramBar").style.width=Math.min(100,ram/S.ram*100)+"%";$("gpuBar").style.width=Math.min(100,gpu/S.gpu*100)+"%";
+ $("ramTx").textContent=ram+"/"+S.ram+" MB";$("gpuTx").textContent=gpu+"/"+S.gpu+"%";
+ $("depTag").textContent=S.depth+"× DEPTH";$("vDepth").textContent=S.depth+"×";$("vRam").textContent=S.ram;$("vGpu").textContent=S.gpu+"%";
+ const L=[["ROOT","public","#ff8a2a","public identity, no engine · RAM unbeachtet"],["ROOOT","engine","#5cf0ff","RUN8, O12, SYS, TEM · nested depth 1 · 9×9-Raster · CubeMind"],["ROOOOT","deep","#b388ff","H/B/T, CubeMind, AxiomEngine, Fusion-Matrix · depth 3 · 756 Ring · RAM/GPU bound"]];
+ $("lvls").innerHTML=L.map(([n,t,c,d],i)=>`<div class="lv ${S.depth===i+1?"on":""}" style="${S.depth===i+1?"border-color:"+c:""}"><div style="display:flex;justify-content:space-between"><b style="color:${c}">${n}</b><span style="color:var(--dim)">${t}</span></div><div class="d">${d}</div></div>`).join("");
+ ["d1","d2","d3"].forEach((id,i)=>{$(id).classList.toggle("on",S.depth===i+1);});
+}
+function renderButtons(){
+ $("bPlay").textContent=S.play?"⏸ Pause":"▶ Play";$("bPlay").classList.toggle("on",S.play&&S.mode==="ghost");
+ $("bView").textContent=S.view;$("bTrail").classList.toggle("on",S.trail);$("bGlow").classList.toggle("on",S.glow);
+ $("bMode").textContent=S.mode==="ghost"?"Modus: Geister":"Modus: Spiel";
+ const gh=S.mode==="ghost";
+ ["bPlay","bStep","bBack","bPrev","bNext","rTempo"].forEach(id=>{$(id).disabled=!gh;$(id).style.opacity=gh?1:.4;});
+ $("bNew").style.display=gh?"none":"";
+ $("rDepth").value=S.depth;$("rRam").value=S.ram;$("rGpu").value=S.gpu;$("rTempo").value=S.tempo;
+}
+function render(){renderChapters();renderRepos();renderBew();renderMeters();renderButtons();renderMove();renderLog();}
+
+/* ---------- STEUERUNG ---------- */
+function limits(){const ram=sumRam(),gpu=sumGpu();if(ram>S.ram)log(`⚠ RAM OVER: ${ram}MB > ${S.ram}MB · truncate nested`,"err");if(gpu>S.gpu)log(`⚠ GPU OVER: ${gpu}% > ${S.gpu}% · limit layers`,"err");}
+function setDepth(d){S.depth=d;log(`▸ ROOT DEPTH → ${d} : ${d===1?"public":d===2?"engine (depth1)":"deep engine (depth3 RAM/GPU bound)"}`,"warn");limits();render();}
+$("bPlay").onclick=()=>{S.play=!S.play;if(S.play&&S.u>=GAMES[S.game].moves.length&&S.game===GAMES.length-1){S.game=0;S.u=0;}render();};
+$("bStep").onclick=()=>{S.play=false;const g=GAMES[S.game];if(S.u<g.moves.length){S.u++;S.prog=0;}render();};
+$("bBack").onclick=()=>{S.play=false;if(S.u>0){S.u--;S.prog=0;}render();};
+$("bPrev").onclick=()=>{if(S.game>0){S.game--;S.u=0;S.prog=0;log("◀ PARTIE → "+GAMES[S.game].n,"ok");}else log("◀ BOUND · bereits erste Partie","warn");render();};
+$("bNext").onclick=()=>{if(S.game<GAMES.length-1){S.game++;S.u=0;S.prog=0;log("PARTIE ▶ → "+GAMES[S.game].n,"ok");}else log("▶ BOUND · bereits letzte Partie","warn");render();};
+$("rTempo").oninput=e=>{S.tempo=+e.target.value;};
+$("d1").onclick=()=>setDepth(1);$("d2").onclick=()=>setDepth(2);$("d3").onclick=()=>setDepth(3);
+$("rDepth").oninput=e=>setDepth(+e.target.value);
+$("rRam").oninput=e=>{S.ram=+e.target.value;limits();renderMeters();};
+$("rGpu").oninput=e=>{S.gpu=+e.target.value;limits();renderMeters();};
+$("bView").onclick=()=>{S.view=S.view==="BEWERTUNG"?"WERTUNG":"BEWERTUNG";render();};
+$("bRam").onclick=()=>{S.ram=2048;S.gpu=70;log("↺ RAM FLUSH · GPU FLUSH · limits reset","ok");render();};
+$("bGpu").onclick=()=>{S.gpu=70;log("↺ GPU FLUSH · canvas layers throttled","ok");render();};
+$("bTrail").onclick=()=>{S.trail=!S.trail;renderButtons();};
+$("bGlow").onclick=()=>{S.glow=!S.glow;renderButtons();};
+$("bMode").onclick=()=>{S.mode=S.mode==="ghost"?"play":"ghost";if(S.mode==="play"&&!B)neuPartie();log("▸ Modus: "+(S.mode==="ghost"?"Geister (Replay)":"Spiel 9×9"),"info");render();};
+$("bNew").onclick=neuPartie;
+cv.addEventListener("click",e=>{
+ if(S.mode!=="play")return;
+ const r=cv.getBoundingClientRect(),c=Math.floor((e.clientX-r.left)/(r.width/N)),row=Math.floor((e.clientY-r.top)/(r.height/N));
+ if(inb(row,c)){playClick(row,c);renderMove();}
+});
+window.addEventListener("resize",fit);
+if(window.ResizeObserver)new ResizeObserver(fit).observe(cv.parentElement);
+
+fit();
+log(`◈ 3× ROOT INIT · depth=${S.depth} · RAM bound ${S.ram}MB · Brett 9×9`,"info");
+log("→ FILTER: ROOT=public identity · ROOOT=engine depth1 · ROOOOT=deep depth3","ok");
+log("→ BEWERTUNG = WERTUNG / RAM / GPU","info");
+log(`→ ${REPOS.length} Repos geladen · ${GAMES.length} Partien · 6d⊗6e→6de`,"ok");
+limits();render();requestAnimationFrame(frame);
+})();
+</script></body></html>
