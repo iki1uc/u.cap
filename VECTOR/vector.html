@@ -1,9 +1,26 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VECTOR — JETZT NUTZEN</title><style>body{margin:0;background:#05070d;color:#eef5ff;font-family:ui-monospace,Menlo,Consolas,monospace;padding:20px}h1{font-size:20px;margin:0 0 6px}.sub{opacity:.65;font-size:12px;margin-bottom:16px}pre{background:#000;color:#9EE7FF;padding:16px;border-radius:12px;border:1px solid #233;white-space:pre-wrap;min-height:150px;font-size:16px;line-height:1.6}button{font:inherit;padding:10px 16px;border-radius:10px;border:1px solid #444;background:#14141c;color:#fff;cursor:pointer;margin-right:8px}.row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.card{border:1px solid #233;border-radius:12px;padding:12px;background:#0a1226}.b{color:#7CFC9A}</style></head><body>
-<h1>VECTOR — JETZT NUTZEN</h1><div class="sub">6 Kanäle h b t q d f &nbsp;|&nbsp; Winkel nur anzeigen &nbsp;|&nbsp; state im Korn &nbsp;|&nbsp; HALT = ZIEL &nbsp;|&nbsp; 1 Klick = 1 Schritt</div>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VECTOR — JETZT NUTZEN</title>
+<style>
+body{margin:0;background:#05070d;color:#eef5ff;font-family:ui-monospace,Menlo,Consolas,monospace;padding:20px}
+h1{font-size:20px;margin:0 0 6px}.sub{opacity:.65;font-size:12px;margin-bottom:16px}
+pre{background:#000;color:#9EE7FF;padding:16px;border-radius:12px;border:1px solid #233;white-space:pre-wrap;min-height:150px;font-size:16px;line-height:1.6}
+button{font:inherit;padding:10px 16px;border-radius:10px;border:1px solid #444;background:#14141c;color:#fff;cursor:pointer;margin-right:8px}
+button:hover{border-color:#7CFC9A}
+button.on{border-color:#7CFC9A;color:#7CFC9A}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.card{border:1px solid #233;border-radius:12px;padding:12px;background:#0a1226}
+.b{color:#7CFC9A}
+</style></head><body>
+<h1>VECTOR — JETZT NUTZEN</h1>
+<div class="sub">6 Kanäle h b t q d f &nbsp;|&nbsp; Winkel nur anzeigen &nbsp;|&nbsp; state im Korn &nbsp;|&nbsp; HALT = ZIEL &nbsp;|&nbsp; 1 Klick = 1 Schritt &nbsp;|&nbsp; <span class="b">kein Auto-Loop</span></div>
 <pre id="box">lädt…</pre>
-<div class="row"><button id="haltBtn">HALT</button><button id="weiterBtn">WEITER</button><button id="zeugeBtn">ZEUGE: f + state zeigen</button></div>
+<div class="row">
+  <button id="taktBtn">TAKT</button>
+  <button id="haltBtn">HALT</button>
+  <button id="weiterBtn">WEITER</button>
+  <button id="zeugeBtn">ZEUGE: f + state zeigen</button>
+</div>
 <div class="card" id="zeuge">ZEUGE: noch nichts geklickt.</div>
-<div class="card">Regel: HALT friert ein, löscht nichts. WEITER lässt weiterlaufen. ZEUGE liest nur, führt nichts aus. Die Zeilen oben laufen mit 120ms Teletext-Takt aus VECTOR.render.js.</div>
+<div class="card">Regel: HALT friert ein, löscht nichts. WEITER lässt weiterlaufen. ZEUGE liest nur, führt nichts aus. <b>TAKT</b> gibt einen Schritt frei — die Stationen laufen nicht von selbst. Schnittstelle: <span class="b">window.VECTOR_ASCII</span>.</div>
 <script>
 // VECTOR.render.js — FINAL. Grund auf. Nichts vom Alten.
 // 1 = es läuft. Ehrlich. Kein 6D, kein ∞.
@@ -11,7 +28,8 @@
 // Winkel NUR ANZEIGEN, NICHT DREHEN.
 // 360 / 6 = 60° pro Kanal. h=0° b=60° t=120° q=180° d=240° f=300°
 // SIGNAL → ECHO → ZEUGE → HALT.
-// 120ms = Teletext-Takt. 9 Zeichen. textContent. if (!box) return;
+// ÄNDERUNG: kein setInterval mehr. Takt nur auf Aufruf (tick()).
+// Schnittstelle window.VECTOR_ASCII bleibt für index.html erhalten.
 
 (function () {
   "use strict";
@@ -21,7 +39,6 @@
   var halt = false;   // HALT
   var last = "";      // ZEUGE
 
-  // Winkel = Marke neben dem Korn, NICHT im Korn.
   var ANG = { h: 0, b: 60, t: 120, q: 180, d: 240, f: 300 };
 
   function row(seed, offset, chars) {
@@ -30,48 +47,45 @@
     return s;
   }
 
-  // Regel: OFFSET bleibt 0,2,4,1,3,6. SEED ändert sich mit state. Das ist kein Drehen.
-  // h=0° pur
   function GEO4D(f)          { return "h GEO4D    [" + row(f, 0, "·oO#") + "] " + ANG.h + "° f=" + f; }
-  // b=60° liest state: seed = f + state
   function GEO5D(f, s)       { return "b GEO5D    [" + row(f + s, 2, "·+x*") + "] " + ANG.b + "° f=" + f + " s=" + s; }
-  // t=120° liest state: seed = f + state * 3
   function GEO_UNIVERSE(f, s){ return "t UNIVERSE [" + row(f + s * 3, 4, "·.°*") + "] " + ANG.t + "° f=" + f + " s=" + s; }
-  // q=180° pur
   function GTA6_CHASE(f)     { return "q CHASE    [" + row(f, 1, "->=>") + "] " + ANG.q + "° f=" + f; }
-  // d=240° liest state: seed = f + state
   function GTA6_STORY(f, s)  { return "d STORY    [" + row(f + s, 3, "abc#") + "] " + ANG.d + "° f=" + f + " s=" + s; }
-  // f=300° liest state: seed = f + state
   function SOUND_FFT(f, s)   { return "f FFT      [" + row(f + s, 6, " _|#") + "] " + ANG.f + "° f=" + f + " s=" + s; }
 
-  function tick() {
+  function render() {
     var box = document.getElementById("box");
-    if (!box) return;
-    if (halt) { box.textContent = last; return; }
+    if (!box) return last;
+    if (halt) { box.textContent = last; return last; }
     f = f + 1;
     state = (state + f) % 97;
     var out = [GEO4D(f), GEO5D(f, state), GEO_UNIVERSE(f, state), GTA6_CHASE(f), GTA6_STORY(f, state), SOUND_FFT(f, state)].join("\n");
     last = out;
     box.textContent = out;
+    return out;
   }
+
+  // EIN Schritt. Kein Timer. Wird von TAKT oder von index.html gerufen.
+  function tick() { return render(); }
 
   window.VECTOR_ASCII = {
     tick: tick,
     f: function () { return f; },
     state: function () { return state; },
     angle: function (k) { return ANG[k]; },
-    halt: function (on) { halt = (on === undefined) ? true : !!on; }
+    halt: function (on) { halt = (on === undefined) ? true : !!on; },
+    isHalt: function () { return halt; }
   };
-
-  setInterval(function () { window.VECTOR_ASCII.tick(); }, 120);
 })();
-
 </script>
 <script>
 var haltBtn=document.getElementById("haltBtn");
 var weiterBtn=document.getElementById("weiterBtn");
 var zeugeBtn=document.getElementById("zeugeBtn");
+var taktBtn=document.getElementById("taktBtn");
 haltBtn.onclick=function(){ window.VECTOR_ASCII.halt(true); document.getElementById("zeuge").textContent="ZEUGE: HALT gesetzt. Stand eingefroren, nicht gelöscht."; };
 weiterBtn.onclick=function(){ window.VECTOR_ASCII.halt(false); document.getElementById("zeuge").textContent="ZEUGE: WEITER gesetzt."; };
+taktBtn.onclick=function(){ if(window.VECTOR_ASCII.isHalt()){ document.getElementById("zeuge").textContent="ZEUGE: HALT aktiv — erst WEITER drücken."; return; } window.VECTOR_ASCII.tick(); };
 zeugeBtn.onclick=function(){ document.getElementById("zeuge").textContent="ZEUGE: f="+window.VECTOR_ASCII.f()+"  state="+window.VECTOR_ASCII.state()+"  h=0° b=60° t=120° q=180° d=240° f=300°"; };
 </script></body></html>
