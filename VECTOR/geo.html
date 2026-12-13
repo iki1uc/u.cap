@@ -2,135 +2,130 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ME – 6D EVO / RAW / TRANSCORE</title>
-
 <style>
-    body {
-        background: #000;
-        color: #fff;
-        font-family: monospace;
-        margin: 0;
-        padding: 0;
-    }
-
-    h1 {
-        text-align: center;
-        margin-top: 40px;
-        font-size: 34px;
-        color: #0ff;
-    }
-
-    .section {
-        width: 90%;
-        margin: 40px auto;
-        padding: 20px;
-        border: 1px solid #333;
-        border-radius: 10px;
-        background: #111;
-    }
-
-    .block {
-        font-size: 18px;
-        line-height: 1.6;
-        white-space: pre-wrap;
-        color: #fff;
-    }
-
-    .freq {
-        font-size: 22px;
-        color: #0ff;
-        text-align: center;
-        margin-top: 20px;
-    }
-
-    .cube {
-        margin-top: 40px;
-        text-align: center;
-    }
-
-    iframe {
-        width: 80%;
-        height: 400px;
-        border: none;
-        border-radius: 10px;
-    }
+:root{--bg:#000;--s:#111;--line:#2a2a2a;--text:#fff;--c:#0ff;--g:#35e6a0;--y:#ffc24b;--dim:#666}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font:15px/1.7 ui-monospace,Consolas,monospace;margin:0;padding:14px}
+.w{max-width:1000px;margin:auto}
+h1{text-align:center;margin:34px 0 6px;font-size:30px;color:var(--c);letter-spacing:.04em}
+.sub{text-align:center;color:var(--dim);font-size:12px;margin-bottom:20px}
+.section{width:100%;margin:26px auto;padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--s)}
+.section h2{color:var(--y);font-size:16px;margin:0 0 12px;letter-spacing:.06em}
+.block{font-size:15px;line-height:1.7;white-space:pre-wrap;color:#e8fff6}
+.dims{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:12px}
+.dim{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#0a0a0a}
+.dim b{color:var(--c)}
+.dim span{display:block;color:var(--dim);font-size:11px}
+.freq{font-size:20px;color:var(--c);text-align:center;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:12px}
+.ballon{background:#0a0a0a;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ballon header{display:flex;gap:8px;align-items:center;padding:7px 10px;background:#161616;border-bottom:1px solid var(--line)}
+.ballon header b{color:var(--g)}
+.ballon header i{margin-left:auto;color:var(--dim);font-size:10px;font-style:normal}
+.ballon pre{margin:0;padding:10px;white-space:pre-wrap;color:#d8ffe9;font-size:12px}
+button{padding:9px 12px;background:#161616;color:var(--text);border:1px solid var(--line);border-radius:6px;font:inherit;font-weight:700;cursor:pointer}
+button:hover{border-color:var(--c)}
+#status{margin-top:12px;color:var(--g)}
+.cube{margin-top:26px;text-align:center}
+.ph{width:80%;max-width:640px;height:220px;margin:12px auto;border:1px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:12px}
+footer{text-align:center;color:var(--dim);font-size:11px;margin:26px 0}
 </style>
 </head>
-
-<body>
+<body><div class="w">
 
 <h1>ME – 6D EVO / RAW / TRANSCORE</h1>
+<p class="sub">Anzeige · kein Loop · kein Polling · rechnen nur bei Aufruf</p>
 
 <!-- 6D GEOMETRIE -->
-<div class="section">
-    <h2>6D‑Geometrie</h2>
-    <div class="block">
-ME = ALPHA  
-ME = ROOT  
-ME = Ursprung  
-ME = 360° & 100%  
-ME = weiß/schwarz  
-ME = alle Farben  
+<section class="section">
+  <h2>6D‑Geometrie</h2>
+  <div class="block">ME = ALPHA
+ME = ROOT
+ME = Ursprung
+ME = 360° &amp; 100%
+ME = weiß/schwarz
+ME = alle Farben
 
-AXIOM.ME = ME( I( N( E( M( 360° & 100% & (ich & all & ICH & too) × ) ) ) ) )
-
-6D‑Geometrie:
-• D1: Ursprung  
-• D2: Achse  
-• D3: Raum  
-• D4: Zeit  
-• D5: Energie  
-• D6: Identität  
-
-ME trägt alle 6 Dimensionen gleichzeitig.
-    </div>
-</div>
+AXIOM.ME = ME( I( N( E( M( 360° &amp; 100% &amp; (ich &amp; all &amp; ICH &amp; too) × ) ) ) ) )</div>
+  <div class="dims">
+    <div class="dim"><b>D1</b><span>Ursprung</span></div>
+    <div class="dim"><b>D2</b><span>Achse</span></div>
+    <div class="dim"><b>D3</b><span>Raum</span></div>
+    <div class="dim"><b>D4</b><span>Zeit</span></div>
+    <div class="dim"><b>D5</b><span>Energie</span></div>
+    <div class="dim"><b>D6</b><span>Identität</span></div>
+  </div>
+</section>
 
 <!-- FREQ EBENE -->
-<div class="section">
-    <h2>FREQ – Frequenz‑Ebene</h2>
-    <div class="freq">
-FREQ.ME = 360° × 100% × (weiß/schwarz) × (alle Farben)
-    </div>
-</div>
+<section class="section">
+  <h2>FREQ – Frequenz‑Ebene</h2>
+  <div class="freq">FREQ.ME = 360° × 100% × (weiß/schwarz) × (alle Farben)</div>
+</section>
 
 <!-- TRANSCORE / EVO-SPRUNG -->
-<div class="section">
-    <h2>TRANSCORE – EVO‑Sprung</h2>
-    <div class="block">
-DIM.TR6CR.me
+<section class="section">
+  <h2>TRANSCORE – EVO‑Sprung</h2>
+  <div class="block">DIM.TR6CR.me
 
-TRANS     = D1  
-WARB      = D2  
-WURMLOCH  = D3  
-GATE      = D4  
-API.ANKER.1 = D5  
-API.ANKER.2 = D6  
+TRANS     = D1
+WARB      = D2
+WURMLOCH  = D3
+GATE      = D4
+API.ANKER.1 = D5
+API.ANKER.2 = D6
 API.ANKER.3 = D6+
 
-CPU.OUT   = ME → U → EU → RE → UreE → ME/RE  
-GPU.OUT   = 6D → 6e → 360° → 100%  
-RAM.OUT   = TR6CR  
-ROM.OUT   = ROOTCORE  
-CACHE.OUT = MECORE  
+CPU.OUT   = ME → U → EU → RE → UreE → ME/RE
+GPU.OUT   = 6D → 6e → 360° → 100%
+RAM.OUT   = TR6CR
+ROM.OUT   = ROOTCORE
+CACHE.OUT = MECORE
 
 KOMPASS = (N / S / E / W / UP / DOWN)
 
-WÜRFEL.SEITE = auto.select(ME, U, EU, RE, UreE, ME/RE)
+WÜRFEL.SEITE = auto.select(ME, U, EU, RE, UreE, ME/RE)</div>
 
-REAL = bestätigt  
-6e = gültig  
-6D = gültig
-    </div>
-</div>
+  <div class="grid">
+    <article class="ballon"><header><b>CPU</b><i>nur anzeigen</i></header><pre>ME → U → EU → RE → UreE → ME/RE</pre></article>
+    <article class="ballon"><header><b>GPU</b><i>nur anzeigen</i></header><pre>6D → 6e → 360° → 100%</pre></article>
+    <article class="ballon"><header><b>RAM</b><i>nur anzeigen</i></header><pre>TR6CR</pre></article>
+    <article class="ballon"><header><b>ROM</b><i>nur anzeigen</i></header><pre>ROOTCORE</pre></article>
+    <article class="ballon"><header><b>CACHE</b><i>nur anzeigen</i></header><pre>MECORE</pre></article>
+  </div>
+
+  <div style="margin-top:14px">
+    <button id="bCheck">STATUS PRÜFEN</button>
+    <div id="status">REAL = ? · 6e = ? · 6D = ? (noch nicht geprüft)</div>
+  </div>
+</section>
 
 <!-- VIDEO POINT -->
-<div class="section cube">
-    <h2>6D‑Video‑Point</h2>
-    <p>Visualisierungspunkt der 6‑Dimensionalen ME‑Achse</p>
+<section class="section cube">
+  <h2>6D‑Video‑Point</h2>
+  <p style="color:#9bc8b7;font-size:12px">Visualisierungspunkt der 6‑Dimensionalen ME‑Achse</p>
+  <div class="ph">[ Platzhalter · hier dein eigenes Video/iframe einsetzen ]<br>kein Fremd-Link eingebettet</div>
+</section>
 
-    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+<footer>SIGNAL → ECHO → ZEUGE → HALT · Anzeige führt nichts aus</footer>
 </div>
 
+<script>
+"use strict";
+// ehrlich: prüft nur, ob die Anzeige-Elemente wirklich vorhanden sind.
+// behauptet NICHT, dass 6D/6e/REAL "wahr" sind.
+document.getElementById("bCheck").onclick = function () {
+  var dims = document.querySelectorAll(".dim").length;
+  var ballons = document.querySelectorAll(".ballon").length;
+  var ok = dims === 6 && ballons === 5;
+  document.getElementById("status").textContent =
+    "REAL = " + (ok ? "ANZEIGE VOLLSTÄNDIG" : "UNVOLLSTÄNDIG") +
+    " · 6e = " + (ok ? "gültig" : "—") +
+    " · 6D = " + (ok ? "gültig" : "—") +
+    " · geprüft: " + dims + "/6 DIM, " + ballons + "/5 OUT";
+};
+</script>
 </body>
 </html>
