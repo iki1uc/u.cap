@@ -1,15 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>id.html · ZONE · HOME + ORT an Daten</title>
+<style>
+:root{--bg:#06120f;--s:#0a1f1a;--s2:#0e2a22;--line:#1f4c3d;--text:#e8fff6;--mut:#9bc8b7;--dim:#64907f;--g:#35e6a0;--c:#38d9e8;--y:#ffc24b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 ui-monospace,Consolas,monospace;padding:14px}
+.w{max-width:900px;margin:auto}
+h1{color:var(--g);text-align:center;margin:0;font-size:22px;letter-spacing:.05em}
+.sub{color:var(--mut);text-align:center;font-size:12px;margin-bottom:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+button{padding:9px 12px;background:var(--s2);color:var(--text);border:1px solid var(--line);border-radius:6px;font:inherit;font-weight:700;cursor:pointer}
+button:hover{border-color:var(--g)}
+.zone{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}
+.zone h2{color:var(--y);margin:0 0 10px;font-size:15px}
+.daten{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.feld{background:#000;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.feld b{color:var(--c);display:block;font-size:11px;letter-spacing:.08em}
+.feld span{font-size:13px}
+pre{background:#000;border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;color:#d8ffe9;font-size:13px;margin:0}
+footer{text-align:center;color:var(--dim);font-size:11px;margin-top:16px}
+</style>
+</head>
+<body><div class="w">
+
+<h1>id.html · ZONE</h1>
+<p class="sub">ZONE ist NEU · HOME und ORT sind an Daten gebunden · Anzeige führt nichts aus</p>
+
+<div class="row">
+  <button onclick="showID('koop')">ID-KOOP</button>
+  <button onclick="showID('neutral')">ID-NEUTRAL</button>
+  <button onclick="showID('pook')">ID-POOK</button>
+</div>
+
+<!-- ZONE: HOME + ORT als Daten -->
+<section class="zone">
+  <h2>ZONE · HOME + ORT</h2>
+  <div class="daten">
+    <div class="feld"><b>HOME.WERT</b><span id="zHomeW">40</span></div>
+    <div class="feld"><b>HOME.ADRESSE</b><span id="zHomeA">U.40</span></div>
+    <div class="feld"><b>HOME.ORT</b><span id="zHomeO">Ursprung</span></div>
+    <div class="feld"><b>ORT.WERT</b><span id="zOrtW">41</span></div>
+    <div class="feld"><b>ORT.ADRESSE</b><span id="zOrtA">U.41</span></div>
+    <div class="feld"><b>ORT.ORT</b><span id="zOrtO">Mitte</span></div>
+  </div>
+</section>
+
+<pre id="id-info">[ noch nichts gewählt · drücke einen ID-Knopf ]</pre>
+
+<footer>SIGNAL → ECHO → ZEUGE → HALT · HOME+ORT = DATEN</footer>
+</div>
+
 <script src="IDkoop.js"></script>
 <script src="IDneutral.js"></script>
 <script src="IDpook.js"></script>
-
 <script>
+"use strict";
 function showID(mode) {
-    const map = {
-        koop: ID_KOOP,
-        neutral: ID_NEUTRAL,
-        pook: ID_POOK
-    };
-    const id = map[mode];
-    document.getElementById("id-info").innerText = id.info();
+  var map = { koop: ID_KOOP, neutral: ID_NEUTRAL, pook: ID_POOK };
+  var id = map[mode];
+  if (!id) { document.getElementById("id-info").innerText = "ID nicht geladen: " + mode; return; }
+  document.getElementById("id-info").innerText = id.info();
+  // ZONE an die Daten des gewählten ID binden
+  var z = id.ZONE;
+  if (z) {
+    document.getElementById("zHomeW").textContent = z.home.wert;
+    document.getElementById("zHomeA").textContent = z.home.adresse;
+    document.getElementById("zHomeO").textContent = z.home.ort;
+    document.getElementById("zOrtW").textContent  = z.ort.wert;
+    document.getElementById("zOrtA").textContent  = z.ort.adresse;
+    document.getElementById("zOrtO").textContent  = z.ort.ort;
+  }
 }
 </script>
+</body>
+</html>
