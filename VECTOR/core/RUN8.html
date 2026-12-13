@@ -1,0 +1,135 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RUN8 · RING 27 / RING 81</title>
+<style>
+:root{--bg:#05070d;--line:#233;--text:#eef5ff;--g:#7CFC9A;--c:#9EE7FF;--y:#ffc24b;--r:#ff5d73;--dim:#5b6b86}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;padding:20px}
+.w{max-width:1000px;margin:auto}
+h1{font-size:20px;margin:0 0 6px;color:var(--g)}
+.sub{opacity:.65;font-size:12px;margin-bottom:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button{font:inherit;padding:10px 16px;border-radius:10px;border:1px solid #444;background:#14141c;color:#fff;cursor:pointer}
+button:hover{border-color:var(--g)}
+pre{background:#000;color:var(--c);padding:16px;border-radius:12px;border:1px solid var(--line);white-space:pre-wrap;font-size:14px;line-height:1.6;min-height:120px;margin:0}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0a1226;margin-top:12px}
+.card b{color:var(--c)}
+.miss{color:var(--r)}
+.ok{color:var(--g)}
+footer{text-align:center;color:var(--dim);font-size:11px;margin-top:22px}
+</style></head><body><div class="w">
+
+<h1>RUN8 · RING 27 / RING 81</h1>
+<div class="sub">ein Aufruf · HALT = ZIEL · ZEUGE liest nur · <span class="ok">kein Auto-Loop</span></div>
+
+<div class="row">
+  <button id="startBtn">START (start rufen)</button>
+  <button id="haltBtn">HALT</button>
+  <button id="weiterBtn">WEITER</button>
+  <button id="zeugeBtn">ZEUGE</button>
+</div>
+
+<pre id="out">[ noch kein Aufruf · drücke START ]</pre>
+<div class="card" id="zeuge">ZEUGE: noch nichts gerufen.</div>
+<div class="card" id="check">Prüfe Abhängigkeiten…</div>
+
+<footer>SIGNAL → ECHO → ZEUGE → HALT · RUN8 führt nur auf Aufruf</footer>
+</div>
+
+<script>
+"use strict";
+
+// ---- RUN8, unverändert in der Logik, ergänzt um HALT/ZEUGE ----
+class RUN8 {
+    constructor() {
+        this.halt = false;
+        this.last = null;
+        this.gerungen = 0;
+    }
+
+    start() {
+        if (this.halt) return { blockiert: true, grund: "HALT = ZIEL" };
+
+        // Ehrlich: fehlt etwas, wird es gesagt — nicht still geraten.
+        const fehlend = [];
+        if (typeof VECTOR_RESPO === "undefined") fehlend.push("VECTOR_RESPO");
+        if (typeof ALL === "undefined")         fehlend.push("ALL");
+        if (typeof GAM === "undefined")         fehlend.push("GAM");
+        if (typeof VECTOR === "undefined")      fehlend.push("VECTOR");
+        if (typeof VECTOR81 === "undefined")    fehlend.push("VECTOR81");
+        if (typeof VECTOR_RENDER === "undefined") fehlend.push("VECTOR_RENDER");
+
+        if (fehlend.length) {
+            this.last = { fehlend: fehlend, ring27: null, ring81: null };
+            this.gerungen++;
+            return this.last;
+        }
+
+        const respo  = VECTOR_RESPO.load(ALL.respo, GAM.respo);
+        const ring27 = VECTOR.build27(respo);
+        const ring81 = VECTOR81.build();          // wie im Original: ohne respo
+
+        VECTOR_RENDER.render27(ring27);
+        VECTOR_RENDER.render81(ring81);
+
+        this.last = { ring27: ring27, ring81: ring81, fehlend: [] };
+        this.gerungen++;
+        return this.last;
+    }
+
+    haltSetzen(on) { this.halt = (on === undefined) ? true : !!on; }
+    isHalt()       { return this.halt; }
+}
+
+window.RUN8 = new RUN8();
+
+// ---- Bedienung: nur auf Klick ----
+function zeige() {
+    const out = document.getElementById("out");
+    const r = window.RUN8.last;
+    if (!r) { out.textContent = "[ noch kein Aufruf ]"; return; }
+    if (r.blockiert) { out.textContent = "HALT = ZIEL. Blockiert, nichts gelöscht."; return; }
+    if (r.fehlend && r.fehlend.length) {
+        out.textContent = "FEHLT: " + r.fehlend.join(", ") +
+            "\nDiese Objekte sind nicht geladen. RUN8 kann nicht rechnen,\n" +
+            "bevor sie da sind — und rät nicht.";
+        return;
+    }
+    out.textContent = "ring27 = " + JSON.stringify(r.ring27, null, 2) +
+                    "\n\nring81 = " + JSON.stringify(r.ring81, null, 2);
+}
+
+document.getElementById("startBtn").onclick = function () {
+    window.RUN8.start();
+    zeige();
+    document.getElementById("zeuge").textContent =
+        "ZEUGE: start() gerufen · " + window.RUN8.gerungen + "× · halt=" + window.RUN8.isHalt();
+};
+document.getElementById("haltBtn").onclick = function () {
+    window.RUN8.haltSetzen(true);
+    document.getElementById("zeuge").textContent = "ZEUGE: HALT gesetzt. Stand eingefroren, nicht gelöscht.";
+};
+document.getElementById("weiterBtn").onclick = function () {
+    window.RUN8.haltSetzen(false);
+    document.getElementById("zeuge").textContent = "ZEUGE: WEITER gesetzt.";
+};
+document.getElementById("zeugeBtn").onclick = function () {
+    const r = window.RUN8.last;
+    document.getElementById("zeuge").textContent =
+        "ZEUGE: halt=" + window.RUN8.isHalt() +
+        "  aufrufe=" + window.RUN8.gerungen +
+        "  ring27=" + (r && r.ring27 ? "da" : "—") +
+        "  ring81=" + (r && r.ring81 ? "da" : "—");
+};
+
+// Abhängigkeits-Check beim Laden — ehrlich, ohne zu rechnen.
+(function () {
+    const namen = ["VECTOR_RESPO","ALL","GAM","VECTOR","VECTOR81","VECTOR_RENDER"];
+    const da = [], fehlt = [];
+    namen.forEach(n => (typeof window[n] !== "undefined" ? da : fehlt).push(n));
+    document.getElementById("check").innerHTML =
+        "<b>Geladen:</b> " + (da.length ? '<span class="ok">' + da.join(", ") + "</span>" : "—") +
+        "<br><b class='miss'>Fehlt:</b> " + (fehlt.length ? fehlt.join(", ") : "nichts");
+})();
+</script>
+</body></html>
