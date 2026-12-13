@@ -2,19 +2,44 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>VECTOR · MASTER · GEO‑UNIVERSE</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VECTOR · MASTER · GEO-UNIVERSE</title>
 <style>
-    body { background:#000; color:#fff; font-family:monospace; }
-    .ascii { white-space:pre; color:#0f0; font-size:16px; }
+:root{--bg:#05070d;--line:#233;--text:#eef5ff;--g:#7CFC9A;--c:#9EE7FF;--y:#ffc24b;--dim:#5b6b86}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;padding:20px}
+.w{max-width:1000px;margin:auto}
+h1{font-size:20px;margin:0 0 6px;color:var(--g);letter-spacing:.05em}
+.sub{opacity:.65;font-size:12px;margin-bottom:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button{font:inherit;padding:10px 16px;border-radius:10px;border:1px solid #444;background:#14141c;color:#fff;cursor:pointer}
+button:hover{border-color:var(--g)}
+button.on{border-color:var(--g);color:var(--g)}
+pre.ascii{background:#000;color:var(--g);padding:16px;border-radius:12px;border:1px solid var(--line);white-space:pre;font-size:15px;line-height:1.6;min-height:150px;margin:0;overflow-x:auto}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0a1226;margin-top:12px}
+.card b{color:var(--c)}
+footer{text-align:center;color:var(--dim);font-size:11px;margin-top:22px}
 </style>
 </head>
+<body><div class="w">
 
-<body>
+<h1>VECTOR · MASTER · GEO-UNIVERSE</h1>
+<div class="sub">6 Kanäle + Engines · Winkel nur anzeigen · <span style="color:var(--g)">kein Auto-Loop</span> · 1 Klick = 1 Schritt · HALT = ZIEL</div>
 
-<h1>VECTOR · MASTER · GEO‑UNIVERSE</h1>
+<pre id="ascii-output" class="ascii">lädt…</pre>
 
-<div id="ascii-output" class="ascii"></div>
+<div class="row">
+  <button id="taktBtn">TAKT</button>
+  <button id="haltBtn">HALT</button>
+  <button id="weiterBtn">WEITER</button>
+  <button id="zeugeBtn">ZEUGE</button>
+</div>
+
+<div class="card" id="zeuge">ZEUGE: noch nichts geklickt.</div>
+<div class="card">Regel: <b>TAKT</b> gibt einen Schritt frei. <b>HALT</b> friert ein, löscht nichts. <b>WEITER</b> lässt weiterlaufen. <b>ZEUGE</b> liest nur. Die Stationen laufen nicht von selbst.</div>
+
+<footer>SIGNAL → ECHO → ZEUGE → HALT · Master führt nichts von selbst aus</footer>
+</div>
 
 <!-- ASCII ENGINES -->
 <script src="GEO4D.js"></script>
@@ -32,23 +57,81 @@
 <script src="VECTOR.render.js"></script>
 
 <script>
-let f = 0;
-setInterval(()=>{
-    f++;
+"use strict";
 
-    document.getElementById("ascii-output").innerText = `
-${GEO4D(f)}
-${GEO5D(f)}
-${GEOUniverse(f)}
-${GEOID("neutral", f)}
-${ENGINE1(f)}
-${ENGINE3(f)}
-${ENGINE4(f)}
-${ENGINE9(f)}
-${ENGINE12(f)}
-`;
-}, 120);
+// Master-Zustand. Kein setInterval. Ein Schritt pro Aufruf.
+var f = 0;
+var state = 0;      // ECHO
+var halt = false;   // HALT
+var last = "";      // ZEUGE
+
+// Sichere Anzeige: fehlt eine Engine, wird das gesagt — nicht NaN gezeigt.
+function safe(name, fn) {
+  if (typeof fn !== "function") return name + " [FEHLT: " + name + ".js nicht geladen]";
+  try {
+    return fn();
+  } catch (e) {
+    return name + " [FEHLER: " + e.message + "]";
+  }
+}
+
+function render() {
+  var box = document.getElementById("ascii-output");
+  if (!box) return last;
+  if (halt) { box.textContent = last; return last; }
+
+  f++;
+  state = (state + f) % 97;
+
+  // GEO5D, GEOUniverse und die state-lesenden Engines bekommen f UND state.
+  // GEO4D und GEOID bleiben bei einem Argument, wenn ihre Signatur so ist.
+  var lines = [
+    safe("GEO4D",     function () { return GEO4D(f); }),
+    safe("GEO5D",     function () { return GEO5D(f, state); }),
+    safe("UNIVERSE",  function () { return GEOUniverse(f, state); }),
+    safe("GEOID",     function () { return GEOID("neutral", f); }),
+    safe("ENGINE1",   function () { return ENGINE1(f, state); }),
+    safe("ENGINE3",   function () { return ENGINE3(f, state); }),
+    safe("ENGINE4",   function () { return ENGINE4(f, state); }),
+    safe("ENGINE9",   function () { return ENGINE9(f, state); }),
+    safe("ENGINE12",  function () { return ENGINE12(f, state); })
+  ];
+
+  last = lines.join("\n");
+  box.textContent = last;
+  return last;
+}
+
+// Schnittstelle — wie in vector.html. Andere Seiten können andocken.
+window.VECTOR_MASTER = {
+  tick: render,
+  f: function () { return f; },
+  state: function () { return state; },
+  halt: function (on) { halt = (on === undefined) ? true : !!on; },
+  isHalt: function () { return halt; }
+};
+
+// Erster Stand: einmal zeichnen, damit „lädt…" verschwindet.
+render();
+
+document.getElementById("taktBtn").onclick = function () {
+  var z = document.getElementById("zeuge");
+  if (halt) { z.textContent = "ZEUGE: HALT aktiv — erst WEITER drücken."; return; }
+  window.VECTOR_MASTER.tick();
+  z.textContent = "ZEUGE: 1 Schritt. f=" + f + " state=" + state;
+};
+document.getElementById("haltBtn").onclick = function () {
+  window.VECTOR_MASTER.halt(true);
+  document.getElementById("zeuge").textContent = "ZEUGE: HALT gesetzt. Stand eingefroren, nicht gelöscht.";
+};
+document.getElementById("weiterBtn").onclick = function () {
+  window.VECTOR_MASTER.halt(false);
+  document.getElementById("zeuge").textContent = "ZEUGE: WEITER gesetzt.";
+};
+document.getElementById("zeugeBtn").onclick = function () {
+  document.getElementById("zeuge").textContent =
+    "ZEUGE: f=" + f + "  state=" + state + "  halt=" + halt;
+};
 </script>
-
 </body>
 </html>
